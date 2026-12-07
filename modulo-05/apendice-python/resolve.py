@@ -1,5 +1,5 @@
-# Resolver o triângulo ABC, retângulo em C, a partir de dois dados.
-# Lados em cm, ângulo em graus; 0 quer dizer "desconhecido".
+# Resolve o triângulo ABC, retângulo em C, com dois dados.
+# Lados em cm, ângulo em graus; 0 = "desconhecido".
 import math
 a = 0     # cateto BC, oposto ao ângulo A
 b = 8     # cateto AC, adjacente ao ângulo A
@@ -27,4 +27,4 @@ else:                                # dois lados
 B = 90 - A
 print(f"BC = {a:.2f}   AC = {b:.2f}   AB = {c:.2f}")
 print(f"A = {A:.1f}°   B = {B:.1f}°   C = 90°")
-print(f"conferência: BC² + AC² = {a**2 + b**2:.2f} e AB² = {c**2:.2f}")
+print(f"conferência: {a**2 + b**2:.2f} e {c**2:.2f}")

@@ -1,4 +1,4 @@
-# Gráfico de f(x) = x² - 2x - 3 em texto, para x de -2 a 4.
+# Gráfico de f(x) = x² - 2x - 3 em texto, x de -2 a 4.
 def f(x):
     return x * x - 2 * x - 3
 
@@ -7,7 +7,7 @@ x = -2.0
 while x <= 4:
     xs.append(x)
     x = x + 0.5
-for y in range(5, -5, -1):          # uma linha para cada y inteiro
+for y in range(5, -5, -1):  # uma linha para cada y
     linha = f"{y:3} "
     for x in xs:
         if round(f(x)) == y:

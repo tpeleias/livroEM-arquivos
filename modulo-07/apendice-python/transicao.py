@@ -1,4 +1,4 @@
-# Matriz de transição: clientes das operadoras A e B, mês a mês.
+# Matriz de transição: clientes das operadoras A e B.
 def produto(A, B):
     # A: m linhas e n colunas; B: n linhas e p colunas.
     m, n, p = len(A), len(B), len(B[0])
@@ -14,7 +14,7 @@ def produto(A, B):
     return P
 
 T = [[0.9, 0.2],
-     [0.1, 0.8]]       # coluna j: para onde vão os clientes de j
+     [0.1, 0.8]]   # coluna j: destino dos clientes de j
 x = [[600], [400]]     # clientes de A e de B, em milhares
 print("mês      A      B")
 for mes in range(1, 13):
