@@ -17,3 +17,4 @@ Os QR codes do livro levam direto a cada arquivo. Para baixar pelo navegador, ab
 - [Módulo 11](modulo-11/) (3ª série)
 - [Módulo 12](modulo-12/) (3ª série)
 - [Módulo 13](modulo-13/) (3ª série)
+- [Guia de Python](guia-python/) (caderno da coleção, todos os módulos)
