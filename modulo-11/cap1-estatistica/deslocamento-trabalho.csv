@@ -1,0 +1,201 @@
+trabalhador;meio;distancia_km;tempo_min
+1;metrô ou trem;23,1;68
+2;metrô ou trem;23,9;63
+3;ônibus;14,3;63
+4;ônibus;9,7;44
+5;ônibus;20,8;95
+6;a pé ou bicicleta;4,8;31
+7;carro;19,6;58
+8;metrô ou trem;9,6;33
+9;ônibus;8,3;51
+10;metrô ou trem;30,7;82
+11;metrô ou trem;25,3;61
+12;metrô ou trem;15,5;46
+13;a pé ou bicicleta;5,0;35
+14;ônibus;8,1;38
+15;ônibus;4,5;31
+16;moto;11,5;19
+17;a pé ou bicicleta;4,3;30
+18;a pé ou bicicleta;2,6;17
+19;a pé ou bicicleta;2,3;18
+20;carro;10,3;35
+21;ônibus;10,3;61
+22;ônibus;8,4;44
+23;ônibus;4,3;30
+24;metrô ou trem;20,1;53
+25;ônibus;19,1;93
+26;ônibus;12,3;66
+27;ônibus;8,9;56
+28;ônibus;22,5;100
+29;ônibus;11,7;63
+30;ônibus;24,8;106
+31;ônibus;8,7;47
+32;ônibus;4,6;26
+33;ônibus;15,8;75
+34;ônibus;13,0;71
+35;a pé ou bicicleta;2,7;14
+36;ônibus;6,4;33
+37;ônibus;18,0;1,5
+38;carro;28,4;85
+39;ônibus;23,9;113
+40;metrô ou trem;10,8;30
+41;ônibus;24,2;109
+42;ônibus;21,1;104
+43;metrô ou trem;15,9;50
+44;ônibus;8,0;51
+45;metrô ou trem;31,0;78
+46;a pé ou bicicleta;1,4;8
+47;ônibus;8,9;46
+48;ônibus;11,1;57
+49;metrô ou trem;11,6;30
+50;a pé ou bicicleta;3,5;27
+51;carro;18,8;56
+52;ônibus;23,0;105
+53;carro;29,0;90
+54;metrô ou trem;27,7;75
+55;ônibus;25,0;118
+56;carro;27,3;81
+57;carro;22,0;67
+58;ônibus;18,1;74
+59;a pé ou bicicleta;4,4;26
+60;moto;15,6;36
+61;carro;13,3;34
+62;ônibus;17,1;77
+63;a pé ou bicicleta;4,5;30
+64;carro;18,7;50
+65;metrô ou trem;30,6;88
+66;ônibus;16,2;81
+67;metrô ou trem;14,2;41
+68;metrô ou trem;32,9;80
+69;ônibus;3,2;22
+70;ônibus;6,7;46
+71;a pé ou bicicleta;3,5;19
+72;ônibus;17,6;86
+73;ônibus;12,5;66
+74;moto;11,5;13
+75;metrô ou trem;16,5;52
+76;moto;21,7;47
+77;carro;28,7;82
+78;metrô ou trem;15,4;49
+79;ônibus;12,1;56
+80;ônibus;21,5;94
+81;a pé ou bicicleta;2,5;17
+82;moto;3,9;10
+83;carro;18,4;51
+84;ônibus;6,0;44
+85;metrô ou trem;8,7;32
+86;ônibus;4,0;25
+87;carro;15,1;40
+88;carro;28,9;78
+89;carro;8,4;24
+90;ônibus;13,4;66
+91;carro;7,8;25
+92;carro;17,1;55
+93;metrô ou trem;28,4;69
+94;a pé ou bicicleta;0,9;8
+95;a pé ou bicicleta;3,8;27
+96;carro;27,6;83
+97;ônibus;15,5;80
+98;a pé ou bicicleta;2,6;15
+99;carro;8,5;26
+100;carro;22,4;56
+101;ônibus;22,8;117
+102;metrô ou trem;29,4;76
+103;ônibus;23,0;107
+104;ônibus;12,7;59
+105;metrô ou trem;28,7;75
+106;carro;4,7;17
+107;carro;7,7;21
+108;ônibus;6,3;45
+109;metrô ou trem;27,5;78
+110;a pé ou bicicleta;2,7;15
+111;a pé ou bicicleta;0,9;6
+112;carro;8500;27
+113;carro;17,1;54
+114;ônibus;11,4;52
+115;moto;22,8;47
+116;a pé ou bicicleta;2,9;23
+117;metrô ou trem;13,4;35
+118;metrô ou trem;8,7;29
+119;a pé ou bicicleta;2,8;16
+120;metrô ou trem;21,3;64
+121;carro;4,8;12
+122;a pé ou bicicleta;4,7;31
+123;ônibus;13,4;69
+124;carro;27,3;82
+125;metrô ou trem;16,6;51
+126;a pé ou bicicleta;1,1;10
+127;carro;3,6;15
+128;carro;11,7;39
+129;ônibus;16,6;85
+130;ônibus;14,2;74
+131;ônibus;7,4;36
+132;ônibus;12,1;59
+133;metrô ou trem;12,3;40
+134;carro;17,3;58
+135;moto;16,5;35
+136;carro;24,9;69
+137;a pé ou bicicleta;1,9;11
+138;ônibus;25,0;122
+139;moto;5,9;14
+140;ônibus;5,1;40
+141;moto;12,3;26
+142;ônibus;18,1;82
+143;ônibus;7,4;37
+144;a pé ou bicicleta;1,0;5
+145;metrô ou trem;28,5;68
+146;ônibus;4,6;30
+147;ônibus;3,8;22
+148;metrô ou trem;12,0;36
+149;ônibus;7,5;50
+150;a pé ou bicicleta;0,9;5
+151;ônibus;23,9;99
+152;ônibus;13,3;67
+153;metrô ou trem;19,6;55
+154;carro;25,8;74
+155;ônibus;13,0;64
+156;ônibus;6,6;33
+157;metrô ou trem;8,4;36
+158;metrô ou trem;21,0;650
+159;carro;13,9;37
+160;a pé ou bicicleta;4,1;26
+161;ônibus;23,0;104
+162;carro;14,0;34
+163;moto;22,4;41
+164;carro;14,0;34
+165;carro;4,9;14
+166;ônibus;10,8;60
+167;carro;19,8;59
+168;carro;12,1;49
+169;carro;18,4;49
+170;a pé ou bicicleta;3,4;22
+171;carro;23,6;69
+172;metrô ou trem;27,9;74
+173;ônibus;11,8;62
+174;ônibus;5,2;34
+175;ônibus;22,9;98
+176;a pé ou bicicleta;3,1;20
+177;a pé ou bicicleta;3,4;23
+178;metrô ou trem;28,5;74
+179;ônibus;23,5;109
+180;ônibus;13,9;72
+181;metrô ou trem;9,6;37
+182;metrô ou trem;24,1;64
+183;ônibus;9,3;46
+184;ônibus;18,8;82
+185;ônibus;3,3;25
+186;ônibus;19,6;92
+187;ônibus;22,7;103
+188;a pé ou bicicleta;4,8;31
+189;ônibus;22,9;98
+190;a pé ou bicicleta;1,6;12
+191;metrô ou trem;33,3;86
+192;a pé ou bicicleta;4,2;26
+193;metrô ou trem;11,1;32
+194;ônibus;4,1;25
+195;metrô ou trem;11,4;29
+196;metrô ou trem;15,1;47
+197;metrô ou trem;19,3;56
+198;a pé ou bicicleta;4,8;30
+199;carro;9,4;38
+200;carro;19,9;65
