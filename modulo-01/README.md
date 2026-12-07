@@ -11,4 +11,6 @@
 ## Apêndice: programas em Python
 
 - [bissecao.py](apendice-python/bissecao.py) (programas do apêndice)
+- [grafico.py](apendice-python/grafico.py) (programas do apêndice)
 - [raiz_qualquer.py](apendice-python/raiz_qualquer.py) (programas do apêndice)
+- [tabela.py](apendice-python/tabela.py) (programas do apêndice)

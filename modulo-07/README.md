@@ -12,3 +12,4 @@
 
 - [escalonamento.py](apendice-python/escalonamento.py) (programas do apêndice)
 - [hill.py](apendice-python/hill.py) (programas do apêndice)
+- [transicao.py](apendice-python/transicao.py) (programas do apêndice)

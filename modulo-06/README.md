@@ -21,3 +21,4 @@
 - [caso_ambiguo.py](apendice-python/caso_ambiguo.py) (programas do apêndice)
 - [determinacao.py](apendice-python/determinacao.py) (programas do apêndice)
 - [equacao.py](apendice-python/equacao.py) (programas do apêndice)
+- [senoides.py](apendice-python/senoides.py) (programas do apêndice)

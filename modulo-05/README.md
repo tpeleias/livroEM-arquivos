@@ -12,4 +12,5 @@
 
 - [busca_ternos.py](apendice-python/busca_ternos.py) (programas do apêndice)
 - [classifica.py](apendice-python/classifica.py) (programas do apêndice)
+- [resolve.py](apendice-python/resolve.py) (programas do apêndice)
 - [ternos.py](apendice-python/ternos.py) (programas do apêndice)

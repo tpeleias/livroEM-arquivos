@@ -11,5 +11,6 @@
 ## Apêndice: programas em Python
 
 - [pa.py](apendice-python/pa.py) (programas do apêndice)
+- [sac_price.py](apendice-python/sac_price.py) (programas do apêndice)
 - [saldo.py](apendice-python/saldo.py) (programas do apêndice)
 - [xadrez.py](apendice-python/xadrez.py) (programas do apêndice)
