@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circunferência trigonométrica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, de livro didático, o aluno mexe e observa.
+   IDEA: a figura da Seção 4 do capítulo, agora com os pontos soltos.
+   PICTURE: a circunferência grande, com as projeções coloridas nos eixos.
+   COLOUR and TYPE: azul-celeste do módulo 6, seno púrpura, cosseno laranja; Source Sans, como o livro.
+   LAYOUT: faixa azul com o título, figura e leitura lado a lado (empilha no celular), investigação embaixo. */
+:root{color-scheme:light;--bg:#fff;--ink:#0d2733;--soft:#3d6476;--tema:#0B77A3;--temaBg:#e8f4fa;--linha:#9cc4d6;--sen:#9c32ab;--cos:#c03a0b;--quad:rgba(11,119,163,.12);--q:#5b55d6;--tg:#1f8a24;--sec:#d50688;--csc:#d81b1b;--ctg:#b07f00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08202c;--ink:#e5f3fa;--soft:#9cc6d8;--tema:#4db4e0;--temaBg:#0e2f3f;--linha:#3f7288;--sen:#dc8fe7;--cos:#ff925f;--quad:rgba(77,180,224,.15);--q:#a9a5ff;--tg:#6fd16a;--sec:#ff7ac4;--csc:#ff6b6b;--ctg:#ffd04d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08202c;--ink:#e5f3fa;--soft:#9cc6d8;--tema:#4db4e0;--temaBg:#0e2f3f;--linha:#3f7288;--sen:#dc8fe7;--cos:#ff925f;--quad:rgba(77,180,224,.15);--q:#a9a5ff;--tg:#6fd16a;--sec:#ff7ac4;--csc:#ff6b6b;--ctg:#ffd04d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#0B77A3;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-size:15px;opacity:.9}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.dica{margin:0 0 10px;color:var(--soft);font-size:16px}
+.fig{width:100%;max-width:560px;margin:0 auto}
+svg#c{display:block;width:100%;height:auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+svg#c *{vector-effect:non-scaling-stroke}
+svg text{font-family:inherit}
+#c:focus-visible{outline:3px solid var(--tema);outline-offset:4px;border-radius:8px}
+.read{display:grid;gap:12px}
+.ang{background:var(--temaBg);border-radius:14px;padding:14px 18px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(26px,4.4vw,34px);font-weight:700;line-height:1.2;white-space:nowrap}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.val{border:2px solid;border-radius:14px;padding:12px 16px}
+.val .big{color:var(--k)}.val{border-color:var(--k)}
+.fx .big{font-size:clamp(22px,3.6vw,28px)}
+.sinal{font-size:15px;font-weight:600;margin-top:2px}
+.quadr{font-size:16px;padding:2px 2px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.05;margin:0 .08em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.aprox{font-size:15px;color:var(--soft);font-weight:400;display:block}
+.ne{font-size:.75em}
+.ctrl{margin-top:14px}
+input[type=range]{width:100%;height:44px;accent-color:#0B77A3}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.chips button{flex:none;scroll-snap-align:start;min-width:54px;min-height:44px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:15px;line-height:1.1;padding:4px 8px;cursor:pointer}
+.chips button small{display:block;font-size:13px;color:var(--soft)}
+.chips button.on{background:#0B77A3;border-color:#0B77A3;color:#fff}.chips button.on small{color:#e6f5fc}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:8px}
+.row .rl{font-size:16px;color:var(--soft)}
+.bt{min-height:44px;min-width:48px;border:1.5px solid var(--k);background:var(--bg);color:var(--k);border-radius:10px;font:inherit;font-size:16px;font-weight:600;padding:6px 12px;cursor:pointer}
+.bt[aria-pressed=true]{background:var(--k);color:var(--bg)}
+.seg{display:inline-flex;align-items:center;gap:6px;font-size:16px}
+.seg button{min-width:48px;min-height:44px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible,.bt:focus-visible,.seg button:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid var(--tema);outline-offset:2px}
+label.ima{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer;border-radius:8px}
+label.ima input{width:22px;height:22px;accent-color:#0B77A3}
+table.cmp{width:100%;border-collapse:collapse;font-size:17px}
+.cmp th,.cmp td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--soft);font-size:15px;white-space:normal}
+.cmp thead th{font-size:20px}.cmp .hp{color:var(--tema)}.cmp .hq{color:var(--q)}
+.cmp td.k{color:var(--k);font-weight:700}
+.cmp .fr{font-size:.8em}.cmp small{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.inv{border:2px solid var(--tema);border-radius:16px;padding:0;overflow:hidden}
+.inv h2{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px;font-weight:700}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center;border-radius:6px}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.duas{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 6 · Capítulo 1</p>
+ <h1>A circunferência trigonométrica</h1>
+</header>
+
+<main class="band">
+ <div class="main">
+  <section>
+   <p class="dica">Arraste o ponto <b>P</b> (ou toque em qualquer lugar da figura) e observe as projeções de <b>P</b> nos eixos.</p>
+   <div class="fig">
+    <svg id="c" viewBox="-1.42 -1.38 2.84 2.76" role="slider" tabindex="0" aria-label="Arco na circunferência trigonométrica" aria-valuemin="0" aria-valuemax="359" aria-valuenow="40">
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+     <path id="qd" style="fill:var(--quad)"/>
+     <line id="ex" y1="0" y2="0" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ar)"/>
+     <line id="ey" x1="0" x2="0" style="stroke:var(--ink)" stroke-width="1.2" marker-end="url(#ar)"/>
+     <text id="tx" class="t" data-fs=".12" style="fill:var(--ink)" font-style="italic">x</text>
+     <text id="ty" class="t" data-fs=".12" style="fill:var(--ink)" font-style="italic">y</text>
+     <circle r="1" fill="none" style="stroke:var(--tema)" stroke-width="2.6"/>
+     <g id="nt"></g>
+     <g id="fx"></g>
+     <path id="arco" fill="none" style="stroke:var(--tema)" stroke-width="2"/>
+     <text id="xl" class="t" data-fs=".11" style="fill:var(--tema)" font-style="italic" text-anchor="middle">x</text>
+     <line id="raio" x1="0" y1="0" style="stroke:var(--ink)" stroke-width="1.8"/>
+     <line id="dc" style="stroke:var(--cos)" stroke-width="1.4" stroke-dasharray="5 4"/>
+     <line id="ds" style="stroke:var(--sen)" stroke-width="1.4" stroke-dasharray="5 4"/>
+     <line id="sc" x1="0" y1="0" y2="0" style="stroke:var(--cos)" stroke-width="5.5" stroke-linecap="round"/>
+     <line id="ss" x1="0" y1="0" x2="0" style="stroke:var(--sen)" stroke-width="5.5" stroke-linecap="round"/>
+     <text id="cl" class="t" data-fs=".1" style="fill:var(--cos)" font-weight="700" text-anchor="middle">cos x</text>
+     <text id="sl" class="t" data-fs=".1" style="fill:var(--sen)" font-weight="700">sen x</text>
+     <g id="gQ" style="display:none">
+      <line id="rq" x1="0" y1="0" style="stroke:var(--q)" stroke-width="1.4"/>
+      <line id="dqc" style="stroke:var(--q)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line id="dqs" style="stroke:var(--q)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line id="qc" style="stroke:var(--cos)" stroke-width="4.5" stroke-linecap="round"/>
+      <line id="qs" style="stroke:var(--sen)" stroke-width="4.5" stroke-linecap="round"/>
+      <circle id="Q" style="fill:var(--q);stroke:var(--bg)" stroke-width="2"/>
+      <text id="ql" class="t" data-fs=".12" style="fill:var(--q)" font-weight="700" text-anchor="middle">Q</text>
+     </g>
+     <circle id="anel" fill="none" style="stroke:var(--ink)" stroke-width="1.4" display="none"/>
+     <circle id="pA" cx="1" cy="0" style="fill:var(--ink)"/>
+     <text id="tA" class="t" data-fs=".1" style="fill:var(--ink)">A</text>
+     <circle id="P" style="fill:var(--tema);stroke:var(--bg)" stroke-width="2"/>
+     <text id="pl" class="t" data-fs=".12" font-weight="700" style="fill:var(--ink)" text-anchor="middle">P</text>
+    </svg>
+   </div>
+   <div class="ctrl">
+    <div class="row">
+     <button type="button" class="bt" id="tq" style="--k:var(--q)" aria-pressed="false">Mostrar Q</button>
+     <span class="seg" id="seg" hidden>Mover: <button type="button" data-p="p" class="on">P</button><button type="button" data-p="q">Q</button></span>
+    </div>
+    <div class="row" id="fbt"><span class="rl">Mostrar também:</span></div>
+    <input type="range" id="r" min="0" max="359" step="1" value="40" aria-label="Arco em graus">
+    <div class="chips" id="chips" aria-label="Ângulos notáveis"></div>
+    <label class="ima"><input type="checkbox" id="ima" checked> Prender nos ângulos notáveis</label>
+   </div>
+  </section>
+
+  <section class="read" aria-live="polite">
+   <div class="ang" id="bx"><div class="lab">Arco</div><div class="big" id="vx"></div></div>
+   <div class="duas" id="bd">
+    <div class="val" style="--k:var(--cos)"><div class="lab">cos x (abscissa de P)</div><div class="big" id="vc"></div><div class="sinal" id="gc"></div></div>
+    <div class="val" style="--k:var(--sen)"><div class="lab">sen x (ordenada de P)</div><div class="big" id="vs"></div><div class="sinal" id="gs"></div></div>
+   </div>
+   <div class="duas fx" id="bf"></div>
+   <div class="quadr" id="vq"></div>
+   <table class="cmp" id="cmp" hidden>
+    <thead><tr><th></th><th class="hp">P</th><th class="hq">Q</th></tr></thead>
+    <tbody id="cb"></tbody>
+   </table>
+  </section>
+ </div>
+</main>
+
+<section class="band" style="padding-top:0">
+ <div class="inv">
+  <h2>Investigação</h2>
+  <ol>
+   <li>Leve P aos quatro quadrantes. Em quais deles o seno é positivo? E o cosseno? Como saber só pela posição de P?
+    <details><summary>Conferir</summary><p>O seno é a ordenada de P: é positivo quando P está acima do eixo horizontal, no 1º e no 2º quadrantes. O cosseno é a abscissa: é positivo à direita do eixo vertical, no 1º e no 4º quadrantes.</p></details></li>
+   <li>Ponha P em 30° e depois em 150°. O que mudou nas coordenadas e o que ficou igual? Repita com 210° e 330°.
+    <details><summary>Conferir</summary><p>Em 150° o seno continua <sup>1</sup>⁄<sub>2</sub> e o cosseno só troca de sinal: P é o reflexo do ponto de 30° no eixo vertical. Em 210° os dois trocam de sinal (reflexo na origem) e em 330° só o seno troca (reflexo no eixo horizontal).</p></details></li>
+   <li>Qual é o maior valor que o seno pode ter? E o menor? Em que posições de P isso acontece? E com o cosseno?
+    <details><summary>Conferir</summary><p>P está numa circunferência de raio 1, então as coordenadas ficam entre −1 e 1. O seno vale 1 em 90° e −1 em 270°; o cosseno vale 1 em 0° e −1 em 180°.</p></details></li>
+  </ol>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const svg=$('c'),R=$('r'),ima=$('ima');
+const NOT=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+const IMA=4; // graus: perto disso de um notável, o ponto encaixa
+const FX=[ // razões extras: nome, cor, rótulo
+ {k:'tg',nome:'Tangente',cor:'--tg',f:o=>Math.abs(o.c)<1e-9?null:o.s/o.c},
+ {k:'sec',nome:'Secante',cor:'--sec',f:o=>Math.abs(o.c)<1e-9?null:1/o.c},
+ {k:'cossec',nome:'Cossecante',cor:'--csc',f:o=>Math.abs(o.s)<1e-9?null:1/o.s},
+ {k:'cotg',nome:'Cotangente',cor:'--ctg',f:o=>Math.abs(o.s)<1e-9?null:o.c/o.s}];
+const st={p:40,q:140,qOn:false,act:'p',fx:{}};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function radTxt(d){if(d===0)return'0';const g=gcd(d,180),n=d/g,q=180/g,t=(n===1?'':n)+'π';return q===1?t:fr(t,q)}
+function radPlain(d){if(!d)return'0';const g=gcd(d,180),n=d/g,q=180/g,t=(n===1?'':n)+'π';return q===1?t:t+'/'+q}
+const num=(v,k=3)=>{const s=Math.abs(v)<5e-4?'0':v.toFixed(k).replace('.',',');return s.replace('-','−')};
+const r3=Math.sqrt(3),r2=Math.SQRT2;
+const EX=[[0,'0'],[1,'1'],[.5,fr('1',2)],[r2/2,fr('√2',2)],[r3/2,fr('√3',2)],[r3/3,fr('√3',3)],[r3,'√3'],[r2,'√2'],[2,'2'],[2*r3/3,fr('2√3',3)]];
+function exato(v){const a=Math.abs(v),e=EX.find(x=>Math.abs(x[0]-a)<1e-9);if(!e)return null;return(v<-1e-9?'−':'')+e[1]}
+const sinal=v=>v===null?'':Math.abs(v)<1e-9?'zero':v>0?'positivo':'negativo';
+const valor=v=>{if(v===null)return'<span class="ne">não existe</span>';const e=exato(v);return e!==null?e+(e.includes('√')?`<span class="aprox">≈ ${num(v)}</span>`:''):num(v)};
+function info(d){const t=d*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return{d,t,c,s,X:c,Y:-s,q:d%90===0?0:Math.floor(d/90)+1,ex:NOT.includes(d)}}
+const attr=(id,o)=>{const e=typeof id==='string'?$(id):id;for(const k in o)e.setAttribute(k,o[k])};
+function snap(d){if(!ima.checked)return d;for(const n of[...NOT,360])if(Math.abs(n-d)<=IMA)return n;return d}
+// botões
+$('chips').innerHTML=NOT.map(d=>`<button type="button" data-d="${d}">${d}°<small>${radPlain(d)}</small></button>`).join('');
+$('fbt').insertAdjacentHTML('beforeend',FX.map(f=>`<button type="button" class="bt" data-f="${f.k}" style="--k:var(${f.cor})" aria-pressed="false">${f.k}</button>`).join(''));
+$('nt').innerHTML=NOT.map(d=>{const t=d*Math.PI/180;return`<line x1="${.96*Math.cos(t)}" y1="${-.96*Math.sin(t)}" x2="${1.04*Math.cos(t)}" y2="${-1.04*Math.sin(t)}" style="stroke:var(--tema)" stroke-width="1.6"/>`}).join('');
+function set(d){st[st.act]=((Math.round(d)%360)+360)%360;draw()}
+const L=(x1,y1,x2,y2,cor,w,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(${cor})" stroke-width="${w}"${dash?' stroke-dasharray="5 4"':''} stroke-linecap="round"/>`;
+const T=(x,y,txt,cor,k,anc='middle')=>`<text x="${x}" y="${y}" font-size="${.1*k}" font-weight="700" text-anchor="${anc}" style="fill:var(${cor})">${txt}</text>`;
+function draw(){
+ const algum=FX.some(f=>st.fx[f.k]);
+ const U=algum?2.15:1.42,k=U/1.42,cl=v=>Math.max(-U+.12*k,Math.min(U-.12*k,v));
+ svg.setAttribute('viewBox',`${-U} ${-U*.97} ${2*U} ${2*U*.97}`);
+ for(const t of svg.querySelectorAll('text.t'))t.setAttribute('font-size',t.dataset.fs*k);
+ attr('ex',{x1:-U+.1,x2:U-.12});attr('ey',{y1:U*.97-.1,y2:-U*.97+.12});
+ attr('tx',{x:U-.12*k,y:.13*k});attr('ty',{x:.05*k,y:-U*.97+.13*k});
+ attr('pA',{r:.025*k});attr('tA',{x:1+.04*k,y:.13*k});
+ const P=info(st.p),Q=info(st.q),A=st.act==='q'&&st.qOn?Q:P;
+ R.value=A.d;svg.setAttribute('aria-valuenow',A.d);svg.setAttribute('aria-valuetext',(A===Q?'Q, ':'P, ')+A.d+' graus');
+ if(A.q){const sx=[1,-1,-1,1][A.q-1],sy=[-1,-1,1,1][A.q-1];$('qd').setAttribute('d',`M0 0L${sx} 0A1 1 0 0 ${A.q%2?0:1} 0 ${sy}Z`)}else $('qd').setAttribute('d','');
+ // P
+ attr('raio',{x2:P.X,y2:P.Y});attr('P',{cx:P.X,cy:P.Y,r:.055*k});attr('pl',{x:P.X*(1+.15*k),y:P.Y*(1+.15*k)+.04*k});
+ attr('dc',{x1:P.X,y1:P.Y,x2:P.X,y2:0});attr('ds',{x1:P.X,y1:P.Y,x2:0,y2:P.Y});
+ attr('sc',{x2:P.X});attr('ss',{y2:P.Y});
+ const o=0; // barras de Q sobre os eixos, como as de P
+ attr('cl',{x:P.X/2,y:P.s>=0?.15*k+o:-.07*k});$('cl').style.display=Math.abs(P.c)<.2?'none':'';
+ attr('sl',{y:P.Y/2+.035*k,x:P.c>=0?-.06*k-o:.06*k,'text-anchor':P.c>=0?'end':'start'});$('sl').style.display=Math.abs(P.s)<.15?'none':'';
+ const ra=.24;$('arco').setAttribute('d',P.d?`M${ra} 0A${ra} ${ra} 0 ${P.d>180?1:0} 0 ${ra*P.c} ${-ra*P.s}`:'');
+ attr('xl',{x:.36*Math.cos(P.t/2),y:-.36*Math.sin(P.t/2)+.035*k});$('xl').style.display=P.d<18?'none':'';
+ // Q: barras do cosseno e do seno sobre os eixos, nas cores delas
+ $('gQ').style.display=st.qOn?'':'none';
+ if(st.qOn){
+  attr('rq',{x2:Q.X,y2:Q.Y});attr('Q',{cx:Q.X,cy:Q.Y,r:.055*k});attr('ql',{x:Q.X*(1+.15*k),y:Q.Y*(1+.15*k)+.04*k});
+  attr('dqc',{x1:Q.X,y1:Q.Y,x2:Q.X,y2:o});attr('dqs',{x1:Q.X,y1:Q.Y,x2:-o,y2:Q.Y});
+  attr('qc',{x1:0,y1:o,x2:Q.X,y2:o});attr('qs',{x1:-o,y1:0,x2:-o,y2:Q.Y});
+  attr('anel',{cx:A.X,cy:A.Y,r:.095*k,display:'inline'});
+ }else $('anel').setAttribute('display','none');
+ // tg, sec, cossec, cotg do ponto que está sendo movido
+ let g='';
+ const c=A.c,s=A.s;
+ if(st.fx.tg){g+=L(1,U,1,-U,'--tg',1,true);if(Math.abs(c)>1e-9){const y=-s/c;g+=L(0,0,1,y,'--tg',1.3,true)+L(1,0,1,y,'--tg',4,false)+T(1+.05*k,cl(y/2)+.035*k,'tg','--tg',k,'start')}}
+ if(st.fx.cotg){g+=L(-U,-1,U,-1,'--ctg',1,true);if(Math.abs(s)>1e-9){const x=c/s;g+=L(0,0,x,-1,'--ctg',1.3,true)+L(0,-1,x,-1,'--ctg',4,false)+T(cl(x/2),-1-.05*k,'cotg','--ctg',k)}}
+ if(st.fx.sec&&Math.abs(c)>1e-9){const x=1/c;g+=L(A.X,A.Y,x,0,'--sec',1.3,true)+L(0,0,x,0,'--sec',2.5,false)+T(cl(x),-.06*k,'sec','--sec',k)}
+ if(st.fx.cossec&&Math.abs(s)>1e-9){const y=-1/s;g+=L(A.X,A.Y,0,y,'--csc',1.3,true)+L(0,0,0,y,'--csc',2.5,false)+T(.05*k,cl(y)+.035*k,'cossec','--csc',k,'start')}
+ $('fx').innerHTML=g;
+ // leitura
+ const lig=FX.filter(f=>st.fx[f.k]);
+ $('bx').hidden=$('bd').hidden=$('vq').hidden=st.qOn;$('bf').hidden=st.qOn||!lig.length;$('cmp').hidden=!st.qOn;
+ if(!st.qOn){
+  $('vx').innerHTML=`x = ${P.d}° = ${P.ex?radTxt(P.d):num(P.t,2)} rad`;
+  $('vc').innerHTML=valor(P.c);$('vs').innerHTML=valor(P.s);
+  $('gc').textContent=sinal(P.c);$('gs').textContent=sinal(P.s);
+  $('bf').innerHTML=lig.map(f=>{const v=f.f(P);return`<div class="val" style="--k:var(${f.cor})"><div class="lab">${f.k} x</div><div class="big">${valor(v)}</div><div class="sinal">${sinal(v)}</div></div>`}).join('');
+  $('vq').textContent=P.q?`P está no ${P.q}º quadrante.`:`P está sobre um eixo: não pertence a nenhum quadrante.`;
+ }else{
+  const row=(l,f,cor)=>`<tr><td>${l}</td><td${cor?` class="k" style="--k:var(${cor})"`:''}>${f(P)}</td><td${cor?` class="k" style="--k:var(${cor})"`:''}>${f(Q)}</td></tr>`;
+  const vr=fn=>o=>{const v=fn(o);return valor(v)+(v===null?'':`<small>${sinal(v)}</small>`)};
+  $('cb').innerHTML=row('Arco em graus',o=>o.d+'°')+row('Arco em radianos',o=>o.ex?radTxt(o.d):num(o.t,2))
+   +row('Cosseno (abscissa)',vr(o=>o.c),'--cos')+row('Seno (ordenada)',vr(o=>o.s),'--sen')
+   +lig.map(f=>row(f.nome,vr(f.f),f.cor)).join('')
+   +row('Quadrante',o=>o.q?o.q+'º':'eixo');
+ }
+ for(const b of $('chips').children)b.classList.toggle('on',+b.dataset.d===A.d);
+ for(const b of $('seg').querySelectorAll('button'))b.classList.toggle('on',b.dataset.p===st.act);
+}
+function angulo(e){
+ const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const l=p.matrixTransform(svg.getScreenCTM().inverse());
+ if(Math.hypot(l.x,l.y)<.05)return null;
+ let d=Math.atan2(-l.y,l.x)*180/Math.PI;if(d<0)d+=360;
+ return snap(d);
+}
+const dist=(a,b)=>{const x=Math.abs(a-b)%360;return Math.min(x,360-x)};
+let arr=false;
+svg.addEventListener('pointerdown',e=>{
+ const d=angulo(e);if(d===null)return;
+ if(st.qOn)st.act=dist(d,st.q)<dist(d,st.p)?'q':'p';
+ arr=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}
+ set(d);e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(!arr)return;const d=angulo(e);if(d!==null)set(d)});
+const fim=()=>{arr=false};
+svg.addEventListener('pointerup',fim);svg.addEventListener('pointercancel',fim);
+svg.addEventListener('keydown',e=>{
+ const k=e.key,v=st[st.act];let d=null;
+ if(k==='ArrowRight'||k==='ArrowUp')d=v+(e.shiftKey?15:1);
+ if(k==='ArrowLeft'||k==='ArrowDown')d=v-(e.shiftKey?15:1);
+ if(k==='PageUp')d=NOT.find(n=>n>v)??360;
+ if(k==='PageDown')d=[...NOT].reverse().find(n=>n<v)??330;
+ if(d!==null){e.preventDefault();set(d)}
+});
+R.addEventListener('input',()=>set(snap(+R.value)));
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.d)});
+$('tq').addEventListener('click',()=>{
+ st.qOn=!st.qOn;$('tq').setAttribute('aria-pressed',st.qOn);$('tq').textContent=st.qOn?'Ocultar Q':'Mostrar Q';
+ $('seg').hidden=!st.qOn;if(!st.qOn)st.act='p';draw()});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.act=b.dataset.p;draw()}});
+$('fbt').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;st.fx[b.dataset.f]=!st.fx[b.dataset.f];b.setAttribute('aria-pressed',!!st.fx[b.dataset.f]);draw()});
+draw();
+}
+</script>
+</body>
+</html>
