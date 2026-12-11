@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funções trigonométricas</title>
+<meta name="claude:search" content="Página interativa de funções trigonométricas para o Ensino Médio. O aluno move um ponto na circunferência trigonométrica e vê nascer o gráfico do seno, do cosseno ou da tangente; depois mexe nos parâmetros a, b, c e d de y = a + b sen(cx + d) e tenta acertar curvas-desafio. Visual azul, com o seno em púrpura, o cosseno em laranja e a tangente em verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calma, de livro didático, o aluno mexe e observa antes de ler a regra.
+   IDEA: a figura da Seção 2 do capítulo (circunferência e senoide lado a lado), agora em movimento.
+   PICTURE: a circunferência à esquerda ligada ao gráfico à direita por uma linha tracejada.
+   COLOUR and TYPE: azul do módulo 6, seno púrpura, cosseno laranja, tangente verde; Source Sans, como o livro.
+   LAYOUT: faixa azul com o título; parte 1 (a curva nasce), parte 2 (parâmetros e desafio); investigação depois de cada parte. */
+:root{color-scheme:light;--bg:#fff;--ink:#0d2733;--soft:#3d6476;--tema:#0B77A3;--temaBg:#e8f4fa;--linha:#9cc4d6;--sen:#9c32ab;--cos:#c03a0b;--tg:#1f8a24;--fantasma:#9cc4d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08202c;--ink:#e5f3fa;--soft:#9cc6d8;--tema:#4db4e0;--temaBg:#0e2f3f;--linha:#3f7288;--sen:#dc8fe7;--cos:#ff925f;--tg:#6fd16a;--fantasma:#3f7288}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08202c;--ink:#e5f3fa;--soft:#9cc6d8;--tema:#4db4e0;--temaBg:#0e2f3f;--linha:#3f7288;--sen:#dc8fe7;--cos:#ff925f;--tg:#6fd16a;--fantasma:#3f7288}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#0B77A3;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-size:15px;opacity:.9}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2.parte{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tema)}
+.dica{margin:0 0 12px;color:var(--soft);font-size:16px}
+svg.g{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+svg.g *{vector-effect:non-scaling-stroke}
+svg text{font-family:inherit}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+.rl{font-size:16px;color:var(--soft)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.bt{min-height:44px;min-width:48px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;font-weight:600;padding:6px 14px;cursor:pointer}
+.seg button.on{background:var(--k,var(--ink));border-color:var(--k,var(--ink));color:var(--bg)}
+.bt.pri{background:#0B77A3;border-color:#0B77A3;color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tema);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:#0B77A3}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+label.ck input{width:22px;height:22px;accent-color:#0B77A3}
+.card{background:var(--temaBg);border-radius:14px;padding:12px 16px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(24px,4vw,32px);font-weight:700;line-height:1.2;white-space:nowrap}
+.read{display:grid;gap:12px}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.val{border:2px solid var(--k);border-radius:14px;padding:10px 14px}.val .big{color:var(--k)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.05;margin:0 .08em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .15em}
+.aprox{font-size:15px;color:var(--soft);font-weight:400;display:block}
+.lei{font-size:clamp(22px,3.6vw,30px);font-weight:700;text-align:center;margin:6px 0 2px;white-space:nowrap;overflow-x:auto}
+.sl{display:grid;grid-template-columns:2.2em minmax(0,1fr) 4.2em;align-items:center;gap:8px}
+.sl b{font-size:20px;font-style:italic}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.med .card .big{font-size:clamp(20px,3.2vw,26px)}
+.aviso{color:var(--cos);font-weight:600;font-size:16px;margin:4px 0 0}
+.desafio{border:2px dashed var(--tg);border-radius:14px;padding:10px 14px;margin-top:12px}
+.desafio p{margin:4px 0}
+.ok{color:var(--tg);font-weight:700}
+.inv{border:2px solid var(--tema);border-radius:16px;overflow:hidden;margin-top:22px}
+.inv h3{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.duas,.med{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 6 · Capítulo 3</p>
+ <h1>Funções trigonométricas</h1>
+</header>
+
+<main class="band">
+ <h2 class="parte">1. Da circunferência ao gráfico</h2>
+ <p class="dica">Mova o ponto <b>P</b> (controle abaixo, ou toque na circunferência) e acompanhe o gráfico que ele desenha. O arco <i>x</i> vai até duas voltas.</p>
+ <svg class="g" id="s1" role="img" aria-label="Circunferência trigonométrica ligada ao gráfico da função escolhida"></svg>
+ <div class="grid2">
+  <div>
+   <div class="row"><span class="rl">Função:</span>
+    <span class="seg" id="fn1">
+     <button type="button" data-f="sen" class="on" style="--k:var(--sen)">seno</button>
+     <button type="button" data-f="cos" style="--k:var(--cos)">cosseno</button>
+     <button type="button" data-f="tg" style="--k:var(--tg)">tangente</button>
+    </span>
+   </div>
+   <input type="range" id="r1" min="0" max="720" step="1" value="0" aria-label="Arco x em graus">
+   <div class="row">
+    <button type="button" class="bt pri" id="play">▶ Dar a volta</button>
+    <button type="button" class="bt" id="zero">Recomeçar</button>
+    <label class="ck"><input type="checkbox" id="fant"> Mostrar a curva inteira</label>
+   </div>
+  </div>
+  <div class="read" aria-live="polite">
+   <div class="duas">
+    <div class="card"><div class="lab">Arco <i>x</i></div><div class="big" id="vx"></div></div>
+    <div class="val" id="vb" style="--k:var(--sen)"><div class="lab" id="vl">sen <i>x</i></div><div class="big" id="vy"></div></div>
+   </div>
+   <div class="lab" id="volta"></div>
+  </div>
+ </div>
+
+ <div class="inv">
+  <h3>Investigação</h3>
+  <ol>
+   <li>Com o seno, deixe P dar uma volta completa. Em que arcos o gráfico atinge o maior valor? E o menor? O que acontece com o gráfico na segunda volta?
+    <details><summary>Conferir</summary><p>O seno é a ordenada de P: vale 1 em <i>x</i> = π/2 e −1 em <i>x</i> = 3π/2. Na segunda volta P passa pelos mesmos pontos, então o gráfico se repete: o período é 2π.</p></details></li>
+   <li>Troque para o cosseno. Que valor ele tem em <i>x</i> = 0? Comparando com o seno, quanto o gráfico do cosseno parece estar deslocado?
+    <details><summary>Conferir</summary><p>O cosseno é a abscissa de P e começa em 1, no máximo. O gráfico é a mesma senoide deslocada π/2 para a esquerda: cos <i>x</i> = sen(<i>x</i> + π/2).</p></details></li>
+   <li>Troque para a tangente e leve P devagar até perto de 90°. O que acontece com o ponto T na reta tangente? Existe tg 90°? De quanto em quanto o gráfico se repete?
+    <details><summary>Conferir</summary><p>Perto de 90°, a reta que passa por O e P fica quase vertical e encontra a reta tangente cada vez mais longe: T dispara. Em 90° as duas retas são paralelas, então tg 90° não existe, e o gráfico tem ali uma assíntota. A tangente se repete a cada π, meia volta.</p></details></li>
+  </ol>
+ </div>
+
+ <hr class="sep">
+
+ <h2 class="parte">2. Mexendo nos parâmetros</h2>
+ <p class="dica">Mude um parâmetro de cada vez e observe o que acontece com a curva. A linha tracejada clara é o gráfico de partida.</p>
+ <div class="lei" id="lei"></div>
+ <svg class="g" id="s2" role="img" aria-label="Gráfico da função com os parâmetros escolhidos"></svg>
+ <div class="grid2">
+  <div>
+   <div class="row"><span class="rl">Partir de:</span>
+    <span class="seg" id="fn2">
+     <button type="button" data-f="sen" class="on" style="--k:var(--sen)">seno</button>
+     <button type="button" data-f="cos" style="--k:var(--cos)">cosseno</button>
+    </span>
+   </div>
+   <div class="sl"><b>a</b><input type="range" id="pa" min="-3" max="3" step="0.5" value="0" aria-label="Parâmetro a"><output id="oa"></output></div>
+   <div class="sl"><b>b</b><input type="range" id="pb" min="-3" max="3" step="0.5" value="1" aria-label="Parâmetro b"><output id="ob"></output></div>
+   <div class="sl"><b>c</b><input type="range" id="pc" min="1" max="16" step="1" value="4" aria-label="Parâmetro c"><output id="oc"></output></div>
+   <div class="sl"><b>d</b><input type="range" id="pd" min="-24" max="24" step="1" value="0" aria-label="Parâmetro d"><output id="od"></output></div>
+   <p class="aviso" id="b0" hidden>Com b = 0 a curva vira uma reta: não é mais uma senoide.</p>
+   <div class="row"><button type="button" class="bt" id="reset">Voltar a y = sen x</button><button type="button" class="bt" id="bdes" style="color:var(--tg);border-color:var(--tg)">Desafio: acerte a curva</button></div>
+  </div>
+  <div class="read" aria-live="polite">
+   <div class="med">
+    <div class="card"><div class="lab">Valor máximo</div><div class="big" id="mmax"></div></div>
+    <div class="card"><div class="lab">Valor mínimo</div><div class="big" id="mmin"></div></div>
+    <div class="card"><div class="lab">Período</div><div class="big" id="mper"></div></div>
+    <div class="card"><div class="lab">Um ciclo começa em</div><div class="big" id="mini"></div></div>
+   </div>
+   <div class="desafio" id="des" hidden>
+    <p><b>Desafio <span id="dn"></span>.</b> A curva verde tracejada é o gráfico de uma função do tipo <i>y</i> = <i>a</i> + <i>b</i> sen(<i>cx</i> + <i>d</i>) ou <i>y</i> = <i>a</i> + <i>b</i> cos(<i>cx</i> + <i>d</i>). Leia no gráfico o máximo, o mínimo e o período e ajuste os controles até a sua curva cobrir a verde.</p>
+    <p id="dres"></p>
+    <button type="button" class="bt" id="dprox">Outro desafio</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="inv">
+  <h3>Investigação</h3>
+  <ol>
+   <li>Mude só o <i>a</i>. O que acontece com o máximo e o mínimo? E com o período? Em torno de que reta a curva oscila?
+    <details><summary>Conferir</summary><p>O <i>a</i> sobe ou desce a curva inteira: máximo e mínimo mudam juntos, e o período não muda. A curva oscila em torno da reta <i>y</i> = <i>a</i>, o valor médio.</p></details></li>
+   <li>Volte o <i>a</i> para 0 e mude só o <i>b</i>. Qual é a distância do máximo até a reta do meio? E se <i>b</i> for negativo?
+    <details><summary>Conferir</summary><p>A distância é |<i>b</i>|, a amplitude: a imagem fica [<i>a</i> − |<i>b</i>|, <i>a</i> + |<i>b</i>|]. Com <i>b</i> negativo a curva também é refletida no eixo do meio: onde subia, desce.</p></details></li>
+   <li>Mude só o <i>c</i> e anote o período para <i>c</i> = 1, 2, 3 e <span class="fr"><span>1</span><span>2</span></span>. Que regra liga o período ao <i>c</i>?
+    <details><summary>Conferir</summary><p>Os períodos são 2π, π, 2π/3 e 4π. Com <i>c</i> maior, o arco <i>cx</i> anda mais depressa e a volta se completa antes: o período é 2π/|<i>c</i>|.</p></details></li>
+   <li>Com <i>c</i> = 2, faça <i>d</i> ir de 0 a π. Quanto a curva anda? Por que é <span class="fr"><span><i>d</i></span><span>2</span></span>, e não <i>d</i>?
+    <details><summary>Conferir</summary><p>A curva anda π/2 para a esquerda. Como 2<i>x</i> + <i>d</i> = 2(<i>x</i> + <i>d</i>/2), o deslocamento é <i>d</i>/<i>c</i>: o <i>c</i> também encolhe o deslocamento.</p></details></li>
+  </ol>
+ </div>
+</main>
+
+<script>
+{
+const PI=Math.PI, $=id=>document.getElementById(id);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+// número * pi / den, em HTML ou texto
+function piH(num,den,txt){
+ if(num===0)return '0';const g=gcd(num,den);num/=g;den/=g;
+ const s=num<0?'−':'',a=Math.abs(num),top=(a===1?'':a)+'π';
+ if(den===1)return s+top;
+ return txt?s+top+'/'+den:s+fr(top,den);
+}
+function numH(v,txt){ // decimais em .5 ou .25
+ const s=v<0?'−':'',a=Math.abs(v);
+ if(Number.isInteger(a))return s+a;
+ for(const d of [2,4]){const n=a*d;if(Math.abs(n-Math.round(n))<1e-9)return txt?s+Math.round(n)+'/'+d:s+fr(Math.round(n),d)}
+ return s+a.toFixed(2).replace('.',',');
+}
+const dec=(v,k=3)=>(v<0?'−':'')+Math.abs(v).toFixed(k).replace('.',',');
+// valores exatos
+const TS={0:'0',30:fr(1,2),45:fr('√2',2),60:fr('√3',2),90:'1'},TT={0:'0',30:fr('√3',3),45:'1',60:'√3'};
+function exato(f,deg){
+ if(f==='cos')deg+=90;
+ const m=((deg%360)+360)%360;
+ if(f==='tg'){
+  const r=m%180;if(r===90)return 'não existe';
+  const ref=r<=90?r:180-r,neg=r>90;if(!(ref in TT))return null;
+  return (neg&&ref?'−':'')+TT[ref];
+ }
+ let ref,neg=false;
+ if(m<=90)ref=m;else if(m<=180)ref=180-m;else if(m<=270){ref=m-180;neg=true}else{ref=360-m;neg=true}
+ if(!(ref in TS))return null;return (neg&&ref?'−':'')+TS[ref];
+}
+const FN={sen:Math.sin,cos:Math.cos,tg:Math.tan},COR={sen:'var(--sen)',cos:'var(--cos)',tg:'var(--tg)'};
+const NOME={sen:'sen',cos:'cos',tg:'tg'};
+function ppu(svg,vbW){return (svg.clientWidth||600)/vbW}
+
+/* ---------- Parte 1 ---------- */
+const s1=$('s1'),r1=$('r1');let f1='sen',deg=0,anim=null,last=0;
+function desenha1(){
+ const wide=(s1.clientWidth||600)>=640, k=wide?.62:.4, ox=1.6, W=4*PI*k;
+ const yl=f1==='tg'?2.4:1.35, x0=-1.35, vbW=ox+W+.5-x0, vbH=2*yl;
+ s1.setAttribute('viewBox',`${x0} ${-yl} ${vbW} ${vbH}`);
+ const u=ppu(s1,vbW), fs=n=>(n/u).toFixed(4);
+ const X=t=>ox+t*k, Y=y=>-y, c=COR[f1], x=deg*PI/180;
+ const co=Math.cos(x), se=Math.sin(x), tv=Math.tan(x);
+ let h='';
+ // eixos
+ h+=`<line x1="-1.3" x2="1.3" y1="0" y2="0" stroke="var(--ink)" stroke-width="1.1"/>`;
+ h+=`<line y1="${-yl+.05}" y2="${yl-.05}" x1="0" x2="0" stroke="var(--ink)" stroke-width="1.1"/>`;
+ h+=`<line x1="${ox}" x2="${ox+W+.35}" y1="0" y2="0" stroke="var(--ink)" stroke-width="1.1"/>`;
+ h+=`<line x1="${ox}" x2="${ox}" y1="${-yl+.05}" y2="${yl-.05}" stroke="var(--ink)" stroke-width="1.1"/>`;
+ // marcas do eixo x do gráfico
+ const lb=['π/2','π','3π/2','2π','5π/2','3π','7π/2','4π'];
+ for(let i=1;i<=8;i++){
+  const gx=X(i*PI/2);
+  h+=`<line x1="${gx}" x2="${gx}" y1="-.05" y2=".05" stroke="var(--ink)" stroke-width="1"/>`;
+  if(wide||i%2===0)h+=`<text x="${gx}" y="${(.07+14/u).toFixed(3)}" font-size="${fs(13)}" text-anchor="middle" fill="var(--soft)">${lb[i-1]}</text>`;
+ }
+ for(const v of [1,-1]){
+  h+=`<line x1="${ox-.05}" x2="${ox+.05}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ink)" stroke-width="1"/>`;
+  h+=`<text x="${ox-.09}" y="${Y(v)+5/u}" font-size="${fs(13)}" text-anchor="end" fill="var(--soft)">${v<0?'−1':'1'}</text>`;
+  h+=`<line x1="${ox}" x2="${ox+W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linha)" stroke-width="1" stroke-dasharray="3 5"/>`;
+ }
+ h+=`<text x="${ox+W+.4}" y="${-6/u}" font-size="${fs(15)}" font-style="italic" text-anchor="end" fill="var(--ink)">x</text>`;
+ h+=`<text x="${ox+10/u}" y="${-yl+16/u}" font-size="${fs(15)}" font-style="italic" fill="var(--ink)">y</text>`;
+ // assíntotas da tangente
+ if(f1==='tg')for(const a of [PI/2,3*PI/2,5*PI/2,7*PI/2])h+=`<line x1="${X(a)}" x2="${X(a)}" y1="${-yl}" y2="${yl}" stroke="var(--tg)" stroke-width="1" stroke-dasharray="6 5" opacity=".6"/>`;
+ // curva (fantasma e rastro)
+ const curva=(t0,t1)=>{let d='',pen=false;
+  for(let i=0;i<=600;i++){const t=t0+(t1-t0)*i/600;let y=FN[f1](t);
+   if(f1==='tg'&&Math.abs(Math.cos(t))<.02){pen=false;continue}
+   if(Math.abs(y)>yl+.4){pen=false;continue}
+   d+=(pen?'L':'M')+X(t).toFixed(4)+' '+Y(y).toFixed(4);pen=true}
+  return d};
+ if($('fant').checked)h+=`<path d="${curva(0,4*PI)}" fill="none" stroke="var(--fantasma)" stroke-width="2"/>`;
+ if(x>0)h+=`<path d="${curva(0,x)}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;
+ // circunferência
+ h+=`<circle r="1" fill="none" stroke="var(--tema)" stroke-width="2.6"/>`;
+ const xm=x%(2*PI), big=xm>PI?1:0, ra=.22;
+ if(xm>.001)h+=`<path d="M${ra} 0A${ra} ${ra} 0 ${big} 0 ${ra*Math.cos(xm)} ${-ra*Math.sin(xm)}" fill="none" stroke="var(--tema)" stroke-width="2"/>`;
+ const Px=co,Py=se;
+ if(f1==='tg'){
+  h+=`<line x1="1" x2="1" y1="${-yl}" y2="${yl}" stroke="var(--tg)" stroke-width="1.2" opacity=".7"/>`;
+  if(Math.abs(co)>.02&&Math.abs(tv)<yl+.3){
+   h+=`<line x1="${-Px*.0}" y1="0" x2="1" y2="${Y(tv)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+   h+=`<line x1="1" y1="0" x2="1" y2="${Y(tv)}" stroke="var(--tg)" stroke-width="5.5" stroke-linecap="round"/>`;
+   h+=`<line x1="1" y1="${Y(tv)}" x2="${X(x)}" y2="${Y(tv)}" stroke="var(--tg)" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+   h+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${Y(tv)}" stroke="var(--tg)" stroke-width="5.5" stroke-linecap="round"/>`;
+   h+=`<circle cx="1" cy="${Y(tv)}" r="${5/u}" fill="var(--tg)"/><text x="${1+9/u}" y="${Y(tv)-6/u}" font-size="${fs(15)}" font-weight="700" fill="var(--tg)">T</text>`;
+   h+=`<circle cx="${X(x)}" cy="${Y(tv)}" r="${6/u}" fill="var(--tg)" stroke="var(--bg)" stroke-width="2"/>`;
+  }
+ }else if(f1==='sen'){
+  h+=`<line x1="${Px}" y1="0" x2="${Px}" y2="${Y(Py)}" stroke="var(--sen)" stroke-width="5.5" stroke-linecap="round"/>`;
+  h+=`<line x1="${Px}" y1="${Y(Py)}" x2="${X(x)}" y2="${Y(Py)}" stroke="var(--sen)" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  h+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${Y(Py)}" stroke="var(--sen)" stroke-width="5.5" stroke-linecap="round"/>`;
+  h+=`<circle cx="${X(x)}" cy="${Y(Py)}" r="${6/u}" fill="var(--sen)" stroke="var(--bg)" stroke-width="2"/>`;
+ }else{
+  h+=`<line x1="0" y1="0" x2="${Px}" y2="0" stroke="var(--cos)" stroke-width="5.5" stroke-linecap="round"/>`;
+  h+=`<line x1="${Px}" y1="${Y(Py)}" x2="${Px}" y2="0" stroke="var(--cos)" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  h+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${Y(co)}" stroke="var(--cos)" stroke-width="5.5" stroke-linecap="round"/>`;
+  h+=`<circle cx="${X(x)}" cy="${Y(co)}" r="${6/u}" fill="var(--cos)" stroke="var(--bg)" stroke-width="2"/>`;
+ }
+ h+=`<line x1="0" y1="0" x2="${Px}" y2="${Y(Py)}" stroke="var(--ink)" stroke-width="1.8"/>`;
+ h+=`<circle cx="1" cy="0" r="${3.5/u}" fill="var(--ink)"/>`;
+ h+=`<circle cx="${Px}" cy="${Y(Py)}" r="${8/u}" fill="var(--tema)" stroke="var(--bg)" stroke-width="2"/>`;
+ const lx=Px*1.17,ly=Py*1.17;
+ h+=`<text x="${lx}" y="${Y(ly)+5/u}" font-size="${fs(16)}" font-weight="700" text-anchor="middle" fill="var(--ink)">P</text>`;
+ s1.innerHTML=h;
+ // leitura
+ r1.value=deg;
+ const den=deg%15===0?12:180, num=deg%15===0?deg/15:deg;
+ $('vx').innerHTML=(deg===0?'0':piH(num,den))+` <span class="aprox">${deg}° · ${dec(x,2)} rad</span>`;
+ const ex=deg%15===0?exato(f1,deg):null, vb=$('vb');
+ vb.style.setProperty('--k',c);$('vl').innerHTML=NOME[f1]+' <i>x</i>';
+ const val=f1==='sen'?se:f1==='cos'?co:tv;
+ if(ex==='não existe')$('vy').innerHTML='<span style="font-size:.7em">não existe</span>';
+ else $('vy').innerHTML=(ex??dec(val))+(ex&&ex!=='0'&&!/^−?1$/.test(ex)?` <span class="aprox">≈ ${dec(val)}</span>`:'');
+ $('volta').textContent=deg>360?'Segunda volta: o ponto P passa de novo pelos mesmos lugares.':deg===360?'Uma volta completa.':'';
+}
+function setDeg(d){deg=Math.max(0,Math.min(720,Math.round(d)));desenha1()}
+r1.addEventListener('input',()=>{parar();setDeg(+r1.value)});
+$('fn1').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f1=b.dataset.f;for(const o of $('fn1').children)o.classList.toggle('on',o===b);desenha1()});
+$('fant').addEventListener('change',desenha1);
+$('zero').addEventListener('click',()=>{parar();setDeg(0)});
+const reduz=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function parar(){if(anim){cancelAnimationFrame(anim);anim=null}$('play').textContent='▶ Dar a volta'}
+let fd=0;
+function passo(t){const dt=last?t-last:16;last=t;fd=Math.min(720,fd+dt*.09);deg=Math.round(fd);desenha1();
+ if(fd>=720){parar();return}anim=requestAnimationFrame(passo)}
+$('play').addEventListener('click',()=>{
+ if(anim){parar();return}
+ if(deg>=720)deg=0;
+ if(reduz){setDeg(deg+90);return}
+ fd=deg;last=0;$('play').textContent='❚❚ Pausar';anim=requestAnimationFrame(passo)});
+// toque na circunferência
+function toque(ev){
+ const pt=s1.createSVGPoint?s1.createSVGPoint():null;if(!pt||!s1.getScreenCTM)return;
+ pt.x=ev.clientX;pt.y=ev.clientY;const l=pt.matrixTransform(s1.getScreenCTM().inverse());
+ if(l.x>1.4)return;
+ let a=Math.atan2(-l.y,l.x)*180/PI;if(a<0)a+=360;
+ const volta=deg>=360&&deg<720?360:0;parar();setDeg(a+volta);
+}
+let arr=false;
+s1.addEventListener('pointerdown',e=>{arr=true;toque(e)});
+s1.addEventListener('pointermove',e=>{if(arr)toque(e)});
+addEventListener('pointerup',()=>{arr=false});
+
+/* ---------- Parte 2 ---------- */
+const s2=$('s2');let f2='sen';
+const P={a:$('pa'),b:$('pb'),c:$('pc'),d:$('pd')};
+const DES=[
+ {f:'sen',a:1,b:2,c:8,d:-6},{f:'cos',a:2,b:1,c:4,d:0},{f:'sen',a:0,b:3,c:2,d:0},
+ {f:'cos',a:-2,b:1.5,c:12,d:0},{f:'sen',a:1.5,b:-1,c:4,d:6},{f:'cos',a:0,b:2,c:8,d:-12}];
+let des=null,dk=0;
+const val=(o,t)=>o.a+o.b*FN[o.f](o.c/4*t+o.d*PI/12);
+function atual(){return{f:f2,a:+P.a.value,b:+P.b.value,c:+P.c.value,d:+P.d.value}}
+function lei(o,txt){
+ const it=s=>txt?s:`<i>${s}</i>`;
+ const cH=o.c===4?'':numH(o.c/4,txt);
+ let arg=cH+it('x');
+ if(o.d!==0)arg+=(o.d>0?' + ':' − ')+piH(Math.abs(o.d),12,txt);
+ const temP=o.c!==4||o.d!==0, fx=NOME[o.f]+(temP?'('+arg+')':' '+arg);
+ if(o.b===0)return it('y')+' = '+numH(o.a,txt);
+ let s=it('y')+' = ';
+ const bA=Math.abs(o.b), bH=bA===1?'':numH(bA,txt);
+ if(o.a!==0)s+=numH(o.a,txt)+(o.b<0?' − ':' + ')+bH+fx;
+ else s+=(o.b<0?'−':'')+bH+fx;
+ return s;
+}
+function desenha2(){
+ const o=atual(), wide=(s2.clientWidth||600)>=640, sx=1, sy=.55, xa=-2*PI, xb=2*PI, yl=6.6;
+ const X=t=>t*sx, Y=y=>-y*sy, x0=xa-.3, vbW=(xb-xa)+.75, vbH=2*yl*sy;
+ s2.setAttribute('viewBox',`${x0} ${-yl*sy} ${vbW} ${vbH}`);
+ const u=ppu(s2,vbW), fs=n=>(n/u).toFixed(4);
+ let h='';
+ for(let v=-6;v<=6;v++)if(v)h+=`<line x1="${X(xa)}" x2="${X(xb)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linha)" stroke-width="1" opacity="${v%2?'.35':'.7'}"/>`;
+ h+=`<line x1="${X(xa)}" x2="${X(xb)+.3}" y1="0" y2="0" stroke="var(--ink)" stroke-width="1.1"/>`;
+ h+=`<line x1="0" x2="0" y1="${Y(6.4)}" y2="${Y(-6.4)}" stroke="var(--ink)" stroke-width="1.1"/>`;
+ h+=`<text x="${X(xb)+.35}" y="${-6/u}" font-size="${fs(15)}" font-style="italic" text-anchor="end" fill="var(--ink)">x</text>`;
+ h+=`<text x="${10/u}" y="${Y(6.4)+14/u}" font-size="${fs(15)}" font-style="italic" fill="var(--ink)">y</text>`;
+ for(let i=-4;i<=4;i++)if(i){const gx=X(i*PI/2);
+  h+=`<line x1="${gx}" x2="${gx}" y1="-.06" y2=".06" stroke="var(--ink)" stroke-width="1"/>`;
+  if(wide||i%2===0)h+=`<text x="${gx}" y="${(.08+14/u).toFixed(3)}" font-size="${fs(13)}" text-anchor="middle" fill="var(--soft)">${piH(i,2,true)}</text>`;}
+ for(let v=-6;v<=6;v+=2)if(v)h+=`<text x="${-8/u}" y="${Y(v)+5/u}" font-size="${fs(13)}" text-anchor="end" fill="var(--soft)">${v<0?'−'+(-v):v}</text>`;
+ const path=(q)=>{let d='';for(let i=0;i<=800;i++){const t=xa+(xb-xa)*i/800;d+=(i?'L':'M')+X(t).toFixed(4)+' '+Y(val(q,t)).toFixed(4)}return d};
+ h+=`<path d="${path({f:f2,a:0,b:1,c:4,d:0})}" fill="none" stroke="var(--fantasma)" stroke-width="2" stroke-dasharray="7 5"/>`;
+ if(des)h+=`<path d="${path(des)}" fill="none" stroke="var(--tg)" stroke-width="6" stroke-dasharray="10 7" opacity=".55"/>`;
+ // reta do meio
+ h+=`<line x1="${X(xa)}" x2="${X(xb)}" y1="${Y(o.a)}" y2="${Y(o.a)}" stroke="var(--tema)" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+ h+=`<path d="${path(o)}" fill="none" stroke="${COR[f2]}" stroke-width="3.2"/>`;
+ // período: colchete a partir do início do ciclo
+ if(o.b!==0){
+  const T=2*PI/(o.c/4); let s=-(o.d*PI/12)/(o.c/4);
+  while(s<xa)s+=T; while(s-T>=xa)s-=T;
+  const top=o.a+Math.abs(o.b)+.7;
+  h+=`<circle cx="${X(s)}" cy="${Y(o.a)}" r="${6/u}" fill="var(--tema)" stroke="var(--bg)" stroke-width="2"/>`;
+  if(s+T<=xb+1e-9&&top<6.5){
+   h+=`<path d="M${X(s)} ${Y(top-.35)}V${Y(top)}H${X(s+T)}V${Y(top-.35)}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
+   h+=`<text x="${X(s+T/2)}" y="${Y(top)-6/u}" font-size="${fs(13)}" text-anchor="middle" fill="var(--ink)">período</text>`;
+  }
+ }
+ s2.innerHTML=h;
+ // leituras
+ $('oa').innerHTML=numH(o.a);$('ob').innerHTML=numH(o.b);$('oc').innerHTML=numH(o.c/4);$('od').innerHTML=piH(o.d,12);
+ $('lei').innerHTML=lei(o);
+ $('b0').hidden=o.b!==0;
+ $('mmax').innerHTML=numH(o.a+Math.abs(o.b));$('mmin').innerHTML=numH(o.a-Math.abs(o.b));
+ $('mper').innerHTML=o.b===0?'—':piH(8,o.c);
+ // início do ciclo: x = -d/c = -(o.d/12)π/(o.c/4) = -o.d*4/(12*o.c) π
+ $('mini').innerHTML=o.b===0?'—':'<i>x</i> = '+piH(-o.d,3*o.c);
+ if(des){
+  let mx=0;for(let i=0;i<=240;i++){const t=xa+(xb-xa)*i/240;mx=Math.max(mx,Math.abs(val(o,t)-val(des,t)))}
+  $('dres').innerHTML=mx<.03?`<span class="ok">Acertou!</span> A curva verde era ${lei(des)}.${lei(des,true)===lei(o,true)?'':' A sua lei é outra, mas descreve a mesma curva.'}`:'';
+ }
+}
+for(const k in P)P[k].addEventListener('input',desenha2);
+$('fn2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f2=b.dataset.f;for(const o of $('fn2').children)o.classList.toggle('on',o===b);desenha2()});
+function base(){P.a.value=0;P.b.value=1;P.c.value=4;P.d.value=0}
+$('reset').addEventListener('click',()=>{base();f2='sen';for(const o of $('fn2').children)o.classList.toggle('on',o.dataset.f==='sen');des=null;$('des').hidden=true;desenha2()});
+function novoDes(){des=DES[dk%DES.length];dk++;$('dn').textContent=((dk-1)%DES.length)+1;$('des').hidden=false;base();desenha2()}
+$('bdes').addEventListener('click',novoDes);$('dprox').addEventListener('click',novoDes);
+
+if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{desenha1();desenha2()});ro.observe(document.body)}
+desenha1();desenha2();
+}
+</script>
+</body>
+</html>
