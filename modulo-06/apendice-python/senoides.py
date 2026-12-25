@@ -1,7 +1,7 @@
 # y = sen x (.) e y = b·sen(c·x) (*), x de 0 a 2π.
 import math
 b = 2     # amplitude da nova senoide
-c = 2     # o período da nova senoide é 2π/c
+c = 2     # o período da nova senoide é 2π/|c|
 pontos = 41              # x de 0 a 2π, de π/20 em π/20
 for k in range(6, -7, -1):  # y = 3; 2,5; ...; -3
     y = k / 2
@@ -18,4 +18,5 @@ for k in range(6, -7, -1):  # y = 3; 2,5; ...; -3
             linha = linha + " "
     print(linha)
 print("      0         π/2       π        3π/2      2π")
-print(f"amplitude: {abs(b)}  período: {2*math.pi/c:.2f}")
+periodo = 2 * math.pi / abs(c)
+print(f"amplitude: {abs(b)}  período: {periodo:.2f}")
