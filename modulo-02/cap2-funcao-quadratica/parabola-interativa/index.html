@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Função quadrática: a parábola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0d1b3e;--soft:#3b4b7d;--tema:#CC3F0C;--temaBg:#fff0ea;--linha:#f0b39c;--azul:#055eb4;--lar:#c03a0b;--verde:#177a1c;--roxo:#8a2b9a;--fantasma:#f0b39c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ff9a70;--temaBg:#2c2350;--linha:#7a5a8f;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#7a5a8f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ff9a70;--temaBg:#2c2350;--linha:#7a5a8f;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#7a5a8f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#CC3F0C;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-size:15px}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2.parte{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tema)}
+.dica{margin:0 0 12px;color:var(--soft);font-size:16px}
+svg.g{display:block;width:100%;user-select:none;-webkit-user-select:none;overflow:hidden}
+svg.g .pega{cursor:grab;touch-action:none}
+svg.mexe{touch-action:pan-y;cursor:grab}
+svg text{font-family:inherit}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+.rl{font-size:16px;color:var(--soft)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.bt{min-height:44px;min-width:48px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:6px 14px;cursor:pointer}
+.seg button.on{background:var(--tema);border-color:var(--tema);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid var(--tema);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tema)}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+label.ck input{width:22px;height:22px;accent-color:var(--tema)}
+.card{background:var(--temaBg);border-radius:14px;padding:10px 16px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.25}
+.val{border:2px solid var(--k);border-radius:14px;padding:10px 14px}.val .big{color:var(--k)}
+.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.lei{font-size:clamp(20px,3.4vw,30px);font-weight:700;text-align:center;margin:6px 0 2px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.lei2{text-align:center;color:var(--soft);font-size:17px;margin:0 0 10px}
+.sl{display:grid;grid-template-columns:var(--r,2.2em) minmax(0,1fr) 3.6em;align-items:center;gap:8px}
+.sl>span:first-child{font-weight:700}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+.aviso{color:var(--lar);font-weight:600;font-size:16px;margin:4px 0}
+.desafio{border:2px dashed var(--verde);border-radius:14px;padding:10px 14px;margin-top:12px}
+.desafio p{margin:4px 0}
+.ok{color:var(--verde);font-weight:700}
+.inv{border:2px solid var(--tema);border-radius:16px;overflow:hidden;margin-top:22px}
+.inv h3{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 2 · Capítulo 2</p>
+ <h1>A parábola e seus coeficientes</h1>
+</header>
+
+<main class="band">
+ <p class="dica" id="dica"></p>
+ <div class="main">
+  <section>
+   <div class="lei" id="lei"></div>
+   <div class="lei2" id="lei2"></div>
+   <svg class="g" id="s" role="img" aria-label="Gráfico da função quadrática com os coeficientes escolhidos"></svg>
+  </section>
+  <section>
+   <div class="row"><span class="rl">Forma:</span><span class="seg" id="modo"><button type="button" data-v="can" class="on" aria-pressed="true">canônica</button><button type="button" data-v="ger" aria-pressed="false">geral</button></span></div>
+   <div id="ctrl"></div>
+   <p class="aviso" id="a0" hidden></p>
+   <div class="row">
+    <label class="ck"><input type="checkbox" id="fan" checked> <span>Mostrar <i>y</i> = <i>x</i>²</span></label>
+    <label class="ck"><input type="checkbox" id="zer"> Mostrar os zeros</label>
+   </div>
+   <div class="row"><button type="button" class="bt" id="volta">Voltar a <i>y</i> = <i>x</i>²</button><button type="button" class="bt" id="bdes" style="color:var(--verde);border-color:var(--verde)">Desafio: acerte a parábola</button></div>
+   <div class="desafio" id="des" hidden aria-live="polite">
+    <p><b>Desafio <span id="dn"></span>.</b> Leia no gráfico o vértice e mais um ponto da parábola verde tracejada, pense na lei e só depois ajuste os controles.</p>
+    <p id="dres"></p>
+    <div class="row"><button type="button" class="bt" id="dprox">Outro desafio</button><button type="button" class="bt" id="dfim">Sair do desafio</button></div>
+   </div>
+   <div class="med" id="med">
+    <div class="card"><div class="lab">Vértice</div><div class="big" id="vv"></div></div>
+    <div class="card"><div class="lab">Eixo de simetria</div><div class="big" id="ve"></div></div>
+    <div class="card"><div class="lab" id="lm"></div><div class="big" id="vm"></div></div>
+    <div class="card"><div class="lab">Corta o eixo <i>y</i> em</div><div class="big" id="vc"></div></div>
+   </div>
+   <p class="dica" id="tz" hidden></p>
+  </section>
+ </div>
+
+ <div class="inv">
+  <h3>Investigação</h3>
+  <ol>
+   <li>Na forma canônica, mude só o <i>a</i>. O que acontece com a abertura quando |<i>a</i>| aumenta? E quando <i>a</i> passa de positivo a negativo? O vértice sai do lugar?
+    <details><summary>Conferir</summary><p>Quanto maior o |<i>a</i>|, mais fechada é a parábola. Com <i>a</i> &gt; 0 a concavidade é para cima e, com <i>a</i> &lt; 0, para baixo. O vértice não se move: em <i>x</i> = <i>x<sub>v</sub></i> o quadrado vale zero, qualquer que seja o <i>a</i>.</p></details></li>
+   <li>Volte a <i>y</i> = <i>x</i>² e faça <i>x<sub>v</sub></i> = 3. Para que lado a parábola andou? Que sinal aparece na lei? Tente também <i>x<sub>v</sub></i> = −3.
+    <details><summary>Conferir</summary><p>Com <i>x<sub>v</sub></i> = 3 ela anda 3 unidades para a direita, e a lei é (<i>x</i> − 3)². Com <i>x<sub>v</sub></i> = −3, anda para a esquerda, e a lei é (<i>x</i> + 3)². O vértice fica no valor de <i>x</i> que anula o quadrado.</p></details></li>
+   <li>Faça <i>a</i> = 1 e mude só o <i>y<sub>v</sub></i>. Para que valores de <i>y<sub>v</sub></i> a parábola corta o eixo <i>x</i> em dois pontos? E se <i>a</i> = −1?
+    <details><summary>Conferir</summary><p>Com <i>a</i> = 1 a parábola abre para cima, e precisa ter o vértice abaixo do eixo: <i>y<sub>v</sub></i> &lt; 0. Com <i>a</i> = −1 é o contrário: <i>y<sub>v</sub></i> &gt; 0. Com <i>y<sub>v</sub></i> = 0, ela só encosta no eixo.</p></details></li>
+   <li>Passe para a forma geral, com <i>a</i> = 1. Mude só o <i>c</i> e depois só o <i>b</i>. Quando o <i>b</i> muda, um ponto da parábola fica parado. Qual? Por quê?
+    <details><summary>Conferir</summary><p>O <i>c</i> sobe ou desce a parábola inteira. Quando o <i>b</i> muda, o ponto (0, <i>c</i>), em que a parábola corta o eixo <i>y</i>, fica parado, porque <i>f</i>(0) = <i>a</i> · 0² + <i>b</i> · 0 + <i>c</i> = <i>c</i> não depende de <i>b</i>.</p></details></li>
+  </ol>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// número com vírgula decimal, sinal de menos tipográfico e no máximo k casas
+const num=(v,k=2)=>{let s=(Math.abs(v)<.5*10**-k?0:v).toFixed(k);if(s.includes('.'))s=s.replace(/\.?0+$/,'');return s.replace('-','−').replace('.',',')};
+const exato=(v,k=2)=>Math.abs(v-Math.round(v*10**k)/10**k)<1e-9;
+const aprox=(v,k=2)=>(exato(v,k)?'':'≈ ')+num(v,k);
+// a figura usa 1 unidade = 1 pixel, para o texto ter o mesmo tamanho no celular e no computador
+function tela(svg,razao,min=0,max=1e9){const w=svg.clientWidth||600,h=Math.round(Math.max(min,Math.min(max,w*razao)));
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';return[w,h]}
+const ln=(x1,y1,x2,y2,cor,w=1.5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const tx=(x,y,s,cor='ink',a='middle',f=14,e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" style="fill:var(--${cor})" ${e}>${s}</text>`;
+const pt=(x,y,cor,r=5,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${cor});stroke:var(--bg)" stroke-width="1.5" ${e}/>`;
+const caminho=(p,f=false)=>p.length?'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+(f?'Z':''):'';
+const poli=(p,cor,op,borda='',w=1.5,e='')=>`<path d="${caminho(p,true)}" style="fill:var(--${cor});fill-opacity:${op}${borda?`;stroke:var(--${borda})`:''}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+const curva=(p,cor,w=3,d='')=>`<path d="${caminho(p)}" fill="none" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+function ponteiro(svg,e){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal;return[(e.clientX-r.left)*b.width/r.width,(e.clientY-r.top)*b.height/r.height]}
+// arrastar: ini(x,y,e) devolve falso para não começar
+function arrasta(svg,ini,mov,fim){let on=false;
+ svg.addEventListener('pointerdown',e=>{const[x,y]=ponteiro(svg,e);if(ini(x,y,e)===false)return;on=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(on)mov(...ponteiro(svg,e))});
+ for(const t of['pointerup','pointercancel'])svg.addEventListener(t,()=>{if(on){on=false;fim&&fim()}})}
+function seg(id,f){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca(id,b.dataset.v);f(b.dataset.v)})}
+function marca(id,v){for(const b of $(id).querySelectorAll('button')){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}}
+// par ordenado como no livro: vírgula entre inteiros, ponto e vírgula quando há decimal
+const par=(a,b,k=2)=>{const x=num(a,k),y=num(b,k);return`(${x}${/,/.test(x+y)?';':','} ${y})`};
+
+const s=$('s');
+const V='<i>x<sub>v</sub></i>',W='<i>y<sub>v</sub></i>';
+const CT={can:[['a','<i>a</i>',-3,3,.5],['xv',V,-5,5,.5],['yv',W,-5,5,.5]],ger:[['a','<i>a</i>',-3,3,.5],['b','<i>b</i>',-8,8,1],['c','<i>c</i>',-8,8,1]]};
+const DES=[[1,3,-4],[-1,1,4],[.5,-2,-3],[-2,-3,5],[2,2,-5],[-.5,4,2]];
+let m='can',o={a:1,b:0,c:0,xv:0,yv:0},des=null,dk=0,U=8,preso=false,g=null;
+// as duas formas andam juntas: muda uma, recalcula a outra
+function acerta(){if(m==='can'){o.b=-2*o.a*o.xv;o.c=o.a*o.xv*o.xv+o.yv}else if(o.a){o.xv=-o.b/(2*o.a);o.yv=o.c-o.b*o.b/(4*o.a)}}
+const coef=a=>a===1?'':a===-1?'−':num(a,3);
+const mais=v=>Math.abs(v)<1e-9?'':(v<0?' − ':' + ')+num(Math.abs(v),3);
+function canonica(a,x,y){if(!a)return num(y,3);return coef(a)+(Math.abs(x)<1e-9?'<i>x</i>²':`(<i>x</i>${mais(-x)})²`)+mais(y)}
+function geral(a,b,c){let r=a?coef(a)+'<i>x</i>²':'';
+ if(Math.abs(b)>1e-9){const t=(Math.abs(b)===1?'':num(Math.abs(b),3))+'<i>x</i>';r+=r?(b<0?' − ':' + ')+t:(b<0?'−':'')+t}
+ return r?r+mais(c):num(c,3)}
+const f=x=>o.a*x*x+o.b*x+o.c;
+function controles(){
+ $('ctrl').innerHTML=CT[m].map(([k,n,a,b,p])=>{const v=o[k],l=Math.max(b,Math.ceil(Math.abs(v)));
+  return`<div class="sl"><span>${n}</span><input type="range" id="r_${k}" min="${-l}" max="${l}" step="${exato(v/p,6)?p:'any'}" value="${v}" aria-label="${{a:'a',b:'b',c:'c',xv:'x do vértice',yv:'y do vértice'}[k]}"><output id="o_${k}"></output></div>`}).join('');
+ for(const[k,,,,p]of CT[m])$('r_'+k).addEventListener('input',e=>{o[k]=Math.round(e.target.value/p)*p;e.target.step=p;acerta();desenha()});
+ $('dica').innerHTML=m==='can'?'Mexa nos controles, um de cada vez, ou arraste o vértice <b>V</b> no gráfico.':'Mexa nos controles, um de cada vez, e observe o que muda e o que fica parado.'}
+function desenha(){
+ const[w,h]=tela(s,.95,0,560);
+ if(!preso){const mx=o.a?Math.max(Math.abs(o.xv),Math.abs(o.yv),Math.abs(o.c)*.8):8;U=[8,12,16,24,48,96].find(u=>mx<=u*.86)||96}
+ const k=Math.min(w,h)/(2*U),ox=w/2,oy=h/2,X=x=>ox+x*k,Y=y=>oy-y*k;g={k,ox,oy};
+ const p=U<=8?1:U<=16?2:U<=24?4:10,rot=U<=8?2:p;let q='';
+ for(let i=-Math.floor(w/2/k/p)*p;i<=w/2/k;i+=p){if(i)q+=ln(X(i),0,X(i),h,'linha',.6);if(i&&i%rot===0&&X(i)>14&&X(i)<w-26)q+=tx(X(i),oy+17,num(i),'soft','middle',13)}
+ for(let i=-Math.floor(h/2/k/p)*p;i<=h/2/k;i+=p){if(i)q+=ln(0,Y(i),w,Y(i),'linha',.6);if(i&&i%rot===0&&Y(i)>22&&Y(i)<h-6)q+=tx(ox-6,Y(i)+4,num(i),'soft','end',13)}
+ q+=ln(0,oy,w,oy,'ink',1.3)+ln(ox,0,ox,h,'ink',1.3)+tx(w-10,oy-7,'x','ink','middle',16,'font-style="italic"')+tx(ox+12,14,'y','ink','middle',16,'font-style="italic"');
+ const graf=(fn,cor,lw,d)=>{const P=[];for(let i=-20;i<=w+20;i+=2){const y=Y(fn((i-ox)/k));P.push([i,Math.max(-3000,Math.min(3000,y))])}return curva(P,cor,lw,d)};
+ if($('fan').checked)q+=graf(x=>x*x,'azul',1.8,'2 6');
+ if(des)q+=graf(x=>des[0]*(x-des[1])**2+des[2],'verde',3.5,'9 7');
+ if(o.a)q+=ln(X(o.xv),0,X(o.xv),h,'tema',1.2,'5 5');
+ q+=graf(f,'tema',3.2);
+ q+=pt(ox,Y(o.c),'roxo',4.5);
+ const D=o.b*o.b-4*o.a*o.c,z=o.a&&D>-1e-9?[(-o.b-Math.sqrt(Math.max(0,D)))/(2*o.a),(-o.b+Math.sqrt(Math.max(0,D)))/(2*o.a)].sort((a,b)=>a-b):[];
+ if($('zer').checked)for(const r of z)q+=pt(X(r),oy,'verde',5.5);
+ if(o.a){const vx=X(o.xv),vy=Y(o.yv);
+  q+=pt(vx,vy,'tema',m==='can'?9:6)+(m==='can'?`<circle class="pega" id="pV" cx="${vx}" cy="${vy}" r="26" fill="transparent"/>`:'')
+   +tx(vx+13,vy+(o.a>0?20:-12),'V','tema','start',17,'font-weight="700" pointer-events="none"')}
+ s.innerHTML=q;
+ const c=canonica(o.a,o.xv,o.yv),ge=geral(o.a,o.b,o.c),apx=!(exato(o.xv,3)&&exato(o.yv,3));
+ $('lei').innerHTML='<i>f</i>(<i>x</i>) = '+(m==='can'?c:ge);
+ $('lei2').innerHTML=!o.a?'&nbsp;':m==='can'?`forma geral: ${ge}`:`forma canônica: ${apx?'≈ ':''}${c}`;
+ for(const[k]of CT[m]){$('o_'+k).textContent=num(o[k],3);$('r_'+k).value=o[k]}
+ $('a0').hidden=!!o.a;$('a0').innerHTML='Com <i>a</i> = 0 o termo <i>x</i>² some: o gráfico é uma reta, e a função não é quadrática.';
+ $('med').hidden=!o.a;
+ if(o.a){$('vv').textContent=par(o.xv,o.yv);$('ve').innerHTML=`<i>x</i> = ${num(o.xv)}`;
+  $('lm').textContent=o.a>0?'Valor mínimo':'Valor máximo';$('vm').textContent=num(o.yv);$('vc').textContent=par(0,o.c,3)}
+ $('tz').hidden=!$('zer').checked||!o.a;
+ $('tz').innerHTML=!z.length?'A parábola não corta o eixo <i>x</i>: a função não tem zeros reais.':Math.abs(z[0]-z[1])<1e-6?`A parábola encosta no eixo <i>x</i> num só ponto: <i>x</i> ${exato(z[0])?'=':'≈'} ${num(z[0])}.`:`Zeros da função: <i>x</i> ${exato(z[0])?'=':'≈'} ${num(z[0])} e <i>x</i> ${exato(z[1])?'=':'≈'} ${num(z[1])}.`;
+ if(des)$('dres').innerHTML=Math.abs(o.a-des[0])+Math.abs(o.xv-des[1])+Math.abs(o.yv-des[2])<1e-6?`<span class="ok">Acertou!</span> A lei é <i>f</i>(<i>x</i>) = ${canonica(...des)}.`:''}
+function reset(){o={a:1,b:0,c:0,xv:0,yv:0};controles();desenha()}
+function novo(){des=DES[dk%DES.length];$('dn').textContent=dk%DES.length+1;dk++;$('des').hidden=false;m='can';marca('modo',m);reset()}
+seg('modo',v=>{acerta();m=v;controles();desenha()});
+$('volta').onclick=reset;$('bdes').onclick=novo;$('dprox').onclick=novo;$('dfim').onclick=()=>{des=null;$('des').hidden=true;desenha()};
+$('fan').onchange=$('zer').onchange=desenha;
+arrasta(s,(x,y,e)=>{if(m!=='can'||!o.a||e.target.id!=='pV')return false;preso=true},(x,y)=>{
+ const l=v=>Math.max(-5,Math.min(5,Math.round(v*2)/2));o.xv=l((x-g.ox)/g.k);o.yv=l((g.oy-y)/g.k);acerta();for(const k of['xv','yv'])$('r_'+k).step=.5;desenha()},()=>{preso=false;desenha()});
+addEventListener('resize',desenha);
+controles();desenha();
+}
+</script>
+</body>
+</html>

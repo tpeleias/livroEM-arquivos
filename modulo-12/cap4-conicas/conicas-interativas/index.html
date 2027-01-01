@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cônicas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0d1b3e;--soft:#3b4b7d;--tema:#D50688;--temaBg:#fdeaf5;--linha:#f0a6d3;--azul:#055eb4;--lar:#c03a0b;--verde:#177a1c;--roxo:#8a2b9a;--fantasma:#f0a6d3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ff85cb;--temaBg:#38204f;--linha:#8f5590;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#8f5590}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ff85cb;--temaBg:#38204f;--linha:#8f5590;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#8f5590}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#D50688;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-size:15px}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2.parte{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tema)}
+.dica{margin:0 0 12px;color:var(--soft);font-size:16px}
+svg.g{display:block;width:100%;user-select:none;-webkit-user-select:none;overflow:hidden}
+svg.g .pega{cursor:grab;touch-action:none}
+svg.mexe{touch-action:pan-y;cursor:grab}
+svg text{font-family:inherit}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+.rl{font-size:16px;color:var(--soft)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.bt{min-height:44px;min-width:48px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:6px 14px;cursor:pointer}
+.seg button.on{background:var(--tema);border-color:var(--tema);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid var(--tema);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tema)}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+label.ck input{width:22px;height:22px;accent-color:var(--tema)}
+.card{background:var(--temaBg);border-radius:14px;padding:10px 16px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.25}
+.val{border:2px solid var(--k);border-radius:14px;padding:10px 14px}.val .big{color:var(--k)}
+.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.lei{font-size:clamp(20px,3.4vw,30px);font-weight:700;text-align:center;margin:6px 0 2px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.lei2{text-align:center;color:var(--soft);font-size:17px;margin:0 0 10px}
+.sl{display:grid;grid-template-columns:var(--r,2.2em) minmax(0,1fr) 3.6em;align-items:center;gap:8px}
+.sl>span:first-child{font-weight:700}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+.aviso{color:var(--lar);font-weight:600;font-size:16px;margin:4px 0}
+.desafio{border:2px dashed var(--verde);border-radius:14px;padding:10px 14px;margin-top:12px}
+.desafio p{margin:4px 0}
+.ok{color:var(--verde);font-weight:700}
+.inv{border:2px solid var(--tema);border-radius:16px;overflow:hidden;margin-top:22px}
+.inv h3{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+.nome{font-size:clamp(26px,4vw,36px);font-weight:700;color:var(--lar);line-height:1.15}
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 12 · Capítulo 4</p>
+ <h1>Cônicas</h1>
+</header>
+
+<main class="band">
+ <h2 class="parte">1. Um plano corta o cone</h2>
+ <p class="dica">Incline o plano e veja que curva aparece no corte. O ângulo <i>α</i> é o das geratrizes com o eixo; <i>β</i> é o do plano com o eixo. Arraste o cone para girar.</p>
+ <div class="main">
+  <section><svg class="g mexe" id="s1" role="img" aria-label="Superfície cônica de duas folhas cortada por um plano"></svg>
+   <div class="row" style="justify-content:center"><button type="button" class="bt" id="lado">Ver de lado</button><button type="button" class="bt" id="persp">Ver em perspectiva</button></div>
+  </section>
+  <section>
+   <div class="card" aria-live="polite"><div class="nome" id="nome"></div><div id="comp"></div><div class="lab" id="obs"></div></div>
+   <div class="sl" style="--r:2.2em;margin-top:8px"><span><i>β</i></span><input type="range" id="be" min="0" max="90" step="1" value="60" aria-label="Ângulo beta, entre o plano e o eixo"><output id="obe"></output></div>
+   <div class="sl" style="--r:2.2em"><span><i>α</i></span><input type="range" id="al" min="20" max="45" step="1" value="30" aria-label="Ângulo alfa, entre a geratriz e o eixo"><output id="oal"></output></div>
+   <div class="row"><span class="seg" id="ir"><button type="button" data-v="90"><i>β</i> = 90°</button><button type="button" data-v="a"><i>β</i> = <i>α</i></button><button type="button" data-v="0"><i>β</i> = 0°</button></span></div>
+   <p class="dica" style="margin:12px 0 4px">A curva, vista de frente para o plano:</p>
+   <svg class="g" id="s2" role="img" aria-label="A curva do corte vista de frente"></svg>
+  </section>
+ </div>
+ <div class="inv">
+  <h3>Investigação</h3>
+  <ol>
+   <li>Com <i>α</i> = 30°, comece em <i>β</i> = 90° e diminua <i>β</i> devagar. Até que ângulo a curva continua fechada?
+    <details><summary>Conferir</summary><p>Enquanto <i>β</i> &gt; 30°, o plano corta todas as geratrizes da mesma folha, e a curva é fechada: uma circunferência em 90° e uma elipse cada vez mais comprida depois.</p></details></li>
+   <li>Ponha <i>β</i> = <i>α</i> e clique em “Ver de lado”. O que há de especial na posição do plano?
+    <details><summary>Conferir</summary><p>O plano fica paralelo a uma das geratrizes. Ele nunca encontra essa geratriz, e a curva se abre: é uma parábola.</p></details></li>
+   <li>Continue até <i>β</i> = 0°. Quantas folhas o plano corta? Quantas partes tem a curva?
+    <details><summary>Conferir</summary><p>Com <i>β</i> &lt; <i>α</i> o plano corta as duas folhas, e a curva tem dois ramos: é uma hipérbole. Se o segundo ramo não aparece, é porque ele começa acima da parte do cone que está desenhada.</p></details></li>
+   <li>Deixe <i>β</i> = 35° e mude só o <i>α</i>. Dá para passar pelas três curvas sem mexer no plano?
+    <details><summary>Conferir</summary><p>Dá: com <i>α</i> &lt; 35° é elipse, com <i>α</i> = 35° é parábola e com <i>α</i> &gt; 35° é hipérbole. O que decide é a comparação entre <i>β</i> e <i>α</i>.</p></details></li>
+  </ol>
+ </div>
+
+ <hr class="sep">
+
+ <h2 class="parte">2. As distâncias aos focos</h2>
+ <p class="dica" id="dica2"></p>
+ <div class="row"><span class="seg" id="tipo"><button type="button" data-v="par">parábola</button><button type="button" data-v="eli">elipse</button><button type="button" data-v="hip">hipérbole</button></span></div>
+ <div class="main">
+  <section><div class="lei" id="eq"></div><svg class="g" id="s3" role="img" aria-label="A cônica com os focos e o ponto P"></svg></section>
+  <section>
+   <div id="ct"></div>
+   <div class="sl" style="--r:2.2em"><span>P</span><input type="range" id="rp" aria-label="Posição do ponto P"><output></output></div>
+   <svg class="g" id="s4" role="img" aria-label="As distâncias de P desenhadas como barras"></svg>
+   <div class="med">
+    <div class="val" style="--k:var(--azul)"><div class="lab" id="l1"></div><div class="big" id="d1"></div></div>
+    <div class="val" style="--k:var(--lar)"><div class="lab" id="l2"></div><div class="big" id="d2"></div></div>
+   </div>
+   <div class="card"><div class="lab" id="l3"></div><div class="big" id="d3"></div></div>
+   <p class="dica" id="rel" style="margin-top:10px"></p>
+  </section>
+ </div>
+ <div class="inv">
+  <h3>Investigação</h3>
+  <ol id="inv2"></ol>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// número com vírgula decimal, sinal de menos tipográfico e no máximo k casas
+const num=(v,k=2)=>{let s=(Math.abs(v)<.5*10**-k?0:v).toFixed(k);if(s.includes('.'))s=s.replace(/\.?0+$/,'');return s.replace('-','−').replace('.',',')};
+const exato=(v,k=2)=>Math.abs(v-Math.round(v*10**k)/10**k)<1e-9;
+const aprox=(v,k=2)=>(exato(v,k)?'':'≈ ')+num(v,k);
+// a figura usa 1 unidade = 1 pixel, para o texto ter o mesmo tamanho no celular e no computador
+function tela(svg,razao,min=0,max=1e9){const w=svg.clientWidth||600,h=Math.round(Math.max(min,Math.min(max,w*razao)));
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';return[w,h]}
+const ln=(x1,y1,x2,y2,cor,w=1.5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const tx=(x,y,s,cor='ink',a='middle',f=14,e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" style="fill:var(--${cor})" ${e}>${s}</text>`;
+const pt=(x,y,cor,r=5,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${cor});stroke:var(--bg)" stroke-width="1.5" ${e}/>`;
+const caminho=(p,f=false)=>p.length?'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+(f?'Z':''):'';
+const poli=(p,cor,op,borda='',w=1.5,e='')=>`<path d="${caminho(p,true)}" style="fill:var(--${cor});fill-opacity:${op}${borda?`;stroke:var(--${borda})`:''}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+const curva=(p,cor,w=3,d='')=>`<path d="${caminho(p)}" fill="none" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+function ponteiro(svg,e){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal;return[(e.clientX-r.left)*b.width/r.width,(e.clientY-r.top)*b.height/r.height]}
+// arrastar: ini(x,y,e) devolve falso para não começar
+function arrasta(svg,ini,mov,fim){let on=false;
+ svg.addEventListener('pointerdown',e=>{const[x,y]=ponteiro(svg,e);if(ini(x,y,e)===false)return;on=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(on)mov(...ponteiro(svg,e))});
+ for(const t of['pointerup','pointercancel'])svg.addEventListener(t,()=>{if(on){on=false;fim&&fim()}})}
+function seg(id,f){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca(id,b.dataset.v);f(b.dataset.v)})}
+function marca(id,v){for(const b of $(id).querySelectorAll('button')){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}}
+// par ordenado como no livro: vírgula entre inteiros, ponto e vírgula quando há decimal
+const par=(a,b,k=2)=>{const x=num(a,k),y=num(b,k);return`(${x}${/,/.test(x+y)?';':','} ${y})`};
+
+// ---------- 1. cortes ----------
+const s1=$('s1'),s2=$('s2'),Z=6,rad=Math.PI/180;
+let al=30,be=60,az=.75,el=.38;
+function corte(){ // z = K/D(t) em cada geratriz; o plano passa por Q(q, 0, −h), dentro da folha de baixo
+ const T=Math.tan(al*rad),sb=be===0?0:Math.sin(be*rad),cb=be===90?0:Math.cos(be*rad),h=1.8,q=.75*h*T,K=q*cb+h*sb;
+ const D=t=>T*Math.cos(t)*cb-sb,P=t=>{const z=K/D(t);return[z*T*Math.cos(t),z*T*Math.sin(t),z]};
+ let ts=[];for(let i=0;i<=720;i++)ts.push(i*Math.PI/360);
+ for(const sg of[-1,1]){const c=(sb+sg*K/Z)/(T*cb);if(cb&&Math.abs(c)<1){const t=Math.acos(c);ts.push(t,2*Math.PI-t)}}
+ ts.sort((a,b)=>a-b);
+ const ramos=[[],[]];let at=null,lado=-1; // separa em trechos com |z| <= Z, na mesma folha
+ const tre=[];for(const t of ts){const d=D(t),z=Math.abs(d)<1e-12?1e9:K/d;if(Math.abs(z)<=Z+1e-6){const f=z>0?1:0;if(!at||lado!==f){at=[];tre.push([f,at]);lado=f}at.push(P(t))}else at=null}
+ for(const f of[0,1]){const u=tre.filter(x=>x[0]===f).map(x=>x[1]);
+  // os trechos das pontas (t perto de 0 e de 2π) são o mesmo ramo
+  if(u.length===2)ramos[f]=[[...u[1],...u[0]]];else ramos[f]=u}
+ const fecha=ramos[0].length===1&&tre.filter(x=>x[0]===0).length===1&&be>al&&K/Math.abs(D(0))<=Z;
+ return{T,sb,cb,h,q,K,D,ramos:[...ramos[0],...ramos[1]],fecha}}
+function pj(ox,oy,k){const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+ const f=p=>{const x=p[0]*ca-p[1]*sa,y=p[0]*sa+p[1]*ca;return[ox+x*k,oy-(p[2]*ce+y*se)*k]};
+ f.perto=n=>{const y=n[0]*sa+n[1]*ca;return-y*ce+n[2]*se};return f}
+function casca(P){P=[...P].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+ const m=Q=>{const h=[];for(const p of Q){while(h.length>1&&c(h[h.length-2],h[h.length-1],p)<=0)h.pop();h.push(p)}h.pop();return h};return[...m(P),...m([...P].reverse())]}
+function des1(){
+ const c=corte(),[w,h]=tela(s1,.95,300,560),k=h/(2*Z+4.6),f=pj(w/2,h/2,k),R=Z*c.T;let q='';
+ const anel=z=>Array.from({length:73},(_,i)=>f([R*Math.cos(i*5*rad),R*Math.sin(i*5*rad),z])),V=f([0,0,0]);
+ q+=ln(...f([0,0,-Z-1.3]),...f([0,0,Z+2.2]),'ink',1.2,'6 5');
+ for(const z of[-Z,Z])q+=poli(casca([...anel(z),V]),'tema',.13,'tema',1.8)+poli(anel(z),'tema',.05,'tema',1.4);
+ // pedaço do plano
+ const X=R+.9,Zp=Z+.6,I=[];
+ for(const[a,b,lim]of[[c.q,c.sb,X],[-c.h,c.cb,Zp]])if(Math.abs(b)>1e-9)I.push([(-lim-a)/b,(lim-a)/b]);
+ const sa=Math.max(...I.map(i=>i[0])),sz=Math.min(...I.map(i=>i[1])),Y=R+.5,S=(s,t)=>f([c.q+s*c.sb,t,-c.h+s*c.cb]);
+ q+=poli([S(sa,-Y),S(sz,-Y),S(sz,Y),S(sa,Y)],'azul',.14,'azul',1.6);
+ for(const r of c.ramos){ // atrás da superfície: tracejado
+  let at=[],v=null;const solta=()=>{if(at.length>1)q+=curva(at,'lar',v?3.6:2.4,v?'':'5 5')};
+  for(const p of c.fecha?[...r,r[0]]:r){const n=f.perto([p[0],p[1],-c.T*c.T*p[2]])>=0,u=f(p);if(v!==null&&n!==v){at.push(u);solta();at=[]}v=n;at.push(u)}solta()}
+ q+=pt(...V,'tema',4)+tx(V[0]+12,V[1]+5,'V','tema','start',16,'font-weight="700"')+tx(f([0,0,Z+2.2])[0]+11,f([0,0,Z+2.2])[1]+10,'e','ink','start',15,'font-style="italic"');
+ s1.innerHTML=q;
+ // a curva no plano
+ const[w2,h2]=tela(s2,.62,200,300),U=c.ramos.map(r=>r.map(p=>[p[1],(p[0]-c.q)*c.sb+(p[2]+c.h)*c.cb]));
+ const a=U.flat(),x=Math.max(...a.map(p=>Math.abs(p[0])),.5),y0=Math.min(...a.map(p=>p[1])),y1=Math.max(...a.map(p=>p[1]));
+ const k2=Math.min((w2-30)/(2*x),(h2-30)/(y1-y0||1),48);
+ let g=`<rect x="1" y="1" width="${w2-2}" height="${h2-2}" rx="10" style="fill:var(--azul);fill-opacity:.08;stroke:var(--azul)" stroke-width="1.2"/>`;
+ for(const r of U){const L=r.map(p=>[w2/2+p[0]*k2,h2/2-(p[1]-(y0+y1)/2)*k2]);g+=curva(c.fecha?[...L,L[0]]:L,'lar',3.4)}
+ s2.innerHTML=g;
+ const n=be===90?'Circunferência':be>al?'Elipse':be===al?'Parábola':'Hipérbole';
+ $('nome').textContent=n;$('obe').textContent=be+'°';$('oal').textContent=al+'°';
+ $('comp').innerHTML=be===90?'<i>β</i> = 90°: plano perpendicular ao eixo':be>al?`<i>α</i> &lt; <i>β</i> &lt; 90°: ${al}° &lt; ${be}° &lt; 90°`:be===al?`<i>β</i> = <i>α</i> = ${al}°`:`<i>β</i> &lt; <i>α</i>: ${be}° &lt; ${al}°`;
+ const D0=c.D(0);
+ $('obs').textContent=be>al?(c.fecha?'Curva fechada, numa folha só.':'Curva fechada, numa folha só; ela continua além da parte desenhada.'):be===al?'Curva aberta, numa folha só; ela continua além da parte desenhada.':c.K/D0>Z?'Dois ramos, um em cada folha; o de cima começa além da parte desenhada.':'Dois ramos, um em cada folha; eles continuam além da parte desenhada.';
+ for(const b of $('ir').children)b.classList.toggle('on',(b.dataset.v==='a'?al:+b.dataset.v)===be)}
+$('be').addEventListener('input',e=>{be=+e.target.value;des1()});
+$('al').addEventListener('input',e=>{al=+e.target.value;des1()});
+$('ir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;be=b.dataset.v==='a'?al:+b.dataset.v;$('be').value=be;des1()});
+$('lado').onclick=()=>{az=0;el=0;des1()};$('persp').onclick=()=>{az=.75;el=.38;des1()};
+let x0,y0;arrasta(s1,(x,y)=>{x0=x;y0=y},(x,y)=>{az+=(x-x0)*.01;el=Math.max(0,Math.min(1.2,el+(y-y0)*.007));x0=x;y0=y;des1()});
+
+// ---------- 2. focos ----------
+const s3=$('s3'),s4=$('s4');
+const E={par:{p:2},eli:{a:5,c:3},hip:{a:3,c:5}};let tp='eli',u={par:4,eli:55,hip:4},ramo=1,M={};
+const DIC={par:'Arraste o ponto <b>P</b> pela parábola e compare as distâncias dele ao foco <i>F</i> e à diretriz <i>d</i>.',
+ eli:'Arraste o ponto <b>P</b> pela elipse e compare as distâncias dele aos dois focos. É o barbante preso em dois pinos.',
+ hip:'Arraste o ponto <b>P</b> pela hipérbole, nos dois ramos, e compare as distâncias dele aos dois focos.'};
+const IN={par:[['Mova <i>P</i>. O que se pode dizer das duas barras?','Têm sempre o mesmo comprimento: a parábola é formada pelos pontos que estão à mesma distância do foco e da diretriz.'],
+  ['Em que posição de <i>P</i> essa distância é a menor possível? Quanto ela mede?','No vértice, que fica no meio do caminho entre o foco e a diretriz. A distância ali é <i>p</i>/2.'],
+  ['Aumente o <i>p</i>, que é a distância do foco à diretriz. A parábola fica mais aberta ou mais fechada?','Mais aberta: em <i>x</i>² = 2<i>py</i>, quanto maior o <i>p</i>, menor o <i>y</i> para o mesmo <i>x</i>.']],
+ eli:[['Mova <i>P</i>. O que muda e o que não muda nas barras?','As duas distâncias mudam, mas a soma é sempre 2<i>a</i>: com <i>a</i> = 5, sempre 10.'],
+  ['Com <i>a</i> = 5 e <i>c</i> = 3, leve <i>P</i> ao ponto mais alto. Quanto medem as duas distâncias? Que triângulo retângulo aparece?','Cada uma mede 5, que é o <i>a</i>. Com metade da distância entre os focos, 3, e a altura, 4, forma-se o triângulo retângulo de <i>a</i>² = <i>b</i>² + <i>c</i>².'],
+  ['Com <i>a</i> fixo, leve <i>c</i> até 0 e depois até o maior valor. O que acontece com a forma da elipse?','Com <i>c</i> = 0 os focos se juntam no centro e a curva é uma circunferência de raio <i>a</i>. Quanto mais perto de <i>a</i> fica o <i>c</i>, mais achatada é a elipse.']],
+ hip:[['Mova <i>P</i> num ramo e depois no outro. O que não muda nas barras?','A diferença entre a maior e a menor é sempre 2<i>a</i>. Num ramo a maior é <i>PF</i>₁; no outro, <i>PF</i>₂.'],
+  ['Por que nenhum ponto da curva fica no eixo <i>y</i>?','Um ponto do eixo <i>y</i> está à mesma distância dos dois focos. A diferença seria 0, e não 2<i>a</i>.'],
+  ['Leve <i>P</i> para longe do centro. O que acontece entre a curva e as retas tracejadas?','A curva chega cada vez mais perto das retas, sem tocá-las: são as assíntotas <i>y</i> = ±(<i>b</i>/<i>a</i>)<i>x</i>.']]};
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const Fo=(t,n)=>`<i>${t}</i>${n?`<sub>${n}</sub>`:''}`;
+// até onde P pode ir sem sair da figura
+const lim=()=>{const e=E[tp];return tp==='par'?Math.min(6.5,Math.floor(10*Math.sqrt(17*e.p))/10):Math.min(5.5,Math.floor(10*Math.sqrt((e.c**2-e.a**2)*((8/e.a)**2-1)))/10)};
+function pP(){const e=E[tp];if(tp!=='eli')u[tp]=Math.max(-lim(),Math.min(lim(),u[tp]));if(tp==='par')return[u.par,u.par**2/(2*e.p)];
+ if(tp==='eli'){const b=Math.sqrt(e.a**2-e.c**2);return[e.a*Math.cos(u.eli*rad),b*Math.sin(u.eli*rad)]}
+ const b2=e.c**2-e.a**2;return[ramo*e.a*Math.sqrt(1+u.hip**2/b2),u.hip]}
+function des2(){
+ const e=E[tp],[w,h]=tela(s3,.78,0,480),k=Math.min(w/17,h/(tp==='hip'?13:tp==='par'?12:13)),ox=w/2,oy=tp==='par'?h-3.6*k:h/2,X=x=>ox+x*k,Y=y=>oy-y*k;M={k,ox,oy};
+ const P=pP();let q='';
+ for(let i=-20;i<=20;i++){if(Math.abs(i*k)<w/2&&i)q+=ln(X(i),0,X(i),h,'linha',.6)+(i%2?'':tx(X(i),oy+16,num(i),'soft','middle',12));
+  if(i&&Y(i)>0&&Y(i)<h)q+=ln(0,Y(i),w,Y(i),'linha',.6)+(i%2||Y(i)<20||Y(i)>h-8?'':tx(ox-6,Y(i)+4,num(i),'soft','end',12))}
+ q+=ln(0,oy,w,oy,'ink',1.2)+ln(ox,0,ox,h,'ink',1.2)+tx(w-9,oy-7,'x','ink','middle',15,'font-style="italic"')+tx(ox+11,13,'y','ink','middle',15,'font-style="italic"');
+ const faz=(f,a,b,n=160)=>Array.from({length:n+1},(_,i)=>{const[x,y]=f(a+(b-a)*i/n);return[X(x),Y(y)]});
+ const foco=(x,y,n,cor,dx=0)=>pt(X(x),Y(y),cor,6)+`<text x="${X(x)+dx}" y="${Y(y)+(tp==='par'?-10:-11)}" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--${cor});paint-order:stroke;stroke:var(--bg)" stroke-width="4">F${n?`<tspan font-size="11" dy="4">${n}</tspan>`:''}</text>`;
+ let d1,d2;
+ if(tp==='par'){const p=e.p;q+=curva(faz(t=>[t,t*t/(2*p)],-9,9),'tema',3.2)+ln(0,Y(-p/2),w,Y(-p/2),'lar',2)+tx(12,Y(-p/2)-7,'d','lar','middle',16,'font-weight="700" font-style="italic"');
+  d1=Math.hypot(P[0],P[1]-p/2);d2=P[1]+p/2;
+  q+=ln(X(0),Y(p/2),X(P[0]),Y(P[1]),'azul',2.8)+ln(X(P[0]),Y(P[1]),X(P[0]),Y(-p/2),'lar',2.8)+foco(0,p/2,'','azul',-13)+pt(X(P[0]),Y(-p/2),'lar',4)+tx(X(P[0]),Y(-p/2)+18,'P′','lar','middle',15,'font-weight="700"');
+  $('eq').innerHTML=`<i>x</i>² = ${num(2*p)}<i>y</i>`;
+  $('l1').innerHTML='<i>PF</i>';$('l2').innerHTML='<i>PP′</i> (até a diretriz)';$('l3').textContent='Comparação';$('d3').innerHTML='<i>PF</i> = <i>PP′</i>';
+  $('rel').innerHTML=`<i>p</i> = ${num(p)}: foco ${par(0,p/2)} e diretriz <i>y</i> = ${num(-p/2)}. A equação é <i>x</i>² = 2<i>py</i>.`}
+ else{const{a,c}=e;d1=Math.hypot(P[0]+c,P[1]);d2=Math.hypot(P[0]-c,P[1]);
+  const b2=Math.abs(a*a-c*c),b=Math.sqrt(b2);
+  if(tp==='eli')q+=curva(faz(t=>[a*Math.cos(t),b*Math.sin(t)],0,2*Math.PI),'tema',3.2);
+  else{for(const g of[-1,1]){q+=ln(X(-20),Y(-20*g*b/a),X(20),Y(20*g*b/a),'roxo',1.3,'6 5')+curva(faz(t=>[g*a*Math.sqrt(1+t*t/b2),t],-9,9),'tema',3.2)}}
+  q+=ln(X(-c),Y(0),X(P[0]),Y(P[1]),'azul',2.8)+ln(X(c),Y(0),X(P[0]),Y(P[1]),'lar',2.8);
+  q+=c?foco(-c,0,1,'azul',-15)+foco(c,0,2,'lar',17):foco(0,0,'','azul',-13);
+  $('eq').innerHTML=`${fr('<i>x</i>²',num(a*a))} ${tp==='eli'?'+':'−'} ${fr('<i>y</i>²',num(b2))} = 1`;
+  $('l1').innerHTML=Fo('PF',1);$('l2').innerHTML=Fo('PF',2);
+  if(tp==='eli'){$('l3').innerHTML=`${Fo('PF',1)} + ${Fo('PF',2)}`;$('d3').innerHTML=`2<i>a</i> = ${num(2*a)}`}
+  else{$('l3').innerHTML=`|${Fo('PF',1)} − ${Fo('PF',2)}|`;$('d3').innerHTML=`2<i>a</i> = ${num(2*a)}`}
+  $('rel').innerHTML=tp==='eli'?`<i>b</i>² = <i>a</i>² − <i>c</i>² = ${num(a*a)} − ${num(c*c)} = ${num(b2)}${c?'':'. Os focos coincidem: é uma circunferência'}.`:`<i>b</i>² = <i>c</i>² − <i>a</i>² = ${num(c*c)} − ${num(a*a)} = ${num(b2)}.`}
+ const px=X(P[0]),py=Y(P[1]);
+ q+=pt(px,py,'tema',9)+`<circle class="pega" id="pP" cx="${px}" cy="${py}" r="26" fill="transparent"/><text x="${px+(P[0]<0?-15:15)}" y="${py-11}" text-anchor="middle" font-size="17" font-weight="700" pointer-events="none" style="fill:var(--tema);paint-order:stroke;stroke:var(--bg)" stroke-width="4">P</text>`;
+ s3.innerHTML=q;
+ const v=x=>aprox(x);$('d1').textContent=v(d1);$('d2').textContent=v(d2);
+ // barras
+ const[bw,bh]=tela(s4,0,tp==='eli'?64:74,tp==='eli'?64:74),mx=tp==='eli'?2*e.a:Math.max(d1,d2),esc=tp==='eli'?(bw-8)/16:(bw-8)/Math.max(18,mx),B=(x,y,l,cor)=>`<rect x="${4+x*esc}" y="${y}" width="${Math.max(0,l*esc)}" height="22" style="fill:var(--${cor})"/>`;
+ let g;
+ if(tp==='eli')g=B(0,6,d1,'azul')+B(d1,6,d2,'lar')+ln(4,40,4+2*e.a*esc,40,'ink',1.5)+ln(4,34,4,46,'ink',1.5)+ln(4+2*e.a*esc,34,4+2*e.a*esc,46,'ink',1.5)+tx(4+e.a*esc,58,'2a','ink','middle',15,'font-style="italic"');
+ else{g=B(0,4,d1,'azul')+B(0,30,d2,'lar');if(tp==='hip'){const i=4+Math.min(d1,d2)*esc,j=4+Math.max(d1,d2)*esc,y=d1<d2?15:41;g+=ln(i,y,j,y,'ink',1.5)+ln(i,y-6,i,y+6,'ink',1.5)+ln(j,y-6,j,y+6,'ink',1.5)+tx((i+j)/2,y-4,'2a','ink','middle',14,'font-style="italic"')}}
+ s4.innerHTML=g;
+ const r=$('rp');[r.min,r.max,r.step]=tp==='eli'?[0,360,1]:[-lim(),lim(),.1];r.value=u[tp]}
+function ctr(){const e=E[tp],L=(k,a,b)=>`<div class="sl"><span><i>${k}</i></span><input type="range" id="k_${k}" min="${a}" max="${b}" step="0.5" value="${e[k]}" aria-label="${k}"><output id="ok_${k}">${num(e[k])}</output></div>`;
+ $('ct').innerHTML=tp==='par'?L('p',1,6):tp==='eli'?L('a',2,6)+L('c',0,5.5):L('a',1,6.5)+L('c',1.5,7)+'<div class="row"><button type="button" class="bt" id="tr">Passar P para o outro ramo</button></div>';
+ if(tp==='hip')$('tr').onclick=()=>{ramo=-ramo;des2()};
+ for(const k in e)$('k_'+k).addEventListener('input',ev=>{e[k]=+ev.target.value;
+  // elipse: a > c; hipérbole: a < c. O outro controle acompanha
+  if(tp==='eli'&&e.c>=e.a)k==='a'?e.c=e.a-.5:e.a=e.c+.5;
+  if(tp==='hip'&&e.a>=e.c)k==='a'?e.c=e.a+.5:e.a=e.c-.5;
+  for(const j in e){$('k_'+j).value=e[j];$('ok_'+j).textContent=num(e[j])}des2()});
+ $('dica2').innerHTML=DIC[tp];$('inv2').innerHTML=IN[tp].map(([p,r])=>`<li>${p}<details><summary>Conferir</summary><p>${r}</p></details></li>`).join('');des2()}
+seg('tipo',v=>{tp=v;ctr()});
+$('rp').addEventListener('input',e=>{u[tp]=+e.target.value;des2()});
+arrasta(s3,(x,y,e)=>e.target.id==='pP'?undefined:false,(x,y)=>{const a=(x-M.ox)/M.k,b=(M.oy-y)/M.k,e=E[tp];
+ if(tp==='par')u.par=Math.round(a*10)/10;
+ else if(tp==='eli'){const B=Math.sqrt(e.a**2-e.c**2);u.eli=(Math.round(Math.atan2(b/B,a/e.a)/rad)+360)%360}
+ else{u.hip=Math.round(b*10)/10;if(Math.abs(a)>.3)ramo=a<0?-1:1}
+ des2()});
+addEventListener('resize',()=>{des1();des2()});
+marca('tipo',tp);des1();ctr();
+}
+</script>
+</body>
+</html>
