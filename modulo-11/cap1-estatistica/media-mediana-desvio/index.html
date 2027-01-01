@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Média, mediana e desvio padrão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0d1b3e;--soft:#3b4b7d;--tema:#A20585;--temaBg:#fbe9f7;--linha:#e6a8d9;--azul:#055eb4;--lar:#c03a0b;--verde:#177a1c;--roxo:#8a2b9a;--fantasma:#e6a8d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ff8fe3;--temaBg:#351f55;--linha:#8a5696;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#8a5696}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ff8fe3;--temaBg:#351f55;--linha:#8a5696;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#8a5696}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#A20585;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-size:15px}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2.parte{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tema)}
+.dica{margin:0 0 12px;color:var(--soft);font-size:16px}
+svg.g{display:block;width:100%;user-select:none;-webkit-user-select:none;overflow:hidden}
+svg.g .pega{cursor:grab;touch-action:none}
+svg.mexe{touch-action:pan-y;cursor:grab}
+svg text{font-family:inherit}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+.rl{font-size:16px;color:var(--soft)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.bt{min-height:44px;min-width:48px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:6px 14px;cursor:pointer}
+.seg button.on{background:var(--tema);border-color:var(--tema);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid var(--tema);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tema)}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+label.ck input{width:22px;height:22px;accent-color:var(--tema)}
+.card{background:var(--temaBg);border-radius:14px;padding:10px 16px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.25}
+.val{border:2px solid var(--k);border-radius:14px;padding:10px 14px}.val .big{color:var(--k)}
+.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.lei{font-size:clamp(20px,3.4vw,30px);font-weight:700;text-align:center;margin:6px 0 2px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.lei2{text-align:center;color:var(--soft);font-size:17px;margin:0 0 10px}
+.sl{display:grid;grid-template-columns:var(--r,2.2em) minmax(0,1fr) 3.6em;align-items:center;gap:8px}
+.sl>span:first-child{font-weight:700}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+.aviso{color:var(--lar);font-weight:600;font-size:16px;margin:4px 0}
+.desafio{border:2px dashed var(--verde);border-radius:14px;padding:10px 14px;margin-top:12px}
+.desafio p{margin:4px 0}
+.ok{color:var(--verde);font-weight:700}
+.inv{border:2px solid var(--tema);border-radius:16px;overflow:hidden;margin-top:22px}
+.inv h3{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+#s{touch-action:pan-y;cursor:grab}
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 11 · Capítulo 1</p>
+ <h1>Média, mediana e desvio padrão</h1>
+</header>
+
+<main class="band">
+ <p class="dica">Cada bolinha é a nota de um aluno. Arraste as bolinhas e veja como a média e a mediana respondem.</p>
+ <div class="main">
+  <section><svg class="g" id="s" role="img" aria-label="Notas numa reta de 0 a 10, com a média e a mediana"></svg>
+   <div class="row"><span class="rl">Exemplos:</span><span class="seg" id="ej"><button type="button" data-v="A">turma A</button><button type="button" data-v="B">turma B</button><button type="button" data-v="X">um valor extremo</button></span></div></section>
+  <section>
+   <div class="med" style="margin-top:0">
+    <div class="val" style="--k:var(--tema)"><div class="lab">Média</div><div class="big" id="me"></div></div>
+    <div class="val" style="--k:var(--azul)"><div class="lab">Mediana</div><div class="big" id="md"></div></div>
+    <div class="card"><div class="lab">Moda</div><div class="big" id="mo"></div></div>
+    <div class="card" id="cdp"><div class="lab">Desvio padrão</div><div class="big" id="dp"></div></div>
+   </div>
+   <div class="sl" style="--r:7em"><span>Nota marcada</span><input type="range" id="v" min="0" max="10" step="0.5" aria-label="Valor da nota marcada"><output id="ov"></output></div>
+   <div class="row"><button type="button" class="bt" id="mais">Pôr uma nota</button><button type="button" class="bt" id="menos">Tirar a marcada</button></div>
+   <label class="ck"><input type="checkbox" id="mdp"> Mostrar o desvio padrão</label>
+   <p class="dica" id="em"></p>
+  </section>
+ </div>
+ <div class="inv"><h3>Investigação</h3><ol id="inv"></ol></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// número com vírgula decimal, sinal de menos tipográfico e no máximo k casas
+const num=(v,k=2)=>{let s=(Math.abs(v)<.5*10**-k?0:v).toFixed(k);if(s.includes('.'))s=s.replace(/\.?0+$/,'');return s.replace('-','−').replace('.',',')};
+const exato=(v,k=2)=>Math.abs(v-Math.round(v*10**k)/10**k)<1e-9;
+const aprox=(v,k=2)=>(exato(v,k)?'':'≈ ')+num(v,k);
+// a figura usa 1 unidade = 1 pixel, para o texto ter o mesmo tamanho no celular e no computador
+function tela(svg,razao,min=0,max=1e9){const w=svg.clientWidth||600,h=Math.round(Math.max(min,Math.min(max,w*razao)));
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';return[w,h]}
+const ln=(x1,y1,x2,y2,cor,w=1.5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const tx=(x,y,s,cor='ink',a='middle',f=14,e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" style="fill:var(--${cor})" ${e}>${s}</text>`;
+const pt=(x,y,cor,r=5,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${cor});stroke:var(--bg)" stroke-width="1.5" ${e}/>`;
+const caminho=(p,f=false)=>p.length?'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+(f?'Z':''):'';
+const poli=(p,cor,op,borda='',w=1.5,e='')=>`<path d="${caminho(p,true)}" style="fill:var(--${cor});fill-opacity:${op}${borda?`;stroke:var(--${borda})`:''}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+const curva=(p,cor,w=3,d='')=>`<path d="${caminho(p)}" fill="none" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+function ponteiro(svg,e){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal;return[(e.clientX-r.left)*b.width/r.width,(e.clientY-r.top)*b.height/r.height]}
+// arrastar: ini(x,y,e) devolve falso para não começar
+function arrasta(svg,ini,mov,fim){let on=false;
+ svg.addEventListener('pointerdown',e=>{const[x,y]=ponteiro(svg,e);if(ini(x,y,e)===false)return;on=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(on)mov(...ponteiro(svg,e))});
+ for(const t of['pointerup','pointercancel'])svg.addEventListener(t,()=>{if(on){on=false;fim&&fim()}})}
+function seg(id,f){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca(id,b.dataset.v);f(b.dataset.v)})}
+function marca(id,v){for(const b of $(id).querySelectorAll('button')){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}}
+// par ordenado como no livro: vírgula entre inteiros, ponto e vírgula quando há decimal
+const par=(a,b,k=2)=>{const x=num(a,k),y=num(b,k);return`(${x}${/,/.test(x+y)?';':','} ${y})`};
+// plano cartesiano com origem em (ox, oy) e k pixels por unidade
+function grade(w,h,k,ox,oy,rx='x',ry='y'){const p=[1,2,5,10,20,50].find(p=>p*k>=16)||100,rot=p*k>=32?p:2*p;let q='';
+ for(let i=Math.ceil(-ox/k/p)*p;i<=(w-ox)/k;i+=p)if(i){const x=ox+i*k;q+=ln(x,0,x,h,'linha',.6);if(i%rot===0&&x>14&&x<w-26)q+=tx(x,oy+17,num(i),'soft','middle',13)}
+ for(let i=Math.ceil((oy-h)/k/p)*p;i<=oy/k;i+=p)if(i){const y=oy-i*k;q+=ln(0,y,w,y,'linha',.6);if(i%rot===0&&y>22&&y<h-6)q+=tx(ox-6,y+4,num(i),'soft','end',13)}
+ return q+ln(0,oy,w,oy,'ink',1.3)+ln(ox,0,ox,h,'ink',1.3)+tx(w-10,oy-7,rx,'ink','middle',16,'font-style="italic"')+tx(ox+13,14,ry,'ink','middle',16,'font-style="italic"')}
+const rot=(x,y,s,cor,a='start',f=16)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="700" pointer-events="none" style="fill:var(--${cor});paint-order:stroke;stroke:var(--bg)" stroke-width="4">${s}</text>`;
+const inv=(id,l)=>{$(id).innerHTML=l.map(([p,r])=>`<li>${p}<details><summary>Conferir</summary><p>${r}</p></details></li>`).join('')};
+const lig=(id,f)=>$(id).addEventListener('input',e=>f(+e.target.value));
+
+const s=$('s'),EJ={A:[5,6,6,6,7],B:[2,4,6,8,10],X:[2,2.5,2.5,3,3,3.5,4]};let D=[...EJ.B],sel=4,g,ej='B';
+inv('inv',[['Escolha “um valor extremo” e leve a bolinha da direita até 10. O que acontece com a média? E com a mediana?','A média sobe, porque usa todos os valores. A mediana não muda: a bolinha continua à direita do meio, e a nota do meio é a mesma.'],
+['A média está desenhada como o apoio de uma gangorra. Na turma B, mova uma bolinha 2 pontos para a direita e outra 2 pontos para a esquerda. O apoio sai do lugar?','Não. O que uma nota ganha a outra perde: a soma é a mesma, e a soma dos desvios em relação à média continua zero.'],
+['Consegue pôr a média bem longe da mediana? Como ficam as bolinhas?','Junte a maioria de um lado e deixe poucas notas bem longe: a média vai na direção delas e a mediana fica com a maioria.'],
+['Marque “Mostrar o desvio padrão” e compare as turmas A e B. O que o desvio padrão diz que a média não diz? Como fazer o desvio padrão ser zero?','As duas têm média 6 e mediana 6, mas os desvios padrão são cerca de 0,63 e 2,83: as notas da turma B são muito mais espalhadas. Ele só é zero quando todas as notas são iguais.']]);
+const soma=a=>a.reduce((x,y)=>x+y,0);
+function des(){
+ const[w,h]=tela(s,.62,250,400),M=22,k=(w-2*M)/10,X=x=>M+x*k,r=Math.min(13,k*.3),oy=h-92;g={M,k,r,oy,C:[]};
+ const n=D.length,me=soma(D)/n,o=[...D].sort((a,b)=>a-b),md=n%2?o[(n-1)/2]:(o[n/2-1]+o[n/2])/2,dp=Math.sqrt(soma(D.map(x=>(x-me)**2))/n),sh=$('mdp').checked;
+ let q='';if(sh)q+=`<rect x="${X(me-dp)}" y="14" width="${Math.max(1,2*dp*k)}" height="${oy-14}" style="fill:var(--tema);fill-opacity:.13"/>`+(dp>.35?ln(X(me-dp),26,X(me+dp),26,'tema',1.6)+rot(X(me),20,'média ± desvio padrão','tema','middle',13):'');
+ for(let i=0;i<=10;i++)q+=ln(X(i),oy,X(i),oy+7,'ink',1.3)+tx(X(i),oy+23,i,'soft','middle',14);
+ q+=ln(X(0),oy,X(10),oy,'ink',2.4);
+ q+=ln(X(md),oy,X(md),40,'azul',2,'6 5')+ln(X(me),oy,X(me),40,'tema',1.4,'2 4');
+ const c={};D.forEach((x,i)=>{c[x]=(c[x]||0)+1;const y=oy-r-2-(c[x]-1)*Math.min(2*r+2,(oy-50)/Math.max(...Object.values(D.reduce((m,z)=>(m[z]=(m[z]||0)+1,m),{}))));g.C[i]=[X(x),y]});
+ D.forEach((x,i)=>{q+=pt(...g.C[i],i===sel?'lar':'roxo',r)});
+ q+=poli([[X(me),oy+30],[X(me)-13,oy+52],[X(me)+13,oy+52]],'tema',1)+rot(Math.max(28,Math.min(w-28,X(me))),oy+70,'média','tema','middle',15);
+ q+=rot(Math.max(34,Math.min(w-34,X(md))),oy+88,'mediana','azul','middle',15)+ln(X(md),oy+28,X(md),oy+34,'azul',2);
+ s.innerHTML=q;
+ $('me').textContent=aprox(me);$('md').textContent=num(md);$('dp').textContent=aprox(dp);$('cdp').hidden=!sh;
+ const f={};D.forEach(x=>f[x]=(f[x]||0)+1);const m=Math.max(...Object.values(f)),mo=Object.keys(f).filter(x=>f[x]===m).map(Number).sort((a,b)=>a-b);
+ $('mo').textContent=mo.length===Object.keys(f).length&&(m===1||mo.length>1)&&n>1?'não há':mo.map(x=>num(x)).join('; ');
+ $('v').value=D[sel];$('ov').textContent=num(D[sel]);$('mais').disabled=n>=15;$('menos').disabled=n<=2;
+ $('em').textContent='Em ordem: '+o.map(x=>num(x)).join('; ')+'.'}
+lig('v',v=>{D[sel]=v;solta();des()});$('mdp').onchange=des;
+const solta=()=>{for(const b of $('ej').children)b.classList.remove('on')};
+$('mais').onclick=()=>{D.push(5);sel=D.length-1;solta();des()};$('menos').onclick=()=>{D.splice(sel,1);sel=Math.min(sel,D.length-1);solta();des()};
+seg('ej',v=>{D=[...EJ[v]];sel=D.length-1;des()});
+arrasta(s,(x,y)=>{let b=-1,m=32;g.C.forEach((c,i)=>{const d=Math.hypot(c[0]-x,c[1]-y);if(d<m){m=d;b=i}});if(b<0)return false;sel=b;des()},x=>{const v=Math.max(0,Math.min(10,Math.round((x-g.M)/g.k*2)/2));if(v!==D[sel]){D[sel]=v;solta();des()}});
+addEventListener('resize',des);marca('ej','B');des();
+}
+</script>
+</body>
+</html>

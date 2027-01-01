@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exponencial e logaritmo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0d1b3e;--soft:#3b4b7d;--tema:#B85400;--temaBg:#fff4e6;--linha:#f3c48d;--azul:#055eb4;--lar:#c03a0b;--verde:#177a1c;--roxo:#8a2b9a;--fantasma:#f3c48d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ffb35c;--temaBg:#2b2350;--linha:#7a5f94;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#7a5f94}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ffb35c;--temaBg:#2b2350;--linha:#7a5f94;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#7a5f94}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#DE7C02;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-weight:700;font-size:15px}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2.parte{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tema)}
+.dica{margin:0 0 12px;color:var(--soft);font-size:16px}
+svg.g{display:block;width:100%;user-select:none;-webkit-user-select:none;overflow:hidden}
+svg.g .pega{cursor:grab;touch-action:none}
+svg.mexe{touch-action:pan-y;cursor:grab}
+svg text{font-family:inherit}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+.rl{font-size:16px;color:var(--soft)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.bt{min-height:44px;min-width:48px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:6px 14px;cursor:pointer}
+.seg button.on{background:var(--tema);border-color:var(--tema);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid var(--tema);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tema)}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+label.ck input{width:22px;height:22px;accent-color:var(--tema)}
+.card{background:var(--temaBg);border-radius:14px;padding:10px 16px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.25}
+.val{border:2px solid var(--k);border-radius:14px;padding:10px 14px}.val .big{color:var(--k)}
+.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.lei{font-size:clamp(20px,3.4vw,30px);font-weight:700;text-align:center;margin:6px 0 2px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.lei2{text-align:center;color:var(--soft);font-size:17px;margin:0 0 10px}
+.sl{display:grid;grid-template-columns:var(--r,2.2em) minmax(0,1fr) 3.6em;align-items:center;gap:8px}
+.sl>span:first-child{font-weight:700}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+.aviso{color:var(--lar);font-weight:600;font-size:16px;margin:4px 0}
+.desafio{border:2px dashed var(--verde);border-radius:14px;padding:10px 14px;margin-top:12px}
+.desafio p{margin:4px 0}
+.ok{color:var(--verde);font-weight:700}
+.inv{border:2px solid var(--tema);border-radius:16px;overflow:hidden;margin-top:22px}
+.inv h3{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+sub.b{font-size:.68em}
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 3 · Capítulo 2</p>
+ <h1>Exponencial e logaritmo, lado a lado</h1>
+</header>
+
+<main class="band">
+ <p class="dica">Arraste o ponto <b>P</b> pela exponencial e veja o que acontece com <b>Q</b>, no logaritmo. Depois mude a base.</p>
+ <div class="main">
+  <section><svg class="g" id="s" role="img" aria-label="Gráficos da exponencial e do logaritmo de mesma base e a reta y igual a x"></svg></section>
+  <section>
+   <div class="sl" style="--r:3.8em"><span>base <i>a</i></span><input type="range" id="a" min="0.1" max="10" step="0.1" aria-label="Base a"><output id="oa"></output></div>
+   <div class="row"><span class="seg" id="ir"><button type="button" data-v="0.5"><span class="fr"><span>1</span><span>2</span></span></button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="10">10</button></span></div>
+   <div class="sl"><span>P</span><input type="range" id="t" step="0.1" aria-label="Abscissa de P"><output id="ot"></output></div>
+   <p class="aviso" id="um" hidden>Com <i>a</i> = 1, 1<sup><i>x</i></sup> vale sempre 1: o gráfico é uma reta, e não existe logaritmo de base 1.</p>
+   <div id="tudo">
+    <div class="med">
+     <div class="val" style="--k:var(--azul)"><div class="lab">P, na exponencial</div><div class="big" id="vp"></div><div id="ep"></div></div>
+     <div class="val" style="--k:var(--tema)"><div class="lab">Q, no logaritmo</div><div class="big" id="vq"></div><div id="eq"></div></div>
+    </div>
+    <div class="card"><div class="lab">As duas funções são</div><div class="big" id="cr"></div></div>
+   </div>
+   <div class="row"><label class="ck"><input type="checkbox" id="mexp" checked> <span>Mostrar a exponencial e a reta <i>y</i> = <i>x</i></span></label></div>
+  </section>
+ </div>
+ <div class="inv"><h3>Investigação</h3><ol id="inv"></ol></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// número com vírgula decimal, sinal de menos tipográfico e no máximo k casas
+const num=(v,k=2)=>{let s=(Math.abs(v)<.5*10**-k?0:v).toFixed(k);if(s.includes('.'))s=s.replace(/\.?0+$/,'');return s.replace('-','−').replace('.',',')};
+const exato=(v,k=2)=>Math.abs(v-Math.round(v*10**k)/10**k)<1e-9;
+const aprox=(v,k=2)=>(exato(v,k)?'':'≈ ')+num(v,k);
+// a figura usa 1 unidade = 1 pixel, para o texto ter o mesmo tamanho no celular e no computador
+function tela(svg,razao,min=0,max=1e9){const w=svg.clientWidth||600,h=Math.round(Math.max(min,Math.min(max,w*razao)));
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';return[w,h]}
+const ln=(x1,y1,x2,y2,cor,w=1.5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const tx=(x,y,s,cor='ink',a='middle',f=14,e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" style="fill:var(--${cor})" ${e}>${s}</text>`;
+const pt=(x,y,cor,r=5,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${cor});stroke:var(--bg)" stroke-width="1.5" ${e}/>`;
+const caminho=(p,f=false)=>p.length?'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+(f?'Z':''):'';
+const poli=(p,cor,op,borda='',w=1.5,e='')=>`<path d="${caminho(p,true)}" style="fill:var(--${cor});fill-opacity:${op}${borda?`;stroke:var(--${borda})`:''}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+const curva=(p,cor,w=3,d='')=>`<path d="${caminho(p)}" fill="none" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+function ponteiro(svg,e){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal;return[(e.clientX-r.left)*b.width/r.width,(e.clientY-r.top)*b.height/r.height]}
+// arrastar: ini(x,y,e) devolve falso para não começar
+function arrasta(svg,ini,mov,fim){let on=false;
+ svg.addEventListener('pointerdown',e=>{const[x,y]=ponteiro(svg,e);if(ini(x,y,e)===false)return;on=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(on)mov(...ponteiro(svg,e))});
+ for(const t of['pointerup','pointercancel'])svg.addEventListener(t,()=>{if(on){on=false;fim&&fim()}})}
+function seg(id,f){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca(id,b.dataset.v);f(b.dataset.v)})}
+function marca(id,v){for(const b of $(id).querySelectorAll('button')){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}}
+// par ordenado como no livro: vírgula entre inteiros, ponto e vírgula quando há decimal
+const par=(a,b,k=2)=>{const x=num(a,k),y=num(b,k);return`(${x}${/,/.test(x+y)?';':','} ${y})`};
+// plano cartesiano com origem em (ox, oy) e k pixels por unidade
+function grade(w,h,k,ox,oy,rx='x',ry='y'){const p=[1,2,5,10,20,50].find(p=>p*k>=16)||100,rot=p*k>=32?p:2*p;let q='';
+ for(let i=Math.ceil(-ox/k/p)*p;i<=(w-ox)/k;i+=p)if(i){const x=ox+i*k;q+=ln(x,0,x,h,'linha',.6);if(i%rot===0&&x>14&&x<w-26)q+=tx(x,oy+17,num(i),'soft','middle',13)}
+ for(let i=Math.ceil((oy-h)/k/p)*p;i<=oy/k;i+=p)if(i){const y=oy-i*k;q+=ln(0,y,w,y,'linha',.6);if(i%rot===0&&y>22&&y<h-6)q+=tx(ox-6,y+4,num(i),'soft','end',13)}
+ return q+ln(0,oy,w,oy,'ink',1.3)+ln(ox,0,ox,h,'ink',1.3)+tx(w-10,oy-7,rx,'ink','middle',16,'font-style="italic"')+tx(ox+13,14,ry,'ink','middle',16,'font-style="italic"')}
+const rot=(x,y,s,cor,a='start',f=16)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="700" pointer-events="none" style="fill:var(--${cor});paint-order:stroke;stroke:var(--bg)" stroke-width="4">${s}</text>`;
+const inv=(id,l)=>{$(id).innerHTML=l.map(([p,r])=>`<li>${p}<details><summary>Conferir</summary><p>${r}</p></details></li>`).join('')};
+const lig=(id,f)=>$(id).addEventListener('input',e=>f(+e.target.value));
+
+const s=$('s');let a=2,t=2,g;
+inv('inv',[['Com base 2, mova P. Compare as coordenadas de P e de Q. O que acontece com elas?','Elas trocam de lugar: se P é (2, 4), Q é (4, 2). Por isso os gráficos são o reflexo um do outro na reta <i>y</i> = <i>x</i>.'],
+['Leve P bem para a esquerda. Ele chega ao eixo <i>x</i>? E Q, chega ao eixo <i>y</i>?','Não. A potência 2<sup><i>x</i></sup> fica cada vez menor, mas é sempre positiva: <i>y</i> = 0 é assíntota da exponencial, e <i>x</i> = 0 é assíntota do logaritmo.'],
+['Mude só a base. Que ponto do gráfico do logaritmo não sai do lugar? Por quê?','O ponto (1, 0), porque <i>a</i><sup>0</sup> = 1 para qualquer base, e então log<sub><i>a</i></sub> 1 = 0.'],
+['O que muda nos gráficos quando <i>a</i> passa de um valor maior que 1 para um valor entre 0 e 1?','As duas funções deixam de ser crescentes e passam a ser decrescentes. Em <i>a</i> = 1 a exponencial vira uma reta e o logaritmo não existe.'],
+['Com <i>a</i> &gt; 1, em que ponto o gráfico do logaritmo tem altura 1? Teste com as bases 2, 3 e 10. (A figura muda de escala na base 10.)','No ponto em que <i>x</i> é a própria base: log<sub><i>a</i></sub> <i>a</i> = 1.']]);
+// P fica sempre dentro da figura: a^t <= 8 e |t| <= 5
+const lim=()=>{const U=g?g.U:8,m=Math.log(U*.97)/Math.abs(Math.log(a)),M=Math.min(5,Math.floor(m*10)/10);return a>1?[-5,M]:[-M,5]};
+function des(){
+ const[w,h]=tela(s,1,0,560),U=a>=7?12:8.5,k=Math.min(w,h)/(U+5.5),ox=(w-(U+5.5)*k)/2+5.5*k,oy=h-5.5*k,X=x=>ox+x*k,Y=y=>oy-y*k;g={k,ox,oy,U};
+ const um=Math.abs(a-1)<1e-9,la=Math.log(a),ex=$('mexp').checked;
+ if(!um){const[m,M]=lim();t=Math.max(m,Math.min(M,t));$('t').min=m;$('t').max=M}
+ let q=grade(w,h,k,ox,oy);const faz=f=>{const P=[];for(let i=-4;i<=w+4;i+=1.5){const y=f((i-ox)/k);P.push([i,Math.max(-2000,Math.min(2000,Y(y)))])}return P};
+ if(ex||um)q+=curva(faz(x=>a**x),'azul',3.2);
+ if(!um){if(ex)q+=ln(X(-20),Y(-20),X(20),Y(20),'roxo',1.4,'6 5');
+  const L=[];for(let y=-14;y<=14;y+=.05){const x=a**y;if(x<50)L.push([X(x),Y(y)])}q+=curva(L,'tema',3.2);
+  const u=a**t,px=X(t),py=Y(u),qx=X(u),qy=Y(t);
+  if(ex)q+=ln(px,py,qx,qy,'roxo',1.4,'2 5')+pt(px,py,'azul',9)+rot(px-13,py-10,'P','azul','end',17);
+  q+=pt(qx,qy,'tema',7)+rot(qx+10,qy+(t>0?22:-10),'Q','tema','start',17)+(ex?`<circle class="pega" id="pP" cx="${px}" cy="${py}" r="26" fill="transparent"/>`:'');
+  const b=num(a),y=num(u,3),ig=exato(u,3)?'=':'≈';
+  $('vp').textContent=par(t,u,3);$('vq').textContent=par(u,t,3);
+  $('ep').innerHTML=`${a<1?'('+b+')':b}<sup>${num(t)}</sup> ${ig} ${y}`;$('eq').innerHTML=`log<sub>${b}</sub> ${y} ${ig} ${num(t)}`;
+  $('cr').textContent=a>1?'crescentes (a > 1)':'decrescentes (0 < a < 1)'}
+ s.innerHTML=q;$('a').value=a;$('oa').textContent=num(a);$('t').value=t;$('ot').textContent=num(t);
+ $('um').hidden=!um;$('tudo').hidden=um;$('t').disabled=um;
+ for(const b of $('ir').children)b.classList.toggle('on',+b.dataset.v===a)}
+lig('a',v=>{a=Math.round(v*10)/10;des()});lig('t',v=>{t=Math.round(v*10)/10;des()});
+$('ir').addEventListener('click',e=>{const b=e.target.closest('button');if(b){a=+b.dataset.v;des()}});$('mexp').onchange=des;
+arrasta(s,(x,y,e)=>e.target.id==='pP'?undefined:false,(x,y)=>{const u=(x-g.ox)/g.k,v=Math.log(Math.max(.03,(g.oy-y)/g.k))/Math.log(a);
+ t=Math.abs(a**u*Math.log(a))>1?v:u;t=Math.round(t*10)/10;des()});
+addEventListener('resize',des);des();
+}
+</script>
+</body>
+</html>
