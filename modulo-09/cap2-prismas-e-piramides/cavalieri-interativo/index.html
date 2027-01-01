@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Princípio de Cavalieri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0d1b3e;--soft:#3b4b7d;--tema:#7032B3;--temaBg:#f4ecfc;--linha:#cdb0ea;--azul:#055eb4;--lar:#c03a0b;--verde:#177a1c;--roxo:#8a2b9a;--fantasma:#cdb0ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#c79bf5;--temaBg:#2a2057;--linha:#6d55a0;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#6d55a0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#c79bf5;--temaBg:#2a2057;--linha:#6d55a0;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#6d55a0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#7032B3;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-size:15px}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2.parte{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tema)}
+.dica{margin:0 0 12px;color:var(--soft);font-size:16px}
+svg.g{display:block;width:100%;user-select:none;-webkit-user-select:none;overflow:hidden}
+svg.g .pega{cursor:grab;touch-action:none}
+svg.mexe{touch-action:pan-y;cursor:grab}
+svg text{font-family:inherit}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+.rl{font-size:16px;color:var(--soft)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.bt{min-height:44px;min-width:48px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:6px 14px;cursor:pointer}
+.seg button.on{background:var(--tema);border-color:var(--tema);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid var(--tema);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tema)}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+label.ck input{width:22px;height:22px;accent-color:var(--tema)}
+.card{background:var(--temaBg);border-radius:14px;padding:10px 16px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.25}
+.val{border:2px solid var(--k);border-radius:14px;padding:10px 14px}.val .big{color:var(--k)}
+.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.lei{font-size:clamp(20px,3.4vw,30px);font-weight:700;text-align:center;margin:6px 0 2px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.lei2{text-align:center;color:var(--soft);font-size:17px;margin:0 0 10px}
+.sl{display:grid;grid-template-columns:var(--r,2.2em) minmax(0,1fr) 3.6em;align-items:center;gap:8px}
+.sl>span:first-child{font-weight:700}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+.aviso{color:var(--lar);font-weight:600;font-size:16px;margin:4px 0}
+.desafio{border:2px dashed var(--verde);border-radius:14px;padding:10px 14px;margin-top:12px}
+.desafio p{margin:4px 0}
+.ok{color:var(--verde);font-weight:700}
+.inv{border:2px solid var(--tema);border-radius:16px;overflow:hidden;margin-top:22px}
+.inv h3{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+.secs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 9 · Capítulos 2 e 3</p>
+ <h1>O mesmo corte em dois sólidos</h1>
+</header>
+
+<main class="band">
+ <div class="row"><span class="rl">Comparar:</span><span class="seg" id="par"><button type="button" data-v="pilha">duas pilhas</button><button type="button" data-v="pir">duas pirâmides</button><button type="button" data-v="esf">semiesfera e cilindro sem um cone</button></span></div>
+ <p class="dica" id="dica"></p>
+ <div class="main">
+  <section>
+   <svg class="g mexe" id="s" role="img" aria-label="Dois sólidos de mesma altura cortados por um plano paralelo ao plano de apoio"></svg>
+   <p class="dica" style="text-align:center;margin-top:4px">Arraste os sólidos para girar e a bolinha para subir ou descer o plano.</p>
+  </section>
+  <section>
+   <div class="sl" style="--r:6.6em"><span>Altura do corte</span><input type="range" id="z" min="0" max="6" step="0.1" aria-label="Altura do corte"><output id="oz"></output></div>
+   <div id="extra"></div>
+   <p class="dica" style="margin:12px 0 4px">As secções, vistas de cima, na mesma escala:</p>
+   <svg class="g" id="v" role="img" aria-label="As duas secções vistas de cima"></svg>
+   <div class="med">
+    <div class="val" style="--k:var(--lar)"><div class="lab" id="n1"></div><div class="big" id="a1"></div></div>
+    <div class="val" style="--k:var(--azul)"><div class="lab" id="n2"></div><div class="big" id="a2"></div></div>
+   </div>
+   <p class="dica" id="conta"></p>
+  </section>
+ </div>
+ <div class="inv">
+  <h3>Investigação</h3>
+  <ol id="inv"></ol>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// número com vírgula decimal, sinal de menos tipográfico e no máximo k casas
+const num=(v,k=2)=>{let s=(Math.abs(v)<.5*10**-k?0:v).toFixed(k);if(s.includes('.'))s=s.replace(/\.?0+$/,'');return s.replace('-','−').replace('.',',')};
+const exato=(v,k=2)=>Math.abs(v-Math.round(v*10**k)/10**k)<1e-9;
+const aprox=(v,k=2)=>(exato(v,k)?'':'≈ ')+num(v,k);
+// a figura usa 1 unidade = 1 pixel, para o texto ter o mesmo tamanho no celular e no computador
+function tela(svg,razao,min=0,max=1e9){const w=svg.clientWidth||600,h=Math.round(Math.max(min,Math.min(max,w*razao)));
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';return[w,h]}
+const ln=(x1,y1,x2,y2,cor,w=1.5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const tx=(x,y,s,cor='ink',a='middle',f=14,e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" style="fill:var(--${cor})" ${e}>${s}</text>`;
+const pt=(x,y,cor,r=5,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${cor});stroke:var(--bg)" stroke-width="1.5" ${e}/>`;
+const caminho=(p,f=false)=>p.length?'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+(f?'Z':''):'';
+const poli=(p,cor,op,borda='',w=1.5,e='')=>`<path d="${caminho(p,true)}" style="fill:var(--${cor});fill-opacity:${op}${borda?`;stroke:var(--${borda})`:''}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+const curva=(p,cor,w=3,d='')=>`<path d="${caminho(p)}" fill="none" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+function ponteiro(svg,e){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal;return[(e.clientX-r.left)*b.width/r.width,(e.clientY-r.top)*b.height/r.height]}
+// arrastar: ini(x,y,e) devolve falso para não começar
+function arrasta(svg,ini,mov,fim){let on=false;
+ svg.addEventListener('pointerdown',e=>{const[x,y]=ponteiro(svg,e);if(ini(x,y,e)===false)return;on=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(on)mov(...ponteiro(svg,e))});
+ for(const t of['pointerup','pointercancel'])svg.addEventListener(t,()=>{if(on){on=false;fim&&fim()}})}
+function seg(id,f){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca(id,b.dataset.v);f(b.dataset.v)})}
+function marca(id,v){for(const b of $(id).querySelectorAll('button')){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}}
+// par ordenado como no livro: vírgula entre inteiros, ponto e vírgula quando há decimal
+const par=(a,b,k=2)=>{const x=num(a,k),y=num(b,k);return`(${x}${/,/.test(x+y)?';':','} ${y})`};
+
+const s=$('s'),v=$('v');
+const INV={
+pilha:[['Incline a pilha da direita e depois torça-a. O que muda na secção? E o que não muda?','A secção sai do lugar ou gira, mas continua sendo a mesma folha: um retângulo de 4 cm por 3 cm, de área 12 cm².'],
+ ['As duas pilhas têm as mesmas folhas e a mesma altura. O que isso diz sobre os volumes?','São iguais: 12 · 6 = 72 cm³ nas duas. Inclinar ou torcer só muda a posição das folhas.'],
+ ['Que altura entra na conta do volume da pilha inclinada: a distância entre os planos das bases ou o comprimento da beirada inclinada?','A distância entre os planos das bases, 6 cm. A beirada inclinada fica mais comprida, mas o número de folhas é o mesmo.']],
+pir:[['Ponha o corte a 3 cm de altura, no meio das pirâmides. Que fração da área da base é a área da secção? Tente antes de conferir a conta.','Um quarto: a secção tem metade das medidas da base, e a área fica multiplicada por ¹⁄₂ · ¹⁄₂ = ¹⁄₄. De 16 cm², sobram 4 cm².'],
+ ['Empurre o vértice da pirâmide da direita para o lado. A área da secção muda?','Não. A secção acompanha o vértice, mas o tamanho dela só depende da distância <i>d</i> do vértice ao plano: a razão entre as medidas da secção e as da base é <i>d</i>/6.'],
+ ['As bases têm formas diferentes. Mesmo assim, os volumes são iguais? Por quê?','São. As bases têm a mesma área (16 cm²), e em toda altura as secções têm áreas iguais. Pelo princípio de Cavalieri, os volumes são iguais.']],
+esf:[['Ponha o corte a 3 cm de altura. Qual é o raio da secção da semiesfera? E os raios da coroa?','Na semiesfera, o triângulo retângulo de hipotenusa 5 e cateto 3 dá raio 4. A coroa tem raio maior 5, o do cilindro, e raio menor 3, o do cone nessa altura.'],
+ ['Suba o plano devagar. O círculo diminui e o furo da coroa aumenta. Por que as áreas continuam iguais?','Porque π(5² − <i>d</i>²) = π · 5² − π<i>d</i>²: o que falta ao círculo para ter raio 5 é exatamente a área do furo.'],
+ ['O volume do cilindro sem o cone você já sabe calcular. Que volume tem a semiesfera?','O cilindro menos o cone: π · 5² · 5 − <sup>1</sup>⁄<sub>3</sub> · π · 5² · 5 = <sup>2</sup>⁄<sub>3</sub> · π · 5³ ≈ 261,8 cm³. A esfera inteira tem o dobro.']]};
+const DIC={pilha:'Duas pilhas com as mesmas folhas de papel, de 4 cm por 3 cm, e 6 cm de altura. A da esquerda fica reta; a da direita você inclina e torce.',
+ pir:'Duas pirâmides de 6 cm de altura, com bases de mesma área, 16 cm²: uma quadrada e a outra triangular.',
+ esf:'Uma semiesfera de raio 5 cm e um cilindro de raio 5 cm e altura 5 cm do qual se retirou um cone com o vértice no centro da base de baixo.'};
+let par1='pilha',z=3,az=.5,el=.42,inc=0,tor=0,des=0,G={};
+const N=20; // folhas de cada pilha
+const circ=(r,zz,n=72)=>Array.from({length:n},(_,i)=>{const t=2*Math.PI*i/n;return[r*Math.cos(t),r*Math.sin(t),zz]});
+const ret=(a,b,zz,dx=0,g=0)=>[[-a/2,-b/2],[a/2,-b/2],[a/2,b/2],[-a/2,b/2]].map(([x,y])=>[x*Math.cos(g)-y*Math.sin(g)+dx,x*Math.sin(g)+y*Math.cos(g),zz]);
+const L3=Math.sqrt(64/Math.sqrt(3)),R3=L3/Math.sqrt(3); // triângulo equilátero de área 16
+const tri=(k,zz,dx)=>[90,210,330].map(t=>[k*R3*Math.cos(t*Math.PI/180)+dx,k*R3*Math.sin(t*Math.PI/180),zz]);
+function casca(P){P=[...P].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+ const m=Q=>{const h=[];for(const p of Q){while(h.length>1&&c(h[h.length-2],h[h.length-1],p)<=0)h.pop();h.push(p)}h.pop();return h};return[...m(P),...m([...P].reverse())]}
+const H=()=>par1==='esf'?5:6;
+// projeção paralela: cada sólido gira em torno do próprio eixo
+function proj(ox){const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+ return p=>{const x=p[0]*ca-p[1]*sa,y=p[0]*sa+p[1]*ca;return[ox+x*G.k,G.oy-(p[2]*ce+y*se)*G.k]}}
+const area2=P=>P.reduce((t,p,i)=>{const q=P[(i+1)%P.length];return t+p[0]*q[1]-q[0]*p[1]},0);
+function secao(l){ // secção na altura z: lista de contornos [x,y,z]
+ if(par1==='pilha')return[l?ret(4,3,z,inc*(z/6-.5),tor*Math.PI/180*z/6):ret(4,3,z)];
+ if(par1==='pir'){const k=1-z/6;return[l?tri(k,z,des*(1-k)):ret(4*k,4*k,z)]}
+ return l?[circ(5,z),circ(z,z)]:[circ(Math.sqrt(Math.max(0,25-z*z)),z)]}
+function pilha(p,l,de,ate,op){let q='';const at=i=>{const t=i/N;return zz=>l?ret(4,3,zz,inc*(t-.5),tor*Math.PI/180*t):ret(4,3,zz)};
+ for(let i=de;i<ate;i++){const b=at(i+.5)(6*i/N).map(p),t=at(i+.5)(6*(i+1)/N).map(p);
+  for(let j=0;j<4;j++){const n=(j+1)%4,f=[b[j],b[n],t[n],t[j]];if(area2(f)<0)q+=`<path d="${caminho(f,true)}" style="fill:var(--${op<1?'tema':'temaBg'});fill-opacity:${op};stroke:var(--tema)" stroke-width="${op<1?.4:.8}" stroke-opacity="${op<1?.5:1}"/>`}
+  if(op===1||i===ate-1)q+=`<path d="${caminho(t,true)}" style="fill:var(--${op<1?'tema':'temaBg'});fill-opacity:${op};stroke:var(--tema)" stroke-width="${op<1?1:.8}"/>`}
+ return q}
+function piramide(p,l){const B=(l?tri(1,0,0):ret(4,4,0)),V=p([l?des:0,0,6]),b=B.map(p),n=b.length;
+ const vis=b.map((q,i)=>area2([q,b[(i+1)%n],V])<0);let o='',f='';
+ for(let i=0;i<n;i++){const a=vis[i],ant=vis[(i+n-1)%n];
+  (a?0:1)?o+=ln(...b[i],...b[(i+1)%n],'tema',1.2,'4 4'):f+=ln(...b[i],...b[(i+1)%n],'tema',2);
+  a||ant?f+=ln(...b[i],...V,'tema',2):o+=ln(...b[i],...V,'tema',1.2,'4 4')}
+ return[o,f]}
+function arco(p,r,zz,cor='tema',w=2){ // circunferência com a parte de trás tracejada
+ const fr=[],tr=[];for(let i=0;i<=60;i++){const t=Math.PI*i/60;fr.push(p([r*Math.cos(Math.PI+t-az),r*Math.sin(Math.PI+t-az),zz]));tr.push(p([r*Math.cos(t-az),r*Math.sin(t-az),zz]))}
+ return[curva(fr,cor,w),curva(tr,cor,1.2,'4 4'),curva(tr,cor,w)]}
+function desenha(){
+ const h=H(),W=par1==='esf'?5.2:4.1;let[w,ht]=tela(s,.5);
+ G.k=Math.min((w-44)/(4*W+.6),460/(h+1.4*W));ht=Math.round((h+1.4*W)*G.k+40);tela(s,0,ht,ht);G.oy=ht-20-(W+.1)*Math.sin(el)*G.k-Math.max(0,(h*(1-Math.cos(el))+(1.4-2*Math.sin(el))*W)*G.k/2);
+ const ce=Math.cos(el),se=Math.sin(el),c=[w/2-18-(W+.15)*G.k,w/2-18+(W+.15)*G.k],alt=zz=>G.oy-zz*ce*G.k;
+ const faixa=(zz)=>{const e=18+2*(W+.2)*G.k,x1=Math.max(2,w/2-e),x2=Math.min(w-34,w/2-18+2*(W+.15)*G.k+4),y=alt(zz),d=(W+.1)*se*G.k;return{x1,x2,y,d,P:[[x1+d*.35,y-d],[x2,y-d],[x2-d*.35,y+d],[x1,y+d]]}};
+ let q='',cima='';const f0=faixa(0),f=faixa(z),cz=['lar','azul'];
+ q+=poli(f0.P,'linha',.28);
+ const P=[proj(c[0]),proj(c[1])];
+ P.forEach((p,l)=>{
+  if(par1==='pilha'){const n=Math.round(z/6*N);q+=pilha(p,l,0,n,1);cima+=pilha(p,l,n,N,.1)}
+  else if(par1==='pir'){const B=secao.call(null,l)[0].map(p),b=(l?tri(1,0,0):ret(4,4,0)).map(p),[o,fr]=piramide(p,l);
+   q+=poli(casca([...b,...B]),'tema',.28)+o;cima+=poli(casca([...B,p([l?des:0,0,6])]),'tema',.08)+fr}
+  else if(!l){const R=zz=>circ(Math.sqrt(Math.max(0,25-zz*zz)),zz).map(p),faz=(a,b)=>{let t=[];for(let i=0;i<=14;i++)t=t.concat(R(a+(b-a)*i/14));return casca(t)};
+   const a=arco(p,5,0);q+=poli(faz(0,z),'tema',.28)+a[1];cima+=poli(faz(z,5),'tema',.08)+poli(faz(0,5),'tema',0,'tema',2)+a[0]}
+  else{const C=(r,zz)=>circ(r,zz).map(p),a=arco(p,5,0),b=arco(p,5,5);
+   q+=poli(casca([...C(5,0),...C(5,z)]),'tema',.28)+a[1]+poli(casca([p([0,0,0]),...C(z,z)]),'bg',.55);
+   cima+=poli(casca([...C(5,z),...C(5,5)]),'tema',.08)+a[0]+b[0]+b[2];
+   for(const x of[-5,5]){const g=x*Math.cos(az),t=-x*Math.sin(az);cima+=ln(...p([g,t,0]),...p([g,t,5]),'tema',2)+ln(...p([0,0,0]),...p([g,t,5]),'tema',1.4,'4 4')}}
+ });
+ q+=poli(f.P,'verde',.1,'verde',1.2);
+ P.forEach((p,l)=>{q+=`<path d="${secao(l).map(c=>caminho(c.map(p),true)).join('')}" fill-rule="evenodd" style="fill:var(--${cz[l]});fill-opacity:.55;stroke:var(--${cz[l]})" stroke-width="2"/>`});
+ const px=w-18;
+ q+=cima+ln(px,alt(0),px,alt(h),'verde',2)+pt(px,f.y,'verde',10)+`<circle class="pega" id="pz" cx="${px}" cy="${f.y}" r="26" fill="transparent"/>`;
+ s.innerHTML=q;
+ // vista de cima
+ const[vw,vh]=tela(v,.46,0,230),K=Math.min(vw/4,vh/2)/(W+.35);let t='';
+ [0,1].forEach(l=>{const X=vw/4+l*vw/2,T=p=>[X+p[0]*K,vh/2-p[1]*K];
+  const base=par1==='esf'?[circ(5,0)]:par1==='pir'?[l?tri(1,0,0):ret(4,4,0)]:[l?ret(4,3,0):ret(4,3,0)];
+  t+=base.map(b=>`<path d="${caminho(b.map(T),true)}" fill="none" style="stroke:var(--tema)" stroke-width="1.3" stroke-dasharray="4 4"/>`).join('');
+  t+=`<path d="${secao(l).map(c=>caminho(c.map(T),true)).join('')}" fill-rule="evenodd" style="fill:var(--${cz[l]});fill-opacity:.35;stroke:var(--${cz[l]})" stroke-width="2"/>`});
+ v.innerHTML=t;
+ // leitura
+ $('z').value=z;$('oz').textContent=num(z)+' cm';
+ const d=h-z;let n,A,ct;
+ if(par1==='pilha'){n=['Pilha reta','Pilha da direita'];A=['12 cm²','12 cm²'];ct='Nas duas, a secção é uma folha: 4 · 3 = 12 cm². O tracejado marca a base.'}
+ else if(par1==='pir'){const a=16*(d/6)**2;n=['Base quadrada','Base triangular'];A=[aprox(a)+' cm²',aprox(a)+' cm²'];ct=`O plano está a <i>d</i> = ${num(d)} cm dos vértices. Nas duas, a área é 16 · (${num(d)}/6)² ${exato(a)?'=':'≈'} ${num(a)} cm². O tracejado marca a base.`}
+ else{const a=25-z*z;n=['Círculo','Coroa'];A=[num(a)+'π cm²',num(a)+'π cm²'];ct=`O plano está a <i>d</i> = ${num(z)} cm do centro. Círculo: π(5² − ${num(z)}²) = ${num(a)}π. Coroa: π · 5² − π · ${num(z)}² = ${num(a)}π. As duas ${a?'≈':'='} ${num(a*Math.PI,1)} cm².`}
+ $('n1').textContent=n[0];$('n2').textContent=n[1];$('a1').textContent=A[0];$('a2').textContent=A[1];$('conta').innerHTML=ct}
+function poeZ(x){const p=par1==='pilha'?.3:.1;z=Math.max(0,Math.min(H(),Math.round(x/p)*p));z=Math.round(z*10)/10;desenha()}
+function ctl(id,n,a,b,p,val,un,f){return`<div class="sl" style="--r:6.6em"><span>${n}</span><input type="range" id="${id}" min="${a}" max="${b}" step="${p}" value="${val}" aria-label="${n}"><output id="o${id}">${num(val)}${un}</output></div>`}
+function troca(k){par1=k;marca('par',k);z=k==='pilha'?3:2;tor=0;inc=des=2;$('z').max=H();$('z').step=k==='pilha'?.3:.1;
+ $('dica').textContent=DIC[k];
+ $('extra').innerHTML=k==='pilha'?ctl('inc','Inclinar',0,4,.5,inc,' cm')+ctl('tor','Torcer',0,90,5,0,'°'):k==='pir'?ctl('des','Mover o vértice',0,4,.5,des,' cm'):'';
+ const lig=(id,un,g)=>$(id)&&$(id).addEventListener('input',e=>{g(+e.target.value);$('o'+id).textContent=num(+e.target.value)+un;desenha()});
+ lig('inc',' cm',x=>inc=x);lig('tor','°',x=>tor=x);lig('des',' cm',x=>des=x);
+ $('inv').innerHTML=INV[k].map(([p,r])=>`<li>${p}<details><summary>Conferir</summary><p>${r}</p></details></li>`).join('');desenha()}
+seg('par',troca);
+$('z').addEventListener('input',e=>poeZ(+e.target.value));
+let modo,x0,y0;
+arrasta(s,(x,y,e)=>{modo=e.target.id==='pz'?'z':'g';x0=x;y0=y},(x,y)=>{
+ if(modo==='z')poeZ((G.oy-y)/(G.k*Math.cos(el)));
+ else{az+=(x-x0)*.01;el=Math.max(.12,Math.min(1.25,el+(y-y0)*.007));x0=x;y0=y;desenha()}});
+addEventListener('resize',desenha);
+troca({'#esfera':'esf','#piramides':'pir'}[location.hash]||'pilha');
+}
+</script>
+</body>
+</html>
