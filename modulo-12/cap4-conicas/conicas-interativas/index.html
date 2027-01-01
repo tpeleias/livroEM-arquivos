@@ -235,7 +235,7 @@ function des2(){
  const faz=(f,a,b,n=160)=>Array.from({length:n+1},(_,i)=>{const[x,y]=f(a+(b-a)*i/n);return[X(x),Y(y)]});
  const foco=(x,y,n,cor,dx=0)=>pt(X(x),Y(y),cor,6)+`<text x="${X(x)+dx}" y="${Y(y)+(tp==='par'?-10:-11)}" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--${cor});paint-order:stroke;stroke:var(--bg)" stroke-width="4">F${n?`<tspan font-size="11" dy="4">${n}</tspan>`:''}</text>`;
  let d1,d2;
- if(tp==='par'){const p=e.p;q+=curva(faz(t=>[t,t*t/(2*p)],-9,9),'tema',3.2)+ln(0,Y(-p/2),w,Y(-p/2),'lar',2)+tx(12,Y(-p/2)-7,'d','lar','middle',16,'font-weight="700" font-style="italic"');
+ if(tp==='par'){const p=e.p;q+=curva(faz(t=>[t,t*t/(2*p)],-9,9),'tema',3.2)+ln(0,Y(-p/2),w,Y(-p/2),'lar',2)+tx(12,Y(-p/2)+18,'d','lar','middle',16,'font-weight="700" font-style="italic"');
   d1=Math.hypot(P[0],P[1]-p/2);d2=P[1]+p/2;
   q+=ln(X(0),Y(p/2),X(P[0]),Y(P[1]),'azul',2.8)+ln(X(P[0]),Y(P[1]),X(P[0]),Y(-p/2),'lar',2.8)+foco(0,p/2,'','azul',-13)+pt(X(P[0]),Y(-p/2),'lar',4)+tx(X(P[0]),Y(-p/2)+18,'P′','lar','middle',15,'font-weight="700"');
   $('eq').innerHTML=`<i>x</i>² = ${num(2*p)}<i>y</i>`;
