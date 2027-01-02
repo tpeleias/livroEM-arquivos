@@ -74,7 +74,7 @@ hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
   <section><svg class="g" id="s" role="img" aria-label="Frequência relativa do evento conforme o número de lançamentos"></svg>
    <p class="dica" style="margin-top:4px">No eixo horizontal, cada número escrito é dez vezes o anterior.</p></section>
   <section>
-   <div class="row"><span class="rl">Lançar mais:</span><button type="button" class="bt" data-n="1">1</button><button type="button" class="bt" data-n="10">10</button><button type="button" class="bt" data-n="100">100</button><button type="button" class="bt" data-n="1000">1 000</button><button type="button" class="bt" data-n="10000">10 000</button></div>
+   <div class="row"><span class="rl">Lançar mais:</span><button type="button" class="bt" data-n="1">1</button><button type="button" class="bt" data-n="10">10</button><button type="button" class="bt" data-n="100">100</button><button type="button" class="bt" data-n="1000">1 000</button><button type="button" class="bt" data-n="10000">10 000</button><button type="button" class="bt" data-n="100000">100 000</button></div>
    <div class="row"><button type="button" class="bt" id="nova">Nova sequência</button><button type="button" class="bt" id="limpa">Limpar tudo</button></div>
    <div class="lab">Últimos resultados</div><div class="ult" id="ult"></div>
    <div class="med">
@@ -127,7 +127,7 @@ const rot=(x,y,s,cor,a='start',f=16)=>`<text x="${x}" y="${y}" text-anchor="${a}
 const inv=(id,l)=>{$(id).innerHTML=l.map(([p,r])=>`<li>${p}<details><summary>Conferir</summary><p>${r}</p></details></li>`).join('')};
 const lig=(id,f)=>$(id).addEventListener('input',e=>f(+e.target.value));
 
-const s=$('s'),MAX=100000,mil=v=>String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g,'\u202f');
+const s=$('s'),MAX=1000000,mil=v=>String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g,'\u202f');
 const d6=()=>1+Math.floor(Math.random()*6);
 const EX={moeda:{p:.5,pt:'<span class="fr"><span>1</span><span>2</span></span> = 0,5',k:'Caras (<i>k</i>)',d:'Uma moeda honesta. Conta-se quantas vezes sai cara.',f:()=>{const c=Math.random()<.5;return[c,c?'C':'K']}},
  dado:{p:1/6,pt:'<span class="fr"><span>1</span><span>6</span></span> ≈ 0,167',k:'Vezes que saiu 6 (<i>k</i>)',d:'Um dado honesto. Conta-se quantas vezes sai a face 6.',f:()=>{const x=d6();return[x===6,x]}},
@@ -135,15 +135,15 @@ const EX={moeda:{p:.5,pt:'<span class="fr"><span>1</span><span>2</span></span> =
  mist:{p:0,k:'Caras (<i>k</i>)',d:'Uma moeda que pode ser honesta ou viciada. Só os lançamentos dizem. Cada “Limpar tudo” troca de moeda.',f:()=>{const c=Math.random()<EX.mist.p;return[c,c?'C':'K']}}};
 let ex='moeda',n=0,k=0,P=[],velhas=[],ult=[],rev=true;
 inv('inv',[['Com a moeda, lance 10 vezes, anote a frequência e comece uma nova sequência. Repita umas cinco vezes. As frequências são parecidas?','Costumam ser bem diferentes: com 10 lançamentos é comum sair de 3 a 7 caras, ou seja, frequência de 0,3 a 0,7.'],
-['Agora leve cada sequência até 10 000 lançamentos. O que acontece com as curvas?','Elas começam espalhadas e vão se juntando perto de 0,5. É a lei dos grandes números: com muitas repetições, a frequência relativa se estabiliza perto da probabilidade.'],
+['Agora leve cada sequência até 10 000 lançamentos, e depois até 1 milhão. O que acontece com as curvas?','Elas começam espalhadas e vão se juntando perto de 0,5. É a lei dos grandes números: com muitas repetições, a frequência relativa se estabiliza perto da probabilidade.'],
 ['Olhe o número de caras menos o esperado. Ele também vai para zero?','Não. Essa diferença costuma até crescer, mas cresce bem menos que <i>n</i>; dividida por <i>n</i>, fica pequena. A moeda não “compensa” o que já saiu.'],
 ['Na moeda misteriosa, lance 10 vezes e diga se ela é honesta. Depois continue até 10 000. Você mudaria de resposta?','Com 10 lançamentos não dá para saber. Com 10 000, a frequência costuma ficar a menos de 0,01 da probabilidade: se ela se estabiliza longe de 0,5, a moeda é viciada.']]);
 // guarda todos os pontos até 100 e, depois, cerca de 60 por década
 function joga(q){let prox=P.length?P[P.length-1][0]*1.04:0;for(let i=0;i<q&&n<MAX;i++){const[a,t]=EX[ex].f();n++;if(a)k++;ult.push([t,a]);if(n<=100||n>=prox||i===q-1||n===MAX){P.push([n,k/n]);prox=n*1.04}}ult=ult.slice(-24);des()}
 function des(){
- const[w,h]=tela(s,.74,0,460),L=44,B=46,T=14,R=16,e=EX[ex],mx=e.p===1/6?.6:1,X=x=>L+(w-L-R)*Math.log10(x)/5,Y=y=>h-B-(h-B-T)*y/mx;let q='';
+ const[w,h]=tela(s,.74,0,460),L=44,B=46,T=14,R=16,e=EX[ex],mx=e.p===1/6?.6:1,X=x=>L+(w-L-R)*Math.log10(x)/6,Y=y=>h-B-(h-B-T)*y/mx;let q='';
  for(let y=0;y<=mx+1e-9;y+=.1)q+=ln(L,Y(y),w-R,Y(y),'linha',.7)+(mx===1&&Math.round(y*10)%2?'':tx(L-7,Y(y)+4,num(y,1),'soft','end',13));
- for(let i=0;i<=5;i++)q+=ln(X(10**i),T,X(10**i),h-B,'linha',.7)+tx(X(10**i)-(i===5?14:0),h-B+19,mil(10**i),'soft','middle',13);
+ for(let i=0;i<=6;i++)q+=ln(X(10**i),T,X(10**i),h-B,'linha',.7)+tx(X(10**i)-(i===6?20:0),h-B+19,(i===6?'1 milhão':w<430&&i===5?'':mil(10**i)),'soft','middle',13);
  q+=ln(L,h-B,w-R,h-B,'ink',1.3)+ln(L,T,L,h-B,'ink',1.3)+tx((L+w-R)/2,h-6,'número de lançamentos','ink','middle',14);
  velhas.forEach(v=>{q+=curva(v.map(p=>[X(p[0]),Y(Math.min(mx,p[1]))]),'fantasma',1.5)});
  if(rev)q+=ln(L,Y(e.p),w-R,Y(e.p),'verde',2.2,'7 5');

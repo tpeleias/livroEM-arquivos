@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ângulo inscrito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0d1b3e;--soft:#3b4b7d;--tema:#5F58E0;--temaBg:#efeefd;--linha:#bdb9f5;--azul:#055eb4;--lar:#c03a0b;--verde:#177a1c;--roxo:#8a2b9a;--fantasma:#bdb9f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#aba6ff;--temaBg:#26265f;--linha:#6a68b5;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#6a68b5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#aba6ff;--temaBg:#26265f;--linha:#6a68b5;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#6a68b5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#5F58E0;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-size:15px}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2.parte{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tema)}
+.dica{margin:0 0 12px;color:var(--soft);font-size:16px}
+svg.g{display:block;width:100%;user-select:none;-webkit-user-select:none;overflow:hidden}
+svg.g .pega{cursor:grab;touch-action:none}
+svg.mexe{touch-action:pan-y;cursor:grab}
+svg text{font-family:inherit}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+.rl{font-size:16px;color:var(--soft)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.bt{min-height:44px;min-width:48px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:6px 14px;cursor:pointer}
+.seg button.on{background:var(--tema);border-color:var(--tema);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid var(--tema);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tema)}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+label.ck input{width:22px;height:22px;accent-color:var(--tema)}
+.card{background:var(--temaBg);border-radius:14px;padding:10px 16px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.25}
+.val{border:2px solid var(--k);border-radius:14px;padding:10px 14px}.val .big{color:var(--k)}
+.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.lei{font-size:clamp(20px,3.4vw,30px);font-weight:700;text-align:center;margin:6px 0 2px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.lei2{text-align:center;color:var(--soft);font-size:17px;margin:0 0 10px}
+.sl{display:grid;grid-template-columns:var(--r,2.2em) minmax(0,1fr) 3.6em;align-items:center;gap:8px}
+.sl>span:first-child{font-weight:700}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+.aviso{color:var(--lar);font-weight:600;font-size:16px;margin:4px 0}
+.desafio{border:2px dashed var(--verde);border-radius:14px;padding:10px 14px;margin-top:12px}
+.desafio p{margin:4px 0}
+.ok{color:var(--verde);font-weight:700}
+.inv{border:2px solid var(--tema);border-radius:16px;overflow:hidden;margin-top:22px}
+.inv h3{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 8 · Capítulo 2</p>
+ <h1>O ângulo que não muda</h1>
+</header>
+
+<main class="band">
+ <p class="dica"><b>Arraste o ponto V</b> pela circunferência, sem mexer em <i>A</i> e <i>B</i>. O que acontece com o ângulo laranja?</p>
+ <div class="main">
+  <section><svg class="g" id="s" role="img" aria-label="Ângulo inscrito AVB e ângulo central AOB na mesma circunferência"></svg></section>
+  <section>
+   <div class="med" style="margin-top:0">
+    <div class="val" style="--k:var(--lar)"><div class="lab">Ângulo em <i>V</i></div><div class="big" id="iv"></div></div>
+    <div class="val" style="--k:var(--azul)"><div class="lab">Ângulo no centro <i>O</i></div><div class="big" id="ic"></div></div>
+   </div>
+   <div class="card" aria-live="polite" id="msg"></div>
+   <div class="sl" style="--r:5.6em;margin-top:8px"><span>mover <i>V</i></span><input type="range" id="v" min="0" max="359" step="1" aria-label="Posição de V"><output></output></div>
+   <div class="sl" style="--r:5.6em"><span>abrir <i>AB</i></span><input type="range" id="c" min="20" max="300" step="2" aria-label="Ângulo central AOB"><output id="oc"></output></div>
+   <div class="row"><button type="button" class="bt" id="meia"><i>AB</i> passando pelo centro</button></div>
+  </section>
+ </div>
+ <div class="inv"><h3>Investigação</h3><ol id="inv"></ol></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// número com vírgula decimal, sinal de menos tipográfico e no máximo k casas
+const num=(v,k=2)=>{let s=(Math.abs(v)<.5*10**-k?0:v).toFixed(k);if(s.includes('.'))s=s.replace(/\.?0+$/,'');return s.replace('-','−').replace('.',',')};
+const exato=(v,k=2)=>Math.abs(v-Math.round(v*10**k)/10**k)<1e-9;
+const aprox=(v,k=2)=>(exato(v,k)?'':'≈ ')+num(v,k);
+// a figura usa 1 unidade = 1 pixel, para o texto ter o mesmo tamanho no celular e no computador
+function tela(svg,razao,min=0,max=1e9){const w=svg.clientWidth||600,h=Math.round(Math.max(min,Math.min(max,w*razao)));
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';return[w,h]}
+const ln=(x1,y1,x2,y2,cor,w=1.5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const tx=(x,y,s,cor='ink',a='middle',f=14,e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" style="fill:var(--${cor})" ${e}>${s}</text>`;
+const pt=(x,y,cor,r=5,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${cor});stroke:var(--bg)" stroke-width="1.5" ${e}/>`;
+const caminho=(p,f=false)=>p.length?'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+(f?'Z':''):'';
+const poli=(p,cor,op,borda='',w=1.5,e='')=>`<path d="${caminho(p,true)}" style="fill:var(--${cor});fill-opacity:${op}${borda?`;stroke:var(--${borda})`:''}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+const curva=(p,cor,w=3,d='')=>`<path d="${caminho(p)}" fill="none" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+function ponteiro(svg,e){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal;return[(e.clientX-r.left)*b.width/r.width,(e.clientY-r.top)*b.height/r.height]}
+// arrastar: ini(x,y,e) devolve falso para não começar
+function arrasta(svg,ini,mov,fim){let on=false;
+ svg.addEventListener('pointerdown',e=>{const[x,y]=ponteiro(svg,e);if(ini(x,y,e)===false)return;on=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(on)mov(...ponteiro(svg,e))});
+ for(const t of['pointerup','pointercancel'])svg.addEventListener(t,()=>{if(on){on=false;fim&&fim()}})}
+function seg(id,f){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca(id,b.dataset.v);f(b.dataset.v)})}
+function marca(id,v){for(const b of $(id).querySelectorAll('button')){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}}
+// par ordenado como no livro: vírgula entre inteiros, ponto e vírgula quando há decimal
+const par=(a,b,k=2)=>{const x=num(a,k),y=num(b,k);return`(${x}${/,/.test(x+y)?';':','} ${y})`};
+// plano cartesiano com origem em (ox, oy) e k pixels por unidade
+function grade(w,h,k,ox,oy,rx='x',ry='y'){const p=[1,2,5,10,20,50].find(p=>p*k>=16)||100,rot=p*k>=32?p:2*p;let q='';
+ for(let i=Math.ceil(-ox/k/p)*p;i<=(w-ox)/k;i+=p)if(i){const x=ox+i*k;q+=ln(x,0,x,h,'linha',.6);if(i%rot===0&&x>14&&x<w-26)q+=tx(x,oy+17,num(i),'soft','middle',13)}
+ for(let i=Math.ceil((oy-h)/k/p)*p;i<=oy/k;i+=p)if(i){const y=oy-i*k;q+=ln(0,y,w,y,'linha',.6);if(i%rot===0&&y>22&&y<h-6)q+=tx(ox-6,y+4,num(i),'soft','end',13)}
+ return q+ln(0,oy,w,oy,'ink',1.3)+ln(ox,0,ox,h,'ink',1.3)+tx(w-10,oy-7,rx,'ink','middle',16,'font-style="italic"')+tx(ox+13,14,ry,'ink','middle',16,'font-style="italic"')}
+const rot=(x,y,s,cor,a='start',f=16)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="700" pointer-events="none" style="fill:var(--${cor});paint-order:stroke;stroke:var(--bg)" stroke-width="4">${s}</text>`;
+const inv=(id,l)=>{$(id).innerHTML=l.map(([p,r])=>`<li>${p}<details><summary>Conferir</summary><p>${r}</p></details></li>`).join('')};
+const lig=(id,f)=>$(id).addEventListener('input',e=>f(+e.target.value));
+
+const s=$('s'),rad=Math.PI/180;let c=100,v=90,g,m=0; // arco AB simétrico em torno de baixo (270°); v medido no sentido anti-horário
+inv('inv',[['Com o ângulo no centro em 100°, leve <i>V</i> por todo o arco de cima. Quanto mede o ângulo em <i>V</i>?','Sempre 50°, em qualquer lugar do arco.'],
+['Mude a abertura de <i>AB</i> e compare os dois ângulos. Que relação você encontra?','O ângulo em <i>V</i> é sempre a metade do ângulo no centro.'],
+['Faça <i>AB</i> passar pelo centro. Quanto mede o ângulo em <i>V</i>?','90°, sempre. Um triângulo com um lado no diâmetro e o outro vértice na circunferência é retângulo.'],
+['Volte a 100° no centro e passe <i>V</i> para o arco de baixo, entre <i>A</i> e <i>B</i>. O que muda?','O ângulo passa a medir 130°. Agora ele enxerga o arco de cima, de 260°, e continua valendo a metade. Repare que 50° + 130° = 180°.']]);
+const AA=()=>270-c/2,BB=()=>270+c/2,emb=()=>{const d=((v-AA())%360+360)%360;return d<c};
+function des(){
+ const[w,h]=tela(s,.92,0,500),R=Math.min(w,h)/2-38,ox=w/2,oy=h/2,P=(a,r=R)=>[ox+r*Math.cos(a*rad),oy-r*Math.sin(a*rad)];g={ox,oy};
+ const a=AA(),b=BB(),A=P(a),B=P(b),V=P(v),O=[ox,oy],e=emb(),arco=e?360-c:c,ins=arco/2;
+ const arc=(p,q0,q1,r)=>{let d=((q1-q0)%360+360)%360;const x=[p[0]+r*Math.cos(q0*rad),p[1]-r*Math.sin(q0*rad)],y=[p[0]+r*Math.cos(q1*rad),p[1]-r*Math.sin(q1*rad)];return[`M${x[0]} ${x[1]}A${r} ${r} 0 ${d>180?1:0} 0 ${y[0]} ${y[1]}`,d]};
+ let q=`<circle cx="${ox}" cy="${oy}" r="${R}" fill="none" style="stroke:var(--linha)" stroke-width="3"/>`;
+ const[i0,i1]=e?[b,a+360]:[a,b];
+ q+=`<path d="${arc(O,i0,i1,R)[0]}" fill="none" style="stroke:var(--azul)" stroke-width="6" stroke-linecap="round"/>`;
+ q+=`<path d="${arc(O,i0,i1,26)[0]}L${ox} ${oy}Z" style="fill:var(--azul);fill-opacity:.25;stroke:var(--azul)" stroke-width="1.5"/>`;
+ q+=ln(...O,...A,'azul',2.4)+ln(...O,...B,'azul',2.4)+ln(...V,...A,'lar',3.4)+ln(...V,...B,'lar',3.4);
+ const d=p=>Math.atan2(V[1]-p[1],p[0]-V[0])/rad;let x=d(A),y=d(B),z=((y-x)%360+360)%360;if(z>180){[x,y]=[y,x];z=360-z}
+ q+=`<path d="${arc(V,x,y,34)[0]}L${V[0]} ${V[1]}Z" style="fill:var(--lar);fill-opacity:.3;stroke:var(--lar)" stroke-width="1.5"/>`;
+ const mi=(x+z/2)*rad;q+=rot(V[0]+56*Math.cos(mi),V[1]-56*Math.sin(mi)+6,num(ins,1)+'°','lar','middle',18);
+ const mc=(e?90:270)*rad;q+=rot(ox,oy-46*Math.sin(mc)+6,arco+'°','azul','middle',18);
+ const nm=(a,t,c)=>{const p=P(a,R+22);return rot(p[0],p[1]+6,t,c,'middle',18)};
+ q+=pt(...O,'ink',4.5)+pt(...A,'azul',9)+pt(...B,'azul',9)+nm(a,'A','azul')+nm(b,'B','azul')+pt(...V,'lar',12)+nm(v,'V','lar')+rot(ox+(e?0:0),oy+(e?22:-10),'O','ink','middle',16);
+ [['pA',A],['pB',B],['pV',V]].forEach(([i,p])=>{q+=`<circle class="pega" id="${i}" cx="${p[0]}" cy="${p[1]}" r="26" fill="transparent"/>`});
+ s.innerHTML=q;$('iv').textContent=num(ins,1)+'°';$('ic').textContent=arco+'°';$('v').value=v;$('c').value=c;$('oc').textContent=c+'°';
+ $('msg').innerHTML=`<b>${num(ins,1)}° é a metade de ${arco}°.</b> `+(c===180?'Com <i>AB</i> passando pelo centro, o ângulo em <i>V</i> é reto.':e?'Com <i>V</i> no arco de baixo, conta o arco azul, que agora é o de cima.':'O ângulo em <i>V</i> enxerga o arco azul.')}
+// V não fica em cima de A nem de B (folga de 6°)
+function poe(x){x=((Math.round(x)%360)+360)%360;for(const k of[AA(),BB()]){let d=((x-k+540)%360)-180;if(Math.abs(d)<6)x=k+(d<0?-6:6)}v=((Math.round(x)%360)+360)%360;des()}
+function abre(x){const e=emb();c=Math.max(20,Math.min(300,Math.round(x/2)*2));if(emb()!==e)v=e?270:90;poe(v)}
+lig('v',poe);lig('c',abre);$('meia').onclick=()=>abre(180);
+let al='';arrasta(s,(x,y,e)=>{al=e.target.id;if(!/^p[ABV]$/.test(al))return false},(x,y)=>{const a=(Math.atan2(g.oy-y,x-g.ox)/rad+360)%360;if(al==='pV')poe(a);else{let d=al==='pB'?a-270:270-a;d=((d%360)+360)%360;if(d>190)d=0;abre(2*d)}});
+addEventListener('resize',des);des();
+}
+</script>
+</body>
+</html>

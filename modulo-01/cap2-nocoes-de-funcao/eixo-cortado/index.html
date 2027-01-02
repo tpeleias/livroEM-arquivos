@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O gráfico que exagera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0d1b3e;--soft:#3b4b7d;--tema:#BA0232;--temaBg:#fdeaef;--linha:#f0a8ba;--azul:#055eb4;--lar:#c03a0b;--verde:#177a1c;--roxo:#8a2b9a;--fantasma:#f0a8ba}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ff8fa8;--temaBg:#3a1f47;--linha:#8f5575;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#8f5575}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#ff8fa8;--temaBg:#3a1f47;--linha:#8f5575;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#8f5575}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#BA0232;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-size:15px}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2.parte{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tema)}
+.dica{margin:0 0 12px;color:var(--soft);font-size:16px}
+svg.g{display:block;width:100%;user-select:none;-webkit-user-select:none;overflow:hidden}
+svg.g .pega{cursor:grab;touch-action:none}
+svg.mexe{touch-action:pan-y;cursor:grab}
+svg text{font-family:inherit}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+.rl{font-size:16px;color:var(--soft)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.bt{min-height:44px;min-width:48px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:6px 14px;cursor:pointer}
+.seg button.on{background:var(--tema);border-color:var(--tema);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid var(--tema);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tema)}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+label.ck input{width:22px;height:22px;accent-color:var(--tema)}
+.card{background:var(--temaBg);border-radius:14px;padding:10px 16px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.25}
+.val{border:2px solid var(--k);border-radius:14px;padding:10px 14px}.val .big{color:var(--k)}
+.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.lei{font-size:clamp(20px,3.4vw,30px);font-weight:700;text-align:center;margin:6px 0 2px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.lei2{text-align:center;color:var(--soft);font-size:17px;margin:0 0 10px}
+.sl{display:grid;grid-template-columns:var(--r,2.2em) minmax(0,1fr) 3.6em;align-items:center;gap:8px}
+.sl>span:first-child{font-weight:700}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+.aviso{color:var(--lar);font-weight:600;font-size:16px;margin:4px 0}
+.desafio{border:2px dashed var(--verde);border-radius:14px;padding:10px 14px;margin-top:12px}
+.desafio p{margin:4px 0}
+.ok{color:var(--verde);font-weight:700}
+.inv{border:2px solid var(--tema);border-radius:16px;overflow:hidden;margin-top:22px}
+.inv h3{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+.man{border-left:6px solid var(--tema);padding:4px 0 4px 14px;margin:0 0 12px;font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.2}
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 1 · Capítulo 2</p>
+ <h1>O gráfico que exagera</h1>
+</header>
+
+<main class="band">
+ <div class="main">
+  <section>
+   <p class="man" id="man"></p>
+   <svg class="g" id="s" role="img" aria-label="Gráfico de barras com o começo do eixo vertical ajustável"></svg>
+  </section>
+  <section>
+   <div class="row" style="margin-top:0"><span class="rl">Dados:</span><span class="seg" id="D"><button type="button" data-v="0">gasolina</button><button type="button" data-v="1">pesquisa</button><button type="button" data-v="2">notas</button></span></div>
+   <p class="dica" id="leg"></p>
+   <div style="font-weight:700">Onde o eixo vertical começa</div>
+   <div class="sl" style="--r:0px"><span></span><input type="range" id="z" min="0" max="100" step="1" aria-label="Valor em que o eixo vertical começa"><output id="oz"></output></div>
+   <div class="row"><button type="button" class="bt" id="b0">Começar no zero</button><button type="button" class="bt" id="bc">Cortar o eixo</button></div>
+   <div class="med">
+    <div class="val" style="--k:var(--lar)"><div class="lab">No desenho, a última barra é</div><div class="big" id="ap"></div><div class="lab">a altura da primeira</div></div>
+    <div class="val" style="--k:var(--verde)"><div class="lab">Na verdade, o aumento foi de</div><div class="big" id="re"></div><div class="lab" id="rc"></div></div>
+   </div>
+  </section>
+ </div>
+ <div class="inv"><h3>Investigação</h3><ol id="inv"></ol></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// número com vírgula decimal, sinal de menos tipográfico e no máximo k casas
+const num=(v,k=2)=>{let s=(Math.abs(v)<.5*10**-k?0:v).toFixed(k);if(s.includes('.'))s=s.replace(/\.?0+$/,'');return s.replace('-','−').replace('.',',')};
+const exato=(v,k=2)=>Math.abs(v-Math.round(v*10**k)/10**k)<1e-9;
+const aprox=(v,k=2)=>(exato(v,k)?'':'≈ ')+num(v,k);
+// a figura usa 1 unidade = 1 pixel, para o texto ter o mesmo tamanho no celular e no computador
+function tela(svg,razao,min=0,max=1e9){const w=svg.clientWidth||600,h=Math.round(Math.max(min,Math.min(max,w*razao)));
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';return[w,h]}
+const ln=(x1,y1,x2,y2,cor,w=1.5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const tx=(x,y,s,cor='ink',a='middle',f=14,e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" style="fill:var(--${cor})" ${e}>${s}</text>`;
+const pt=(x,y,cor,r=5,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${cor});stroke:var(--bg)" stroke-width="1.5" ${e}/>`;
+const caminho=(p,f=false)=>p.length?'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+(f?'Z':''):'';
+const poli=(p,cor,op,borda='',w=1.5,e='')=>`<path d="${caminho(p,true)}" style="fill:var(--${cor});fill-opacity:${op}${borda?`;stroke:var(--${borda})`:''}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+const curva=(p,cor,w=3,d='')=>`<path d="${caminho(p)}" fill="none" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+function ponteiro(svg,e){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal;return[(e.clientX-r.left)*b.width/r.width,(e.clientY-r.top)*b.height/r.height]}
+// arrastar: ini(x,y,e) devolve falso para não começar
+function arrasta(svg,ini,mov,fim){let on=false;
+ svg.addEventListener('pointerdown',e=>{const[x,y]=ponteiro(svg,e);if(ini(x,y,e)===false)return;on=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(on)mov(...ponteiro(svg,e))});
+ for(const t of['pointerup','pointercancel'])svg.addEventListener(t,()=>{if(on){on=false;fim&&fim()}})}
+function seg(id,f){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca(id,b.dataset.v);f(b.dataset.v)})}
+function marca(id,v){for(const b of $(id).querySelectorAll('button')){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}}
+// par ordenado como no livro: vírgula entre inteiros, ponto e vírgula quando há decimal
+const par=(a,b,k=2)=>{const x=num(a,k),y=num(b,k);return`(${x}${/,/.test(x+y)?';':','} ${y})`};
+// plano cartesiano com origem em (ox, oy) e k pixels por unidade
+function grade(w,h,k,ox,oy,rx='x',ry='y'){const p=[1,2,5,10,20,50].find(p=>p*k>=16)||100,rot=p*k>=32?p:2*p;let q='';
+ for(let i=Math.ceil(-ox/k/p)*p;i<=(w-ox)/k;i+=p)if(i){const x=ox+i*k;q+=ln(x,0,x,h,'linha',.6);if(i%rot===0&&x>14&&x<w-26)q+=tx(x,oy+17,num(i),'soft','middle',13)}
+ for(let i=Math.ceil((oy-h)/k/p)*p;i<=oy/k;i+=p)if(i){const y=oy-i*k;q+=ln(0,y,w,y,'linha',.6);if(i%rot===0&&y>22&&y<h-6)q+=tx(ox-6,y+4,num(i),'soft','end',13)}
+ return q+ln(0,oy,w,oy,'ink',1.3)+ln(ox,0,ox,h,'ink',1.3)+tx(w-10,oy-7,rx,'ink','middle',16,'font-style="italic"')+tx(ox+13,14,ry,'ink','middle',16,'font-style="italic"')}
+const rot=(x,y,s,cor,a='start',f=16)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="700" pointer-events="none" style="fill:var(--${cor});paint-order:stroke;stroke:var(--bg)" stroke-width="4">${s}</text>`;
+const inv=(id,l)=>{$(id).innerHTML=l.map(([p,r])=>`<li>${p}<details><summary>Conferir</summary><p>${r}</p></details></li>`).join('')};
+const lig=(id,f)=>$(id).addEventListener('input',e=>f(+e.target.value));
+
+const s=$('s'),DD=[{x:['jan','fev','mar'],v:[5.98,6.05,6.19],c:5.9,k:2,u:v=>'R$ '+v.toFixed(2).replace('.',','),l:'Preço médio do litro da gasolina numa cidade, em reais.',m:['Gasolina dispara!','Gasolina sobe um pouco'],p:1},
+{x:['maio','junho','julho'],v:[48,50,52],c:47,k:0,u:v=>v+'%',l:'Intenção de voto de um candidato, em porcentagem (dados hipotéticos).',m:['Candidato dá um salto!','Candidato cresce 4 pontos'],p:10},
+{x:['1º bim.','2º bim.','3º bim.'],v:[6.5,6.6,6.8],c:6.4,k:1,u:v=>v.toFixed(1).replace('.',','),l:'Média da turma em Matemática (dados hipotéticos).',m:['Notas vão às alturas!','Média sobe 0,3 ponto'],p:1}];
+let d=0,z=5.9;
+inv('inv',[['Corte o eixo da gasolina em 5,90 e olhe só para o desenho. Quantas vezes a barra de março parece ser maior que a de janeiro? E os preços?','A barra de março fica com mais de 3 vezes e meia a altura da de janeiro. O preço subiu só 3,5%.'],
+['Arraste o começo do eixo até o zero, devagar. O que muda: os dados ou o desenho?','Só o desenho. Os números em cima das barras são sempre os mesmos.'],
+['Por que, num gráfico de barras, o eixo deve começar no zero?','Porque comparamos as alturas das barras. Só quando o eixo começa no zero uma barra com o dobro da altura representa o dobro do valor.'],
+['Você quer mostrar que a média da turma quase não mudou. E depois, que ela mudou muito. Onde começaria o eixo em cada caso?','No zero, para parecer que quase nada mudou; perto de 6,4, para parecer um grande salto. Por isso, antes de olhar as barras, leia os números do eixo.']]);
+function des(){
+ const o=DD[d],[w,h]=tela(s,.72,290,440),L=66,B=40,T=34,R=10,mx=Math.max(...o.v),top=z+(mx-z)*1.12,Y=v=>h-B-(h-B-T)*(v-z)/(top-z),bw=Math.min(90,(w-L-R)/3*.6);let q='';
+ const pas=[.02,.05,.1,.2,.5,1,2,5,10,20].find(p=>(top-z)/p<=6);
+ for(let v=Math.ceil(z/pas-1e-6)*pas;v<=top+1e-9;v+=pas){if(Y(v)>h-B-15&&Math.abs(v-z)>1e-9)continue;q+=ln(L,Y(v),w-R,Y(v),'linha',.8);if(Math.abs(v-z)>1e-9)q+=tx(L-8,Y(v)+5,num(v,2),'soft','end',14)}
+ q+=rot(L-8,h-B+5,z<1e-9?'0':z.toFixed(o.k).replace('.',','),'tema','end',16);
+ o.v.forEach((v,i)=>{const x=L+(w-L-R)*(i+.5)/3;q+=`<rect x="${x-bw/2}" y="${Y(v)}" width="${bw}" height="${Math.max(0,h-B-Y(v))}" style="fill:var(--${i===2?'lar':'azul'})" rx="3"/>`+rot(x,Y(v)-9,o.u(v),'ink','middle',16)+tx(x,h-B+24,o.x[i],'ink','middle',16)});
+ q+=ln(L,h-B,w-R,h-B,'ink',2)+ln(L,T-10,L,h-B,'ink',1.5);
+ if(z>1e-9)q+=`<path d="M${L-7} ${h-B-12}l14 -5M${L-7} ${h-B-19}l14 -5" style="stroke:var(--tema)" stroke-width="2.5" fill="none"/>`;
+ s.innerHTML=q;
+ const ap=(o.v[2]-z)/(o.v[0]-z),re=(o.v[2]/o.v[0]-1)*100;
+ $('man').textContent=ap>1.5?o.m[0]:o.m[1];$('leg').textContent=o.l;$('z').value=z/o.c*100;$('oz').textContent=z===0?'0':z.toFixed(o.k).replace('.',',');
+ $('ap').textContent=aprox(ap,2)+' vez'+(ap>=2?'es':'');$('re').textContent=aprox(re,1)+'%';$('rc').textContent=`de ${o.u(o.v[0])} para ${o.u(o.v[2])}`}
+lig('z',v=>{const o=DD[d];z=v>=100?o.c:Math.round(v/100*o.c*(o.k===0?1:10))/(o.k===0?1:10);des()});
+$('b0').onclick=()=>{z=0;des()};$('bc').onclick=()=>{z=DD[d].c;des()};
+seg('D',v=>{d=+v;z=DD[d].c;des()});addEventListener('resize',des);marca('D','0');des();
+}
+</script>
+</body>
+</html>
