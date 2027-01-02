@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantos triângulos?</title>
+<title>Um triângulo ou dois?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
@@ -58,26 +58,28 @@ summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display
 details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
 hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
 @media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
-table.r{width:100%;border-collapse:collapse;margin:12px 0}.r th,.r td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--linha)}.r th:first-child,.r td:first-child{text-align:left;font-weight:400;color:var(--soft)}
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:10px 0}.dois .val{padding:8px 12px}.dois svg{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
 <header class="top">
  <p>Módulo 6 · Capítulo 2</p>
- <h1>Quantos triângulos cabem nos dados?</h1>
+ <h1>Um triângulo ou dois?</h1>
 </header>
 
 <main class="band">
- <p class="dica">São dados o ângulo <i>Â</i> e os lados <i>b</i> = <i>AC</i> e <i>a</i> = <i>BC</i>. O vértice <i>B</i> tem de ficar na semirreta azul-escura que sai de <i>A</i>, à distância <i>a</i> de <i>C</i>. Quantos triângulos dá para formar?</p>
+ <p style="margin:0 0 14px;max-width:none">Um colega desenhou um triângulo e contou só três medidas: <b>um ângulo de 30°</b>, <b>um lado de 6 cm</b> saindo desse ângulo e <b>o lado em frente ao ângulo, de <span id="fr"></span> cm</b>. Dá para saber qual triângulo ele desenhou?</p>
  <div class="main">
-  <section><svg class="g" id="s" role="img" aria-label="Circunferência de centro C e raio a cortando a semirreta de origem A"></svg></section>
   <section>
+   <p class="dica"><b>Gire o lado laranja</b> (arraste a ponta) até ele encostar na linha de baixo. Cada vez que encosta, fecha um triângulo.</p>
+   <svg class="g" id="s" role="img" aria-label="Um lado preso em C gira até tocar a reta de baixo"></svg>
+   <div class="sl" style="--r:3.4em"><span>girar</span><input type="range" id="g" min="0" max="180" step="1" aria-label="Girar o lado laranja"><output id="og"></output></div>
+  </section>
+  <section>
+   <div class="row"><span class="rl">Tamanho do lado laranja:</span><span class="seg" id="L"><button type="button" data-v="2">2 cm</button><button type="button" data-v="3">3 cm</button><button type="button" data-v="4">4 cm</button><button type="button" data-v="7">7 cm</button></span></div>
    <div class="card" aria-live="polite"><div class="big" id="n" style="color:var(--tema)"></div><div id="pq"></div></div>
-   <div class="sl" style="margin-top:8px"><span><i>a</i></span><input type="range" id="a" min="1" max="10" step="0.1" aria-label="Lado a"><output id="oa"></output></div>
-   <div class="sl"><span><i>b</i></span><input type="range" id="b" min="3" max="8" step="0.5" aria-label="Lado b"><output id="ob"></output></div>
-   <div class="sl"><span><i>Â</i></span><input type="range" id="A" min="15" max="150" step="5" aria-label="Ângulo A em graus"><output id="oA"></output></div>
-   <div class="row"><button type="button" class="bt" id="tg"><i>a</i> = <i>b</i> · sen <i>Â</i></button><label class="ck"><input type="checkbox" id="alt"> Mostrar a altura</label></div>
-   <table class="r" id="r"></table>
+   <div class="dois" id="ach"></div>
+   <button type="button" class="bt" id="ver">Mostrar onde encosta</button>
   </section>
  </div>
  <div class="inv"><h3>Investigação</h3><ol id="inv"></ol></div>
@@ -118,37 +120,46 @@ const rot=(x,y,s,cor,a='start',f=16)=>`<text x="${x}" y="${y}" text-anchor="${a}
 const inv=(id,l)=>{$(id).innerHTML=l.map(([p,r])=>`<li>${p}<details><summary>Conferir</summary><p>${r}</p></details></li>`).join('')};
 const lig=(id,f)=>$(id).addEventListener('input',e=>f(+e.target.value));
 
-const s=$('s');let a=4,b=6,A=30,g;const rad=Math.PI/180;
-inv('inv',[['Com <i>b</i> = 6 e <i>Â</i> = 30°, aumente o <i>a</i> desde 1. Para que valores de <i>a</i> não há triângulo, há um só e há dois?','Com <i>a</i> &lt; 3 não há nenhum; com <i>a</i> = 3 há um só (retângulo em <i>B</i>); com 3 &lt; <i>a</i> &lt; 6 há dois; com <i>a</i> ≥ 6 há um só.'],
-['De onde vem o 3? Marque “Mostrar a altura” e mude o ângulo e o <i>b</i>.','É a distância de <i>C</i> à semirreta: <i>b</i> · sen <i>Â</i> = 6 · sen 30° = 3. Se <i>a</i> é menor que essa distância, a circunferência não alcança a semirreta.'],
-['Quando há dois triângulos, que relação existe entre os dois ângulos em <i>B</i>?','Eles somam 180°. Dois ângulos suplementares têm o mesmo seno, e por isso a lei dos senos sozinha não decide entre eles.'],
-['Ponha <i>Â</i> = 120°. Ainda dá para ter dois triângulos? O que é preciso para haver um?','Não dá: um triângulo não pode ter dois ângulos obtusos. Só há triângulo, e um só, quando <i>a</i> &gt; <i>b</i>, porque o lado oposto ao ângulo obtuso é o maior.']]);
+const s=$('s'),rad=Math.PI/180,C=[6*Math.cos(30*rad),3];let a=4,t=20,ach=[],g;
+inv('inv',[['Com o lado de 4 cm, gire de um extremo ao outro. Quantos triângulos diferentes fecham? O que eles têm em comum?','Dois. Os dois têm o ângulo de 30°, o lado de 6 cm e o lado de 4 cm. Com essas três medidas, não dá para saber qual deles o colega desenhou.'],
+['Agora experimente 2 cm, 3 cm e 7 cm. Quantos triângulos fecham em cada caso?','Com 2 cm, nenhum: o lado não chega até a linha. Com 3 cm, só um, e ele é retângulo. Com 7 cm, só um: do outro lado, a ponta encosta atrás do ponto <i>A</i>, e ali o ângulo não é mais de 30°.'],
+['Por que 3 cm é a medida que separa “nenhum” de “dois”?','Porque 3 cm é a distância de <i>C</i> até a linha: 6 · sen 30° = 3. Um lado menor não alcança.'],
+['Na lei dos senos, com o lado de 4 cm, aparece sen <i>B</i> = 0,75. A calculadora dá <i>B</i> ≈ 48,6°. Que triângulo ela esqueceu?','O do outro ângulo com o mesmo seno: 180° − 48,6° = 131,4°. São os dois triângulos que você achou girando.']]);
+// pontos da linha em que a ponta encosta (x a partir de A); só valem os que ficam à direita de A
+const toca=()=>{const d=a*a-9;return d<-1e-9?[]:d<1e-9?[C[0]]:[C[0]-Math.sqrt(d),C[0]+Math.sqrt(d)]};
+// giro 0 = ponta mais à esquerda na horizontal, 180 = à direita, passando por baixo
+const angDe=x=>{let v=Math.atan2(3,x-C[0])/rad;return 180-v}; // em graus do giro
+const pos=u=>[C[0]-a*Math.cos(u*rad),C[1]-a*Math.sin(u*rad)];
+const mini=(x,cor)=>{const k=Math.min(17,190/Math.max(x,C[0])),X=v=>12+v*k,Y=v=>66-v*k,m=(p,q)=>[(X(p[0])+X(q[0]))/2,(Y(p[1])+Y(q[1]))/2],A=[0,0],B=[x,0],l=m(A,C),r=m(B,C);
+ return`<svg viewBox="0 0 220 86" role="img" aria-label="Triângulo com ângulo de 30 graus e lados 6 e ${a}">`+poli([A,B,C].map(p=>[X(p[0]),Y(p[1])]),cor,.16)+ln(X(0),Y(0),X(x),Y(0),'ink',2)+ln(X(0),Y(0),X(C[0]),Y(3),'azul',2.5)+ln(X(x),Y(0),X(C[0]),Y(3),'lar',3)+rot(l[0]-4,l[1]-5,'6','azul','end',15)+rot(r[0]+9,r[1]+(x>C[0]?0:8),a,'lar','start',15)+tx(X(0)+(x<4?24:30),Y(0)-4,'30°','ink','start',12)+`</svg>`};
 function des(){
- const[w,h]=tela(s,.74,0,480),e=Math.min(w/23,h/16.5),ox=w*.36,oy=h*.6,X=x=>ox+x*e,Y=y=>oy-y*e;g={e,ox,oy};
- const Cx=b*Math.cos(A*rad),Cy=b*Math.sin(A*rad),d=a*a-Cy*Cy,tan=Math.abs(d)<1e-9,r=d<0&&!tan?[]:tan?[Cx]:[Cx-Math.sqrt(d),Cx+Math.sqrt(d)];
- const B=r.filter(x=>x>1e-6),fora=r.filter(x=>x<=1e-6),cor=['tema','lar'];
- let q=ln(0,oy,ox,oy,'linha',1.6,'5 5')+ln(ox,oy,w,oy,'ink',2.4);
- q+=`<circle cx="${X(Cx)}" cy="${Y(Cy)}" r="${a*e}" fill="none" style="stroke:var(--roxo)" stroke-width="1.8" stroke-dasharray="6 5"/>`;
- [...B].map((x,i)=>[x,i]).reverse().forEach(([x,i])=>{const T=[[ox,oy],[X(x),oy],[X(Cx),Y(Cy)]];q+=poli(T,'bg',1)+poli(T,cor[i],.2)});
- if($('alt').checked)q+=ln(X(Cx),Y(Cy),X(Cx),oy,'verde',2,'5 4')+rot(X(Cx)+7,(Y(Cy)+oy)/2+5,num(Cy),'verde','start',15);
- q+=ln(ox,oy,X(Cx),Y(Cy),'ink',2.6)+tx((ox+X(Cx))/2-(A<90?12:-12)*Math.sin(A*rad),(oy+Y(Cy))/2-9,'b','ink','middle',17,'font-style="italic" font-weight="700"');
- B.forEach((x,i)=>{q+=ln(X(Cx),Y(Cy),X(x),oy,cor[i],3)});
- const R=Math.min(30,b*e*.35);q+=`<path d="M${ox+R} ${oy}A${R} ${R} 0 0 0 ${ox+R*Math.cos(A*rad)} ${oy-R*Math.sin(A*rad)}" fill="none" style="stroke:var(--ink)" stroke-width="1.6"/>`+rot(ox+(R+15)*Math.cos(A*rad/2)+ (A<40?8:0),oy-(R+13)*Math.sin(A*rad/2)+(A<40?0:5),A+'°','ink','middle',14);
- fora.forEach(x=>{if(Math.abs(x)>1e-6)q+=pt(X(x),oy,'linha',6)});
- B.forEach((x,i)=>{q+=pt(X(x),oy,cor[i],6.5)+rot(X(x),oy+24,'B'+(B.length>1?`<tspan font-size="11" dy="4">${i+1}</tspan>`:''),cor[i],'middle')});
- q+=pt(ox,oy,'ink',5)+rot(ox-5,oy+23,'A','ink','middle')+pt(X(Cx),Y(Cy),'ink',8)+rot(X(Cx),Y(Cy)-15,'C','ink','middle')+`<circle class="pega" id="pC" cx="${X(Cx)}" cy="${Y(Cy)}" r="26" fill="transparent"/>`;
- s.innerHTML=q;
- $('a').value=a;$('b').value=b;$('A').value=A;$('oa').textContent=aprox(a);$('ob').textContent=num(b);$('oA').textContent=A+'°';$('tg').disabled=A>=90;
- $('n').textContent=['Nenhum triângulo','Um triângulo','Dois triângulos'][B.length];
- const H=`<i>b</i> · sen <i>Â</i> ${exato(Cy)?'=':'≈'} ${num(Cy)}`;
- $('pq').innerHTML=A>=90?(a>b+1e-9?`<i>Â</i> não é agudo e <i>a</i> &gt; <i>b</i>.`:`<i>Â</i> não é agudo e <i>a</i> ≤ <i>b</i>: a circunferência não corta a semirreta fora de <i>A</i>.`):tan?`${H}, igual a <i>a</i>: a circunferência toca a semirreta num ponto só.`:d<0?`${H}, maior que <i>a</i>: a circunferência não alcança a semirreta.`:B.length===2?`${H}, e <i>a</i> está entre esse valor e <i>b</i>.`:Math.abs(a-b)<1e-9?'<i>a</i> = <i>b</i>: o outro ponto é o próprio <i>A</i>.':'<i>a</i> &gt; <i>b</i>: o outro ponto cai antes de <i>A</i>, fora da semirreta.';
- const ang=x=>{let v=Math.acos(Math.max(-1,Math.min(1,(x-Cx)/a)))/rad;return 180-v===0?0:v}; // ângulo em B entre BA e BC
- const L=B.map(x=>{const Bg=ang(x);return[Bg,180-A-Bg,x]}),gr=v=>(Math.abs(v-Math.round(v))<1e-7?'':'≈ ')+num(v,1)+'°';
- $('r').innerHTML=B.length?`<thead><tr><th></th>${L.map((_,i)=>`<th style="color:var(--${cor[i]})">${B.length>1?'com B<sub>'+(i+1)+'</sub>':'triângulo'}</th>`).join('')}</tr></thead><tbody>`+[['ângulo em <i>B</i>',l=>gr(l[0])],['ângulo em <i>C</i>',l=>gr(l[1])],['lado <i>c</i> = <i>AB</i>',l=>aprox(l[2])]].map(([n,f])=>`<tr><td>${n}</td>${L.map(l=>`<td>${f(l)}</td>`).join('')}</tr>`).join('')+'</tbody>':''}
-lig('a',v=>{a=Math.round(v*10)/10;des()});lig('b',v=>{b=v;des()});lig('A',v=>{A=v;des()});$('alt').onchange=des;
-$('tg').onclick=()=>{a=b*Math.sin(A*rad);des()};
-arrasta(s,(x,y,e)=>e.target.id==='pC'?undefined:false,(x,y)=>{const u=(x-g.ox)/g.e,v=(g.oy-y)/g.e;b=Math.max(3,Math.min(8,Math.round(Math.hypot(u,v)*2)/2));A=Math.max(15,Math.min(150,Math.round(Math.atan2(Math.max(0,v),u)/rad/5)*5));des()});
-addEventListener('resize',des);des();
+ const[w,h]=tela(s,.68,0,440),k=Math.min(w/15,h/11.6),ox=w*.14,oy=h-k*4.6,X=x=>ox+x*k,Y=y=>oy-y*k,P=p=>[X(p[0]),Y(p[1])];g={k,ox,oy};
+ const T=toca(),perto=T.find(x=>Math.abs(angDe(x)-t)<1e-6);let B=perto!==undefined?[perto,0]:pos(t);
+ let q=ln(0,oy,ox,oy,'linha',2,'6 6')+ln(ox,oy,w,oy,'ink',2.5);
+ // rastro da ponta
+ const r=[];for(let u=0;u<=180;u+=3)r.push(P(pos(u)));q+=curva(r,'linha',1.6,'3 6');
+ if(perto>1e-6)q+=poli([P([0,0]),P(B),P(C)],'tema',.2);
+ q+=ln(...P([0,0]),...P(C),'azul',4)+rot(X(C[0]/2)-8,Y(1.5)-10,'6','azul','end',18);
+ const R=k*1.25;q+=`<path d="M${ox+R} ${oy}A${R} ${R} 0 0 0 ${ox+R*Math.cos(30*rad)} ${oy-R*.5}" fill="none" style="stroke:var(--ink)" stroke-width="1.8"/>`+rot(ox+R+7,oy-R*.27,'30°','ink','start',15);
+ ach.forEach(x=>{q+=pt(X(x),oy,'verde',6)});
+ const m=[(X(B[0])+X(C[0]))/2,(Y(B[1])+Y(C[1]))/2];q+=ln(...P(C),...P(B),'lar',5)+rot(m[0]+12,m[1]+(B[0]>=C[0]?2:12),a,'lar','start',18);
+ q+=pt(ox,oy,'ink',5)+rot(ox-4,oy+22,'A','ink','middle')+pt(...P(C),'ink',6)+rot(X(C[0]),Y(3)-13,'C','ink','middle')+pt(...P(B),'lar',11)+(perto>1e-6?rot(X(B[0]),oy+30,'B','ink','middle'):'');
+ q+=`<circle class="pega" id="pB" cx="${P(B)[0]}" cy="${P(B)[1]}" r="28" fill="transparent"/>`;
+ s.innerHTML=q;$('g').value=t;$('fr').textContent=a;
+ if(perto>1e-6&&!ach.some(x=>Math.abs(x-perto)<1e-6))ach=[...ach,perto].sort((x,y)=>x-y),des2=true;
+ if(des2){des2=false;return des()}
+ const V=T.filter(x=>x>1e-6).length,f=ach.length;
+ $('n').textContent=perto!==undefined&&perto<0?'Encostou, mas atrás de A':f===0?(T.length===0&&visto?'Nenhum triângulo':'Nenhum triângulo ainda'):f===1?'1 triângulo encontrado':'2 triângulos encontrados';
+ $('pq').textContent=perto!==undefined&&perto<0?'Ali o ângulo seria de 150°, e não de 30°. Esse não serve.':T.length===0&&visto?'O lado de '+a+' cm não chega até a linha: não existe triângulo com essas medidas.':f===V&&V===2?'Os dois têm as três medidas que o colega contou. Não dá para saber qual é o dele.':f===V&&V===1?(a===3?'Encosta num lugar só. Este é o único triângulo possível.':'Este é o único que serve.'):f?'Continue girando: será que encosta em outro lugar?':'Gire o lado laranja até a linha.';
+ $('ach').innerHTML=ach.map((x,i)=>`<div class="val" style="--k:var(--verde)"><div class="lab">Triângulo ${i+1}: 30°, 6 cm, ${a} cm</div>${mini(x,'verde')}</div>`).join('');
+ $('ver').hidden=f===V&&(V>0||visto)}
+let des2=false,visto=false,min=180,max=0;
+function gira(u,ima=4){const c=toca().map(angDe).find(v=>Math.abs(v-u)<ima);const de=t;t=c===undefined?u:c;toca().forEach(x=>{const q=angDe(x);if(x>1e-6&&(q-de)*(q-t)<0&&!ach.some(z=>Math.abs(z-x)<1e-6))ach=[...ach,x].sort((m,n)=>m-n)});min=Math.min(min,t);max=Math.max(max,t);if(min<70&&max>110)visto=true;des()}
+lig('g',v=>gira(v,2.5));
+seg('L',v=>{a=+v;t=20;ach=[];visto=false;min=180;max=0;des()});
+$('ver').onclick=()=>{ach=toca().filter(x=>x>1e-6);visto=true;if(ach.length)t=angDe(ach[0]);des()};
+arrasta(s,(x,y,e)=>e.target.id==='pB'?undefined:false,(x,y)=>{const u=(x-g.ox)/g.k-C[0],v=C[1]-(g.oy-y)/g.k;let d=Math.atan2(v,-u)/rad;if(d<0)d=d<-90?180:0;gira(d)});
+addEventListener('resize',des);marca('L','4');des();
 }
 </script>
 </body>
