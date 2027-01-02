@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linha com coluna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0d1b3e;--soft:#3b4b7d;--tema:#055EB4;--temaBg:#e8f1fb;--linha:#a3c4e6;--azul:#055eb4;--lar:#c03a0b;--verde:#177a1c;--roxo:#8a2b9a;--fantasma:#a3c4e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#6bb6ff;--temaBg:#12305f;--linha:#45699f;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#45699f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1433;--ink:#eaf0ff;--soft:#b3c2ee;--tema:#6bb6ff;--temaBg:#12305f;--linha:#45699f;--azul:#6bb6ff;--lar:#ff9160;--verde:#72d66d;--roxo:#e09aec;--fantasma:#45699f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+.top{background:#055EB4;color:#fff;padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(18px,2.5vw,28px)}
+.top p{margin:0;font-size:15px}
+.top h1{margin:4px 0 0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2.parte{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tema)}
+.dica{margin:0 0 12px;color:var(--soft);font-size:16px}
+svg.g{display:block;width:100%;user-select:none;-webkit-user-select:none;overflow:hidden}
+svg.g .pega{cursor:grab;touch-action:none}
+svg.mexe{touch-action:pan-y;cursor:grab}
+svg text{font-family:inherit}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0}
+.rl{font-size:16px;color:var(--soft)}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.bt{min-height:44px;min-width:48px;border:1.5px solid var(--linha);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:6px 14px;cursor:pointer}
+.seg button.on{background:var(--tema);border-color:var(--tema);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible,svg:focus-visible{outline:3px solid var(--tema);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tema)}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:16px;cursor:pointer}
+label.ck input{width:22px;height:22px;accent-color:var(--tema)}
+.card{background:var(--temaBg);border-radius:14px;padding:10px 16px}
+.lab{font-size:15px;color:var(--soft)}
+.big{font-size:clamp(20px,3.2vw,26px);font-weight:700;line-height:1.25}
+.val{border:2px solid var(--k);border-radius:14px;padding:10px 14px}.val .big{color:var(--k)}
+.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .2em}
+.lei{font-size:clamp(20px,3.4vw,30px);font-weight:700;text-align:center;margin:6px 0 2px;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.lei2{text-align:center;color:var(--soft);font-size:17px;margin:0 0 10px}
+.sl{display:grid;grid-template-columns:var(--r,2.2em) minmax(0,1fr) 3.6em;align-items:center;gap:8px}
+.sl>span:first-child{font-weight:700}.sl output{font-weight:700;text-align:right;white-space:nowrap}
+.aviso{color:var(--lar);font-weight:600;font-size:16px;margin:4px 0}
+.desafio{border:2px dashed var(--verde);border-radius:14px;padding:10px 14px;margin-top:12px}
+.desafio p{margin:4px 0}
+.ok{color:var(--verde);font-weight:700}
+.inv{border:2px solid var(--tema);border-radius:16px;overflow:hidden;margin-top:22px}
+.inv h3{margin:0;background:var(--tema);color:var(--bg);font-size:18px;padding:8px 18px}
+.inv ol{margin:0;padding:14px 18px 16px 40px;display:grid;gap:14px}
+.inv li::marker{color:var(--tema);font-weight:700}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--tema);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details p{margin:6px 0 0;padding:10px 14px;background:var(--temaBg);border-radius:10px;font-size:16px}
+hr.sep{border:0;border-top:2px solid var(--linha);margin:clamp(28px,4vw,48px) 0}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;margin-top:8px;font-size:16px}.cs input{grid-column:1/-1;height:40px}.cs output{font-weight:700;white-space:nowrap}
+#v:empty{display:none}#v{margin-top:0}#m:empty{display:none}#m p{margin:4px 0}
+
+table.pm{border-collapse:separate;border-spacing:4px;margin:0 auto;font-size:clamp(15px,4.3vw,18px)}.pm td,.pm th{text-align:center;height:42px;padding:2px 3px}.pm th{font-weight:400;color:var(--soft);font-size:15px}.pm .r{text-align:right}.pm .n{background:var(--temaBg);border-radius:8px;font-weight:700;min-width:38px}.pm .hl{background:var(--lar);color:var(--bg)}.pm .hc{background:var(--azul);color:var(--bg)}.pm button{width:100%;min-width:46px;height:42px;border:2px solid var(--tema);border-radius:8px;background:var(--bg);color:var(--tema);font:inherit;font-weight:700;cursor:pointer}.pm button.on{background:var(--tema);color:var(--bg)}
+</style>
+</head>
+<body>
+<header class="top">
+ <p>Módulo 7 · Capítulo 1</p>
+ <h1>Linha com coluna</h1>
+</header>
+
+<main class="band">
+ <p class="dica">Ana e Beto vão comprar lanche em um de dois lugares. <b>Toque em um dos quatro totais</b> e veja que linha e que coluna entram na conta.</p>
+ <div class="main">
+  <section><table class="pm" id="tb"></table><div id="c"></div></section>
+  <section><div class="med" id="v"></div><div class="card" id="m" aria-live="polite"></div></section>
+ </div>
+ <div class="inv"><h3>Investigação</h3><ol id="inv"></ol></div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// número com vírgula decimal, sinal de menos tipográfico e no máximo k casas
+const num=(v,k=2)=>{let s=(Math.abs(v)<.5*10**-k?0:v).toFixed(k);if(s.includes('.'))s=s.replace(/\.?0+$/,'');return s.replace('-','−').replace('.',',')};
+const exato=(v,k=2)=>Math.abs(v-Math.round(v*10**k)/10**k)<1e-9;
+const aprox=(v,k=2)=>(exato(v,k)?'':'≈ ')+num(v,k);
+// a figura usa 1 unidade = 1 pixel, para o texto ter o mesmo tamanho no celular e no computador
+function tela(svg,razao,min=0,max=1e9){const w=svg.clientWidth||600,h=Math.round(Math.max(min,Math.min(max,w*razao)));
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';return[w,h]}
+const ln=(x1,y1,x2,y2,cor,w=1.5,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const tx=(x,y,s,cor='ink',a='middle',f=14,e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" style="fill:var(--${cor})" ${e}>${s}</text>`;
+const pt=(x,y,cor,r=5,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${cor});stroke:var(--bg)" stroke-width="1.5" ${e}/>`;
+const caminho=(p,f=false)=>p.length?'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+(f?'Z':''):'';
+const poli=(p,cor,op,borda='',w=1.5,e='')=>`<path d="${caminho(p,true)}" style="fill:var(--${cor});fill-opacity:${op}${borda?`;stroke:var(--${borda})`:''}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+const curva=(p,cor,w=3,d='')=>`<path d="${caminho(p)}" fill="none" style="stroke:var(--${cor})" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+function ponteiro(svg,e){const r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal;return[(e.clientX-r.left)*b.width/r.width,(e.clientY-r.top)*b.height/r.height]}
+// arrastar: ini(x,y,e) devolve falso para não começar
+function arrasta(svg,ini,mov,fim){let on=false;
+ svg.addEventListener('pointerdown',e=>{const[x,y]=ponteiro(svg,e);if(ini(x,y,e)===false)return;on=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener('pointermove',e=>{if(on)mov(...ponteiro(svg,e))});
+ for(const t of['pointerup','pointercancel'])svg.addEventListener(t,()=>{if(on){on=false;fim&&fim()}})}
+function seg(id,f){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;marca(id,b.dataset.v);f(b.dataset.v)})}
+function marca(id,v){for(const b of $(id).querySelectorAll('button')){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)}}
+// par ordenado como no livro: vírgula entre inteiros, ponto e vírgula quando há decimal
+const par=(a,b,k=2)=>{const x=num(a,k),y=num(b,k);return`(${x}${/,/.test(x+y)?';':','} ${y})`};
+// plano cartesiano com origem em (ox, oy) e k pixels por unidade
+function grade(w,h,k,ox,oy,rx='x',ry='y'){const p=[1,2,5,10,20,50].find(p=>p*k>=16)||100,rot=p*k>=32?p:2*p;let q='';
+ for(let i=Math.ceil(-ox/k/p)*p;i<=(w-ox)/k;i+=p)if(i){const x=ox+i*k;q+=ln(x,0,x,h,'linha',.6);if(i%rot===0&&x>14&&x<w-26)q+=tx(x,oy+17,num(i),'soft','middle',13)}
+ for(let i=Math.ceil((oy-h)/k/p)*p;i<=oy/k;i+=p)if(i){const y=oy-i*k;q+=ln(0,y,w,y,'linha',.6);if(i%rot===0&&y>22&&y<h-6)q+=tx(ox-6,y+4,num(i),'soft','end',13)}
+ return q+ln(0,oy,w,oy,'ink',1.3)+ln(ox,0,ox,h,'ink',1.3)+tx(w-10,oy-7,rx,'ink','middle',16,'font-style="italic"')+tx(ox+13,14,ry,'ink','middle',16,'font-style="italic"')}
+const rot=(x,y,s,cor,a='start',f=16)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="700" pointer-events="none" style="fill:var(--${cor});paint-order:stroke;stroke:var(--bg)" stroke-width="4">${s}</text>`;
+const inv=(id,l)=>{$(id).innerHTML=l.map(([p,r])=>`<li>${p}<details><summary>Conferir</summary><p>${r}</p></details></li>`).join('')};
+const lig=(id,f)=>$(id).addEventListener('input',e=>f(+e.target.value));
+const s=$('s'),E={},CT={};let des=()=>{};
+// rótulos que passariam da borda do desenho são puxados para dentro
+const dentro=()=>{if(!s)return;const R=s.getBoundingClientRect();if(!R.width)return;s.querySelectorAll('text').forEach(t=>{const a=t.getBoundingClientRect(),f=a.left<R.left?R.left-a.left:a.right>R.right?R.right-a.right:0;if(Math.abs(f)>.5)t.setAttribute('transform',`translate(${f} 0)`)})};
+const rd=()=>{des();dentro();for(const k in CT)CT[k]()};
+// controles criados abaixo da figura: o valor fica em E[id]
+function ctl(id,lab,min,max,st,val,fm=v=>num(v),f){E[id]=val;$('c').insertAdjacentHTML('beforeend',`<div class="cs"><span>${lab}</span><output id="o_${id}"></output><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" aria-label="${lab.replace(/<[^>]+>/g,'')}"></div>`);
+ CT[id]=()=>{$(id).value=E[id];$('o_'+id).innerHTML=fm(E[id])};$(id).addEventListener('input',e=>{E[id]=+e.target.value;f&&f(E[id]);rd()})}
+function esc(id,lab,op,val,f,onde='c'){E[id]=val;$(onde).insertAdjacentHTML(onde==='c'?'beforeend':'beforeend',`<div class="row">${lab?`<span class="rl">${lab}</span>`:''}<div class="seg" id="${id}" role="group" aria-label="${(lab||'Opções').replace(/<[^>]+>/g,'')}">${op.map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('')}</div></div>`);
+ CT[id]=()=>marca(id,String(E[id]));$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;E[id]=b.dataset.v;f&&f(E[id]);rd()})}
+function bts(l,onde='c'){$(onde).insertAdjacentHTML('beforeend',`<div class="row">${l.map(([id,t])=>`<button type="button" class="bt" id="${id}">${t}</button>`).join('')}</div>`);for(const[id,,f]of l)$(id).addEventListener('click',()=>{f();rd()})}
+function cx(id,t,val=false,onde='c'){E[id]=val;$(onde).insertAdjacentHTML('beforeend',`<label class="ck"><input type="checkbox" id="${id}">${t}</label>`);CT[id]=()=>{$(id).checked=E[id]};$(id).addEventListener('change',e=>{E[id]=e.target.checked;rd()})}
+const cards=l=>{$('v').innerHTML=l.map(([a,b,k])=>`<div class="val" style="--k:var(--${k||'tema'})"><div class="lab">${a}</div><div class="big">${b}</div></div>`).join('')};
+const msg=h=>{if($('m').innerHTML!==h)$('m').innerHTML=h};
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const pega=(id,x,y,r=26)=>`<circle class="pega" id="${id}" cx="${x}" cy="${y}" r="${r}" fill="transparent"/>`;
+const circ=(x,y,r,cor,w=2,f='',op=.15,d='')=>`<circle cx="${x}" cy="${y}" r="${Math.max(0,r)}" style="stroke:var(--${cor});fill:${f?`var(--${f})`:'none'};fill-opacity:${op}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const ret=(x,y,w,h,cor,op=1,borda='',bw=1.5,rx=0)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" rx="${rx}" style="fill:var(--${cor});fill-opacity:${op}${borda?`;stroke:var(--${borda})`:''}" stroke-width="${bw}"/>`;
+// arco de centro (x, y), do ângulo a0 ao a1 em graus, no sentido anti-horário
+function arco(x,y,r,a0,a1,cor,w=2,f='',op=.25){const R=Math.PI/180,p=a=>[x+r*Math.cos(a*R),y-r*Math.sin(a*R)],A=p(a0),B=p(a1),g=a1-a0>180?1:0;return`<path d="${f?`M${x} ${y}L`:'M'}${A[0]} ${A[1]}A${r} ${r} 0 ${g} 0 ${B[0]} ${B[1]}${f?'Z':''}" style="stroke:var(--${cor});fill:${f?`var(--${f})`:'none'};fill-opacity:${op}" stroke-width="${w}"/>`}
+const lim=(v,a,b)=>Math.max(a,Math.min(b,v));
+// pontos arrastáveis: mapa de id para função que recebe a posição do dedo na figura
+function mexe(m){let id='';arrasta(s,(x,y,e)=>{id=e.target.id;if(!m[id])return false},(x,y)=>{m[id](x,y);rd()})}
+// animação de 0 a 1 em ms milissegundos
+function anima(ms,f,fim){if(matchMedia('(prefers-reduced-motion:reduce)').matches){f(1);rd();fim&&fim();return}const t0=performance.now();(function q(t){const u=lim((t-t0)/ms,0,1);f(u);rd();u<1?requestAnimationFrame(q):fim&&fim()})(t0)}
+const vai=()=>{addEventListener('resize',rd);rd()};
+const rs=v=>'R$ '+v.toFixed(2).replace('.',',');
+// projeção de um ponto do espaço (x para a direita, y para trás, z para cima), girado de a e visto de cima com inclinação p
+const giro=(a,p)=>{const R=Math.PI/180,c=Math.cos(a*R),d=Math.sin(a*R),e=Math.cos(p*R),f=Math.sin(p*R);return([x,y,z])=>{const u=x*c-y*d,v=x*d+y*c;return[u,z*e+v*f,v*e-z*f]}};
+function gira(id,min,max){let x0,v0;s.classList.add('mexe');arrasta(s,(x,y,e)=>{if(e.target.dataset.i!==undefined)return false;x0=x;v0=E[id]},x=>{E[id]=lim(Math.round(v0+(x0-x)*-.5),min,max);rd()})}
+
+inv('inv',[['Para achar quanto Ana gasta na padaria, que números você usa?','A linha da Ana (as quantidades) e a coluna da padaria (os preços). Cada quantidade multiplica o preço do mesmo item, e depois se soma tudo.'],
+['Por que a linha de pedidos e a coluna de preços precisam ter a mesma quantidade de números?','Porque cada quantidade precisa de um preço, e cada preço, de uma quantidade. Aqui são 3 itens.'],
+['Os pedidos formam uma matriz 2 × 3, e os preços, uma 3 × 2. De que tipo é a matriz dos totais?','2 × 2: uma linha para cada pessoa e uma coluna para cada lugar.'],
+['Se entrasse uma terceira pessoa, o que mudaria nas três matrizes?','A dos pedidos ganharia uma linha, e a dos totais também. A dos preços não mudaria.']]);
+const I=['pastel','suco','bolo'],N=['Ana','Beto'],M=['cantina','padaria'];let A=[[2,1,1],[1,2,3]],B=[[8,7],[5,6],[6,4]],c=[0,0],feito=new Set(['00']);
+bts([['outro','Mudar os pedidos',()=>{A=A.map(l=>l.map(()=>Math.floor(Math.random()*5)));feito=new Set([c.join('')])}]]);
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c=[+b.dataset.i,+b.dataset.j];feito.add(c.join(''));rd();$('tb').querySelector(`[data-i="${c[0]}"][data-j="${c[1]}"]`).focus()});
+des=()=>{const t=(i,j)=>A[i].reduce((u,a,k)=>u+a*B[k][j],0);let q=`<tr><th colspan="4" class="r">em reais:</th>${M.map(m=>`<th scope="col">${m}</th>`).join('')}</tr>`;
+ I.forEach((n,k)=>{q+=`<tr><th colspan="4" class="r" scope="row">preço do ${n}</th>${M.map((_,j)=>`<td class="n${j===c[1]?' hc':''}">${B[k][j]}</td>`).join('')}</tr>`});
+ q+=`<tr><th></th>${I.map(n=>`<th scope="col">${n}</th>`).join('')}<th colspan="2">totais</th></tr>`;
+ N.forEach((n,i)=>{q+=`<tr><th class="r" scope="row">${n}</th>${I.map((_,k)=>`<td class="n${i===c[0]?' hl':''}">${A[i][k]}</td>`).join('')}${M.map((m,j)=>`<td><button type="button" data-i="${i}" data-j="${j}" class="${i===c[0]&&j===c[1]?'on':''}" aria-label="Total de ${n} na ${m}">${feito.has(''+i+j)?t(i,j):'?'}</button></td>`).join('')}</tr>`});
+ $('tb').innerHTML=q;const[i,j]=c;cards([['Linha',`pedido de ${N[i]}`,'lar'],['Coluna',`preços da ${M[j]}`,'azul']]);
+ msg(`<span class="lab">Quanto ${N[i]} gasta na ${M[j]}</span><p class="big">${A[i].map((a,k)=>`<span style="color:var(--lar)">${a}</span> · <span style="color:var(--azul)">${B[k][j]}</span>`).join(' + ')} = ${t(i,j)}</p><p>${I.map((n,k)=>`${n}: R$ ${A[i][k]*B[k][j]},00`).join('; ')}.</p>`)};
+vai();}
+</script>
+</body>
+</html>
